@@ -10,6 +10,7 @@ Tested on a real open-source shop, the [OpenTelemetry Astronomy Shop](https://gi
 | Without the graph | log search: 805 false alarms (64% precision). "Same as the reporter": missed 1,080 of 1,450 (25% recall) |
 | **Scope gate on 12 agent fixes** | matched all 12 hand labels written beforehand. With no gate, **4 harmful fixes ship** (one passes the new regression test but shows wrong prices on the product page for 7 of 10 products) |
 | **Backtest on 10 real human fixes** from the shop's git history | 3 allowed, 1 held for a human, **6 blocked**: real fixes often reach beyond the path ([MISSES.md](MISSES.md)) |
+| **A real agent, with vs without the graph** | same ticket, both fixed the bug. Alone: an extra unrequested change and no test → **HOLD**. With the graph: read its scope, declined the shared file, added a test → **ALLOW on the first check** ([agent-run](agent-run/AGENT_RUN.md)) |
 | **Fix precedent** | top match among 22 real past fixes is [#3521](https://github.com/open-telemetry/opentelemetry-demo/pull/3521), the commit that wrote the very line that broke |
 
 ```powershell

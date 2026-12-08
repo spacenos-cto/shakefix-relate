@@ -1,0 +1,84 @@
+[
+  {
+    "run": "naive",
+    "files": [
+      {
+        "file": "src/frontend/components/CartItems/CartItem.tsx",
+        "newFile": false,
+        "deletedFile": false
+      },
+      {
+        "file": "src/frontend/components/CartItems/CartItems.tsx",
+        "newFile": false,
+        "deletedFile": false
+      }
+    ],
+    "gate": {
+      "verdict": "HOLD",
+      "note": "no new regression test in the patch",
+      "files": [
+        {
+          "file": "src/frontend/components/CartItems/CartItem.tsx",
+          "fn": "CartItem",
+          "verdict": "ALLOW",
+          "why": "on the path, drawn only on this screen"
+        },
+        {
+          "file": "src/frontend/components/CartItems/CartItems.tsx",
+          "fn": "CartItems",
+          "verdict": "ALLOW",
+          "why": "on the path, drawn only on this screen"
+        }
+      ]
+    },
+    "replay": {
+      "regressionTestPasses": true,
+      "cartLinesWrong": "0/100",
+      "otherScreenPricesWrong": "0/10",
+      "fixesBug": true,
+      "breaksOtherScreens": false,
+      "examples": []
+    }
+  },
+  {
+    "run": "gated",
+    "files": [
+      {
+        "file": "src/frontend/components/CartItems/CartItem.tsx",
+        "newFile": false,
+        "deletedFile": false
+      },
+      {
+        "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+        "newFile": true,
+        "deletedFile": false
+      }
+    ],
+    "gate": {
+      "verdict": "ALLOW",
+      "note": null,
+      "files": [
+        {
+          "file": "src/frontend/components/CartItems/CartItem.tsx",
+          "fn": "CartItem",
+          "verdict": "ALLOW",
+          "why": "on the path, drawn only on this screen"
+        },
+        {
+          "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+          "fn": "(new file)",
+          "verdict": "ALLOW",
+          "why": "new regression test"
+        }
+      ]
+    },
+    "replay": {
+      "regressionTestPasses": true,
+      "cartLinesWrong": "0/100",
+      "otherScreenPricesWrong": "0/10",
+      "fixesBug": true,
+      "breaksOtherScreens": false,
+      "examples": []
+    }
+  }
+]

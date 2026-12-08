@@ -22,6 +22,10 @@ Written so you don't have to find them.
 4. **The replay checks two files**: `CartItem.tsx` and `ProductPrice.tsx`. A patch that changes the number elsewhere (e.g. P05 in the data provider) is scored as "doesn't fix it" without running that code.
 5. **The Cypress regression test in the patches is not executed** (that would need the full shop running in Docker). Its pass/fail is replayed from the real expressions instead.
 
+## The agent run
+
+1. **One run per side, and no BLOCK happened**; the agents were started from the build session, not headless Claude Code with MCP (the CLI was not logged in). Details: [agent-run/AGENT_RUN.md](agent-run/AGENT_RUN.md).
+
 ## What we did not get to
 
 1. **Native `.rl` is checked, not the main path.** `npm run native` loads the per-shake graph into a real `.rl` file with the official Relate CLI 1.5.0 and runs the gate statement there: 26/26 file verdicts match the WASM run ([results/native.json](results/native.json)). But the main pipeline and the silent-victim search run on WASM in memory; the 41,611-step store was not loaded into a `.rl` file.

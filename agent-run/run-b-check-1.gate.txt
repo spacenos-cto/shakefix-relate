@@ -1,0 +1,11 @@
+
+Shake: "Cart line for Starsense Explorer Refractor Telescope x1 says $350.95; it should be $349.95" on /cart
+Patch: agent-run/gated-attempt-1.diff
+
+VERDICT: ALLOW
+
+  ALLOW  components/CartItems/CartItem.tsx  [CartItem]
+         on the path, drawn only on this screen
+  ALLOW  cypress/e2e/CartLinePrice.cy.ts  [(new file)]
+         new regression test
+

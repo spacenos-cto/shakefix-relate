@@ -3,24 +3,24 @@
   "machine": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz, 12 threads, Node v24.14.0",
   "perShake": {
     "openAndScopeMs": {
-      "median": 61.4,
-      "p95": 76.5
+      "median": 55.6,
+      "p95": 82.8
     },
     "gatePerPatchMs": {
-      "median": 1.9,
-      "p95": 3.3
+      "median": 1.6,
+      "p95": 3.6
     },
     "exportToFileMs": {
-      "median": 16.2,
-      "p95": 38
+      "median": 15.9,
+      "p95": 24.6
     },
     "closeAndDeleteMs": {
-      "median": 1.7,
-      "p95": 3.3
+      "median": 1.6,
+      "p95": 2.7
     },
     "wholeLifecycleMs": {
-      "median": 84.1,
-      "p95": 119.9
+      "median": 78.2,
+      "p95": 117.7
     },
     "graph": {
       "nodes": 428,
@@ -30,9 +30,9 @@
     }
   },
   "victims": {
-    "queryMs": 544,
+    "queryMs": 362,
     "storeRelationships": 167508,
-    "storeLoadMs": 16394
+    "storeLoadMs": 9326
   },
   "engine": {
     "package": "@relate/relate-wasm 1.5.0",

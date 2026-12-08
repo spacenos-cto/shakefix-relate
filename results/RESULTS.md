@@ -2,7 +2,7 @@
 
 App under test: [open-telemetry/opentelemetry-demo](https://github.com/open-telemetry/opentelemetry-demo) tag `3.1.0`, commit `dedc0178918e260823323b8d95005a8cb924b007`.
 Engine: @relate/relate-wasm 1.5.0. Sessions: 4000 simulated with the demo's own load-generator model (seed 20261211), 41611 screen views.
-Store graph: 46051 nodes, 167508 relationships, loaded in 16.4 s. Whole run: 21 s.
+Store graph: 46051 nodes, 167508 relationships, loaded in 9.3 s. Whole run: 13 s.
 
 ## The shake
 
@@ -84,7 +84,7 @@ True count (oracle: replay every cart view of every session with the original vs
 | **Graph** | 1573 | 1450 | 123 | 0 | 92.2% | 100% | Symbol ← Build → Session → Step → Screen → File → Symbol, one Cypher statement |
 | **Graph + replay** | 1450 | 1450 | 0 | 0 | 100% | 100% | graph candidates, then the fix's own code replays what they saw |
 
-- Graph query time: 544 ms over 167508 relationships (WASM, in-process).
+- Graph query time: 362 ms over 167508 relationships (WASM, in-process).
 - 123 graph candidates were dropped by replay (their cart only held products whose price has no cents, which the bug can't change).
 - 0 victim(s) first saw the bug after the fix was live (an old tab still running the bad build); the graph finds them through the session's build, not the clock.
 - Notice list: [notices.csv](notices.csv). Sample notice: "On day 2 01:50 your cart showed Lens Cleaning Kit x3 at $66.85. The right price is $65.85, and checkout always charged the right amount. We've fixed the display."
@@ -107,11 +107,11 @@ Median of 25 runs on Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz, 12 threads, Node
 
 | Step | Median | p95 |
 |---|---|---|
-| Open a fresh in-process graph + load the code layer + compute scope | 61.4 ms | 76.5 ms |
-| Gate one patch | 1.9 ms | 3.3 ms |
-| Export the graph to one file | 16.2 ms | 38 ms |
-| Close and delete | 1.7 ms | 3.3 ms |
-| **Whole lifecycle** | **84.1 ms** | 119.9 ms |
+| Open a fresh in-process graph + load the code layer + compute scope | 55.6 ms | 82.8 ms |
+| Gate one patch | 1.6 ms | 3.6 ms |
+| Export the graph to one file | 15.9 ms | 24.6 ms |
+| Close and delete | 1.6 ms | 2.7 ms |
+| **Whole lifecycle** | **78.2 ms** | 117.7 ms |
 
 Graph per shake: 428 nodes, 547 relationships, 74319 bytes as Cypher, 212992 bytes as a native .rl file. Engine: @relate/relate-wasm 1.5.0, 0 servers, 1 process. 26/26 file verdicts identical (CLI Relate v1.5.0, .rl store).
 
@@ -119,65 +119,65 @@ Graph per shake: 428 nodes, 547 relationships, 74319 bytes as Cypher, 212992 byt
 
 | ms | rows | statement (first line) |
 |---|---|---|
-| 5.9 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
-| 1.3 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
-| 1.3 | 0 | `UNWIND $ids AS id MATCH (b:Build {id: 'b2'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {ch` |
-| 0.7 | 0 | `UNWIND $ids AS id MATCH (b:Build {id: 'b3'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {ch` |
-| 113.6 | 11 | `MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY n DESC` |
-| 1 | 1 | `MATCH ()-[r]->() RETURN count(r) AS n` |
-| 527.3 | 1573 | `MATCH (bad:Symbol {id: $symbol})<-[:CHANGED {change: 'introduced'}]-(intro:Build)` |
-| 1208.7 | 8500 | `MATCH (s:Session)-[:STEP]->(st:Step)-[:ON]->(:Screen {route: $route})` |
-| 303 | 2255 | `MATCH (s:Session)-[:STEP]->(st:Step)` |
-| 104.2 | 370 | `MATCH (s:Session)-[:STEP]->(st:Step)-[:ON]->(:Screen {route: $route})` |
-| 9.9 | 1 | `MATCH (sym:Symbol {name: $owner})-[:IN]->(f:File)` |
-| 20.6 | 7 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)` |
-| 4.4 | 2 | `MATCH (t:Test)` |
-| 2 | 1 | `MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})` |
-| 5.6 | 428 | `MATCH (n) RETURN id(n) AS id, labels(n) AS labels, properties(n) AS props ORDER BY id` |
-| 6.1 | 547 | `MATCH (a)-[r]->(b) RETURN id(a) AS a, id(b) AS b, type(r) AS type, properties(r) AS props` |
+| 5.5 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
 | 0.8 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
-| 2.2 | 2 | `UNWIND $touches AS t` |
+| 1 | 0 | `UNWIND $ids AS id MATCH (b:Build {id: 'b2'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {ch` |
+| 0.5 | 0 | `UNWIND $ids AS id MATCH (b:Build {id: 'b3'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {ch` |
+| 80 | 11 | `MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY n DESC` |
+| 0.9 | 1 | `MATCH ()-[r]->() RETURN count(r) AS n` |
+| 346.6 | 1573 | `MATCH (bad:Symbol {id: $symbol})<-[:CHANGED {change: 'introduced'}]-(intro:Build)` |
+| 924 | 8500 | `MATCH (s:Session)-[:STEP]->(st:Step)-[:ON]->(:Screen {route: $route})` |
+| 224.7 | 2255 | `MATCH (s:Session)-[:STEP]->(st:Step)` |
+| 80 | 370 | `MATCH (s:Session)-[:STEP]->(st:Step)-[:ON]->(:Screen {route: $route})` |
+| 8.9 | 1 | `MATCH (sym:Symbol {name: $owner})-[:IN]->(f:File)` |
+| 14.9 | 7 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)` |
+| 2.6 | 2 | `MATCH (t:Test)` |
+| 1.7 | 1 | `MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})` |
+| 4.8 | 428 | `MATCH (n) RETURN id(n) AS id, labels(n) AS labels, properties(n) AS props ORDER BY id` |
+| 5.9 | 547 | `MATCH (a)-[r]->(b) RETURN id(a) AS a, id(b) AS b, type(r) AS type, properties(r) AS props` |
+| 0.7 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
+| 2.9 | 2 | `UNWIND $touches AS t` |
 | 0.3 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
 | 0.7 | 1 | `UNWIND $touches AS t` |
 | 0.3 | 1 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
-| 0.8 | 2 | `UNWIND $touches AS t` |
-| 0.4 | 12 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
+| 0.7 | 2 | `UNWIND $touches AS t` |
+| 0.5 | 12 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
 | 0.5 | 2 | `UNWIND $touches AS t` |
-| 4.7 | 1 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})` |
+| 2.5 | 1 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})` |
 | 0.3 | 3 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
 | 0.7 | 2 | `UNWIND $touches AS t` |
 | 0.5 | 1 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})` |
-| 0.3 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
+| 0.4 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
 | 0.1 | 0 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
-| 0.8 | 3 | `UNWIND $touches AS t` |
-| 0.3 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
+| 0.7 | 3 | `UNWIND $touches AS t` |
+| 0.2 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
 | 0.1 | 1 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
-| 0.8 | 3 | `UNWIND $touches AS t` |
+| 0.6 | 3 | `UNWIND $touches AS t` |
 | 0.3 | 1 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})` |
-| 0.4 | 1 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
-| 1 | 2 | `UNWIND $touches AS t` |
 | 0.3 | 1 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
 | 0.5 | 2 | `UNWIND $touches AS t` |
-| 0.2 | 0 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
+| 0.3 | 1 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
 | 0.6 | 2 | `UNWIND $touches AS t` |
+| 0.2 | 0 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
+| 0.5 | 2 | `UNWIND $touches AS t` |
 | 0.1 | 0 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})` |
-| 0.4 | 11 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
-| 0.7 | 2 | `UNWIND $touches AS t` |
-| 0.4 | 1 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})` |
+| 0.3 | 11 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
+| 0.5 | 2 | `UNWIND $touches AS t` |
+| 0.2 | 1 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})` |
 | 0.3 | 2 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
 | 0.1 | 0 | `MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end` |
-| 0.9 | 3 | `UNWIND $touches AS t` |
-| 2.1 | 6 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)` |
-| 1 | 2 | `MATCH (t:Test)` |
+| 0.6 | 3 | `UNWIND $touches AS t` |
+| 2.5 | 6 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)` |
+| 1.4 | 2 | `MATCH (t:Test)` |
 | 1.5 | 1 | `MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})` |
 | 0.7 | 2 | `UNWIND $touches AS t` |
-| 2.1 | 7 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)` |
-| 1.3 | 2 | `MATCH (t:Test)` |
-| 1.6 | 1 | `MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})` |
-| 0.8 | 4 | `UNWIND $touches AS t` |
+| 2.5 | 7 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)` |
+| 1.2 | 2 | `MATCH (t:Test)` |
+| 1.5 | 1 | `MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})` |
+| 0.9 | 4 | `UNWIND $touches AS t` |
 | 1.7 | 6 | `MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)` |
-| 2 | 2 | `MATCH (t:Test)` |
-| 4.2 | 1 | `MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})` |
-| 2.9 | 14 | `UNWIND $touches AS t` |
+| 1 | 2 | `MATCH (t:Test)` |
+| 1.4 | 1 | `MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})` |
+| 1.6 | 14 | `UNWIND $touches AS t` |
 
 (Bulk-load statements omitted from this table; 171 statements in total.)

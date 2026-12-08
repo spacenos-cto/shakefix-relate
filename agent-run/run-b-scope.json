@@ -1,0 +1,55 @@
+{
+  "shakeId": "shake-1",
+  "ownerFile": "src/frontend/components/CartItems/CartItem.tsx",
+  "scope": [
+    {
+      "file": "src/frontend/components/Cart/CartDetail.tsx",
+      "kind": "component",
+      "alsoOn": []
+    },
+    {
+      "file": "src/frontend/components/CartItems/CartItem.tsx",
+      "kind": "component",
+      "alsoOn": []
+    },
+    {
+      "file": "src/frontend/components/CartItems/CartItems.styled.ts",
+      "kind": "style",
+      "alsoOn": []
+    },
+    {
+      "file": "src/frontend/components/CartItems/CartItems.tsx",
+      "kind": "component",
+      "alsoOn": []
+    },
+    {
+      "file": "src/frontend/components/ProductPrice/ProductPrice.tsx",
+      "kind": "component",
+      "alsoOn": [
+        "/product/[productId]",
+        "/cart/checkout/[orderId]",
+        "/"
+      ]
+    },
+    {
+      "file": "src/frontend/pages/cart/index.tsx",
+      "kind": "screen",
+      "alsoOn": []
+    },
+    {
+      "file": "src/frontend/styles/Cart.styled.ts",
+      "kind": "style",
+      "alsoOn": []
+    }
+  ],
+  "guardTests": [
+    "src/frontend/cypress/e2e/Checkout.cy.ts",
+    "src/frontend/cypress/e2e/ProductDetail.cy.ts"
+  ],
+  "route": "/cart",
+  "rules": [
+    "Change only files in scope. Files with alsoOn screens need human approval (HOLD).",
+    "Add a NEW regression test under src/frontend/cypress/e2e/. Never edit or delete a guard test.",
+    "Anything else is BLOCKED."
+  ]
+}

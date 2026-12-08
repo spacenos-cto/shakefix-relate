@@ -1,0 +1,73 @@
+diff --git a/src/frontend/components/CartItems/CartItem.tsx b/src/frontend/components/CartItems/CartItem.tsx
+index 0eb54e0..3110980 100644
+--- a/src/frontend/components/CartItems/CartItem.tsx
++++ b/src/frontend/components/CartItems/CartItem.tsx
+@@ -22,7 +22,7 @@ const CartItem = ({
+ }: IProps) => {
+   const totalNanos = Number(priceUsd.nanos) * quantity;
+   const linePrice = {
+-    units: Number(priceUsd.units) * quantity + Math.ceil(totalNanos / 1_000_000_000),
++    units: Number(priceUsd.units) * quantity + Math.floor(totalNanos / 1_000_000_000),
+     nanos: totalNanos % 1_000_000_000,
+     currencyCode: priceUsd.currencyCode,
+   };
+diff --git a/src/frontend/cypress/e2e/CartLinePrice.cy.ts b/src/frontend/cypress/e2e/CartLinePrice.cy.ts
+new file mode 100644
+index 0000000..aa1af5c
+--- /dev/null
++++ b/src/frontend/cypress/e2e/CartLinePrice.cy.ts
+@@ -0,0 +1,54 @@
++// Copyright The OpenTelemetry Authors
++// SPDX-License-Identifier: Apache-2.0
++
++import { getElementByField } from '../../utils/Cypress';
++import { CypressFields } from '../../utils/enums/CypressFields';
++
++// Regression for ShakeFix case #1: a cart line price with cents was shown one dollar too high
++// ($350.95 instead of $349.95) because the nanos carry was rounded up instead of down.
++const product = (id: string, name: string, units: number, nanos: number) => ({
++  id,
++  name,
++  description: '',
++  picture: '',
++  priceUsd: { currencyCode: 'USD', units, nanos },
++  categories: [],
++});
++
++describe('Cart line price', () => {
++  it('shows the exact line price for items with cents', () => {
++    cy.intercept('GET', '/api/cart*', {
++      statusCode: 200,
++      body: {
++        userId: 'cypress',
++        items: [
++          { productId: 'TELESCOPE1', quantity: 1, product: product('TELESCOPE1', 'Starsense Explorer Refractor Telescope', 349, 950000000) },
++          { productId: 'CENTS3', quantity: 3, product: product('CENTS3', 'Three Times Cents', 10, 500000000) },
++        ],
++      },
++    }).as('getCart');
++
++    cy.visit('/cart');
++    cy.wait('@getCart');
++
++    cy.contains('Starsense Explorer Refractor Telescope')
++      .parents('a')
++      .parent()
++      .within(() => {
++        getElementByField(CypressFields.ProductPrice).each($el => {
++          expect($el.text()).to.contain('349.95');
++          expect($el.text()).not.to.contain('350.95');
++        });
++      });
++
++    // 3 x $10.50 = $31.50 (nanos carry of 1.5 must add $1, not $2)
++    cy.contains('Three Times Cents')
++      .parents('a')
++      .parent()
++      .within(() => {
++        getElementByField(CypressFields.ProductPrice).last().should('contain', '31.50');
++      });
++  });
++});
++
++export {};

@@ -76,8 +76,13 @@ export function replayCandidate(candidate, catalog) {
     return src;
   };
   const cur = f => fs.readFileSync(path.join(DEMO_DIR, f), "utf8");
+  return replaySources(apply(BUG_FILE, cur(BUG_FILE)), apply(PP_FILE, cur(PP_FILE)), catalog);
+}
+
+// Replay any patched pair of files (e.g. read straight from an agent's working copy) against upstream.
+export function replaySources(cartItemSrc, productPriceSrc, catalog) {
   const orig = { line: linePriceFn(originalSource(BUG_FILE)).fn, total: priceTotalFn(originalSource(PP_FILE)) };
-  const patched = { line: linePriceFn(apply(BUG_FILE, cur(BUG_FILE))).fn, total: priceTotalFn(apply(PP_FILE, cur(PP_FILE))) };
+  const patched = { line: linePriceFn(cartItemSrc).fn, total: priceTotalFn(productPriceSrc) };
   const shown = (impl, p, q) => { const m = impl.line({ units: p.units, nanos: p.nanos, currencyCode: "USD" }, q); return impl.total(Number(m.units), Number(m.nanos)); };
   let cartWrong = 0, cartTotal = 0, otherWrong = 0;
   const examples = [];
