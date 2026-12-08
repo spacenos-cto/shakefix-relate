@@ -6,7 +6,7 @@ Tested on a real open-source shop, the [OpenTelemetry Astronomy Shop](https://gi
 
 | | Measured (`npm run proof`, [results/RESULTS.md](results/RESULTS.md)) |
 |---|---|
-| **1 shake found 1,450 silent victims** | out of 1,450 true (0 missed, 0 false alarms after replay), in **under a second** (544 ms in the committed run), one Cypher statement, 4,000 sessions |
+| **1 shake found 1,450 silent victims** | out of 1,450 true (0 missed, 0 false alarms after replay), in **under a second** (362 ms in the committed run), one Cypher statement, 4,000 sessions |
 | Without the graph | log search: 805 false alarms (64% precision). "Same as the reporter": missed 1,080 of 1,450 (25% recall) |
 | **Scope gate on 12 agent fixes** | matched all 12 hand labels written beforehand. With no gate, **4 harmful fixes ship** (one passes the new regression test but shows wrong prices on the product page for 7 of 10 products) |
 | **Backtest on 10 real human fixes** from the shop's git history | 3 allowed, 1 held for a human, **6 blocked**: real fixes often reach beyond the path ([MISSES.md](MISSES.md)) |
@@ -27,10 +27,10 @@ A server database can't be created and thrown away for every bug report, run ins
 
 | Per bug report | Measured |
 |---|---|
-| **A whole graph per shake**: open a fresh in-process graph, load 428 nodes / 547 relationships of code, compute the scope | **61 ms** |
-| **Gate one agent patch** (one Cypher statement) | **1.9 ms** |
-| Export the shake's graph to one file / close and delete it | 16 ms / 1.7 ms |
-| **The whole lifecycle**, open to delete | **84 ms** |
+| **A whole graph per shake**: open a fresh in-process graph, load 428 nodes / 547 relationships of code, compute the scope | **56 ms** |
+| **Gate one agent patch** (one Cypher statement) | **1.6 ms** |
+| Export the shake's graph to one file / close and delete it | 16 ms / 1.6 ms |
+| **The whole lifecycle**, open to delete | **78 ms** |
 | Servers to run / network calls | **0 / 0** (one process; the engine is a 7 MB WASM module) |
 | Same Cypher on the native CLI and a single-file `.rl` store | **26/26** verdicts identical ([native.json](results/native.json)) |
 | Code + users in one query: which sessions drew the broken function | 1,450 found, 0 missed, **under a second** over 167,508 relationships |
