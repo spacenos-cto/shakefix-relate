@@ -4,93 +4,282 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShakeFix + Relate</title>
-<meta name="description" content="One shake, the graph decides: scope gate and silent-victim finder on Relate WASM, running in your browser.">
+<meta name="description" content="One shake, the graph decides: a per-shake Relate graph gates what an AI fix may touch and finds the silent victims. Recomputed live on Relate WASM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f7f7f5; --card:#fff; --ink:#1b1b1f; --muted:#5d5d66; --line:#e3e3e0; --accent:#0b6bcb;
-          --allow:#137333; --allow-bg:#e6f4ea; --hold:#8a5a00; --hold-bg:#fef3d6; --block:#b3261e; --block-bg:#fce8e6; --code:#f1f1ee; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#111214; --card:#1b1c1f; --ink:#ececef; --muted:#a3a3ad; --line:#2d2e33;
-          --accent:#6ab0ff; --allow:#81c995; --allow-bg:#1e3326; --hold:#f2c35b; --hold-bg:#3a2f12; --block:#f28b82; --block-bg:#3c1f1d; --code:#24252a; } }
+  :root {
+    --bg: #f4f5f7; --surface: #ffffff; --surface-2: #f8f9fb; --ink: #0d1321; --ink-2: #2b3445; --muted: #667085; --faint: #98a2b3;
+    --line: #e4e7ec; --line-2: #eef0f3; --accent: #1652f0; --accent-soft: #e9efff;
+    --allow: #13795b; --allow-bg: #e6f4ee; --hold: #a15c00; --hold-bg: #fff3dc; --block: #c4321f; --block-bg: #fdeceb;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 24px rgba(16,24,40,.06);
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0e1116; --surface: #161a21; --surface-2: #1b2029; --ink: #eef1f6; --ink-2: #c9d0db; --muted: #9aa4b2; --faint: #6b7686;
+    --line: #2a313c; --line-2: #222832; --accent: #6d97ff; --accent-soft: #1d2a4a;
+    --allow: #4cc38a; --allow-bg: #15302a; --hold: #f0b44c; --hold-bg: #3a2c12; --block: #ff7a66; --block-bg: #3d1d1a; --shadow: none; } }
+  :root[data-theme="dark"] { --bg: #0e1116; --surface: #161a21; --surface-2: #1b2029; --ink: #eef1f6; --ink-2: #c9d0db; --muted: #9aa4b2; --faint: #6b7686;
+    --line: #2a313c; --line-2: #222832; --accent: #6d97ff; --accent-soft: #1d2a4a;
+    --allow: #4cc38a; --allow-bg: #15302a; --hold: #f0b44c; --hold-bg: #3a2c12; --block: #ff7a66; --block-bg: #3d1d1a; --shadow: none; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
-  h1 { font-size: 28px; margin: 0 0 4px; } h2 { font-size: 19px; margin: 0 0 12px; }
-  .sub { color: var(--muted); margin: 0 0 20px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin:16px 0; }
-  .status { font-size: 13px; color: var(--muted); }
-  .chain { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin: 8px 0; }
-  .node { border:1px solid var(--line); border-radius:8px; padding:4px 8px; font: 13px ui-monospace, Consolas, monospace; background: var(--code); }
-  .node.hold { border-color: var(--hold); background: var(--hold-bg); }
-  .arrow { color: var(--muted); }
-  .chip { display:inline-block; border-radius: 999px; padding: 1px 9px; font-weight:600; font-size:12px; }
-  .ALLOW { color:var(--allow); background:var(--allow-bg); } .HOLD { color:var(--hold); background:var(--hold-bg); } .BLOCK { color:var(--block); background:var(--block-bg); }
-  table { width:100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: 13px; }
-  tr.click { cursor: pointer; } tr.click:hover { background: var(--code); }
-  .big { font-size: 44px; font-weight: 700; line-height: 1.1; }
-  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  .stat { border:1px solid var(--line); border-radius:10px; padding:12px; }
-  .stat .label { color: var(--muted); font-size: 13px; }
-  pre, textarea { font: 12.5px/1.45 ui-monospace, Consolas, monospace; background: var(--code); color: var(--ink); border-radius: 8px; border:1px solid var(--line); }
-  pre { padding: 10px; overflow-x: auto; white-space: pre; margin: 8px 0; }
-  textarea { width: 100%; min-height: 140px; padding: 10px; }
-  button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
-  button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
-  .row { display:flex; gap:8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
-  .why { color: var(--muted); font-size: 13px; }
-  .scroll { overflow-x: auto; }
-  details summary { cursor: pointer; color: var(--accent); }
+  html { -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+  code, .mono { font-family: var(--mono); font-size: .88em; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+  /* top bar */
+  header.top { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  header.top .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 17px; }
+  .brand .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 14px; }
+  .brand .plus { color: var(--faint); font-weight: 500; }
+  .crumb { color: var(--muted); font-size: 13.5px; display: flex; gap: 8px; align-items: center; }
+  .crumb b { color: var(--ink-2); font-weight: 600; }
+  .spacer { flex: 1; }
+  .engine { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; background: var(--surface-2); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+  .dot.live { background: var(--allow); }
+  .dot.busy { background: var(--hold); animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  /* hero */
+  .hero { padding: 36px 0 8px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: stretch; }
+  .eyebrow { font-size: 12.5px; font-weight: 600; color: var(--accent); letter-spacing: .02em; margin-bottom: 10px; }
+  h1 { font-size: 40px; line-height: 1.08; letter-spacing: -.025em; margin: 0 0 14px; font-weight: 800; }
+  .lede { color: var(--ink-2); font-size: 16.5px; margin: 0; max-width: 560px; }
+  .report { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .report .who { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .quote { font-size: 19px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+  .pricecmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .price { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
+  .price .k { font-size: 12px; color: var(--muted); }
+  .price .v { font: 700 26px/1.2 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .price.bad .v { color: var(--block); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .price.good .v { color: var(--allow); }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fact { font: 500 12px var(--mono); color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+
+  /* headline numbers */
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 26px 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+  .num { padding: 20px 22px; border-right: 1px solid var(--line-2); }
+  .num:last-child { border-right: 0; }
+  .num .k { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .num .v { font: 800 38px/1.1 var(--sans); letter-spacing: -.03em; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .num .s { font-size: 12.5px; color: var(--muted); }
+  .num .v .unit { font-size: 20px; font-weight: 700; color: var(--muted); margin-left: 2px; }
+  .skel { color: transparent !important; background: linear-gradient(90deg, var(--line-2), var(--line), var(--line-2)); background-size: 200% 100%; border-radius: 8px; animation: sk 1.2s linear infinite; }
+  @keyframes sk { to { background-position: -200% 0; } }
+
+  /* sections */
+  section.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); margin: 22px 0; }
+  .card-h { display: flex; align-items: baseline; gap: 14px; padding: 20px 24px 0; }
+  .step { font: 600 12px var(--mono); color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 7px; }
+  h2 { margin: 0; font-size: 21px; letter-spacing: -.015em; font-weight: 750; }
+  .card-sub { color: var(--muted); font-size: 14px; padding: 6px 24px 0; max-width: 860px; }
+  .card-b { padding: 18px 24px 24px; }
+
+  /* graph */
+  #graph svg { width: 100%; height: auto; display: block; }
+  .gnode rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+  .gnode.path rect { stroke: var(--allow); fill: var(--allow-bg); }
+  .gnode.shared rect { stroke: var(--hold); fill: var(--hold-bg); }
+  .gnode.screen rect { stroke: var(--ink-2); fill: var(--surface); stroke-width: 1.6; }
+  .gnode.off rect { stroke: var(--line); fill: var(--surface-2); stroke-dasharray: 4 3; }
+  .gnode.other rect { fill: var(--surface-2); stroke: var(--line); }
+  .gnode text { font: 600 13px var(--mono); fill: var(--ink); }
+  .gnode .meta { font: 500 11px var(--sans); fill: var(--muted); }
+  .gnode.off text { fill: var(--muted); }
+  .gedge { fill: none; stroke: var(--faint); stroke-width: 1.4; }
+  .gedge.path { stroke: var(--allow); stroke-width: 2.2; }
+  .gedge.shared { stroke: var(--hold); stroke-dasharray: 5 4; }
+  .gedge.off { stroke: var(--faint); stroke-dasharray: 3 4; }
+  .xmark { fill: var(--block-bg); stroke: var(--block); }
+  .xmark-t { fill: var(--block); font: 700 11px var(--sans); }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; border: 1.5px solid; }
+  .reveal { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* gate */
+  .gate { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 10px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
+  tr.row { cursor: pointer; transition: background .15s; }
+  tr.row:hover { background: var(--surface-2); }
+  tr.row.sel { background: var(--accent-soft); }
+  tr.row.sel td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .pid { font: 600 12.5px var(--mono); color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font: 700 11.5px var(--sans); letter-spacing: .03em; border-radius: 999px; padding: 3px 10px; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .ALLOW { color: var(--allow); background: var(--allow-bg); } .HOLD { color: var(--hold); background: var(--hold-bg); } .BLOCK { color: var(--block); background: var(--block-bg); }
+  .match { color: var(--allow); font-weight: 700; } .mismatch { color: var(--block); font-weight: 700; }
+  .detail { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--surface-2); align-self: start; position: sticky; top: 80px; }
+  .detail h3 { margin: 0 0 4px; font-size: 17px; letter-spacing: -.01em; }
+  .detail .verdict { margin: 10px 0 14px; display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ink-2); }
+  .frow { border-top: 1px solid var(--line); padding: 12px 0; }
+  .frow .f { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .frow code { color: var(--ink); font-weight: 600; }
+  .frow .why { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .via { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }
+  .via span { font: 500 11.5px var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; }
+  .via b { color: var(--faint); font-weight: 400; }
+  details.mine { margin-top: 16px; }
+  details summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
+  textarea { width: 100%; min-height: 130px; margin-top: 10px; padding: 12px; font: 12.5px/1.5 var(--mono); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+  button { font: 600 14px var(--sans); background: var(--ink); color: var(--surface); border: 0; border-radius: 9px; padding: 9px 16px; cursor: pointer; }
+  pre { font: 12px/1.5 var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; color: var(--ink-2); margin: 10px 0 0; }
+
+  /* victims */
+  .vgrid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; }
+  .panel { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--surface); }
+  .panel h4 { margin: 0 0 2px; font-size: 14px; }
+  .panel .s { color: var(--muted); font-size: 12.5px; }
+  .bars { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .bar .lab { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .bar .lab b { font-weight: 600; }
+  .bar .lab span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .track { height: 12px; border-radius: 6px; background: var(--line-2); display: flex; overflow: hidden; }
+  .seg { height: 100%; transition: width 1s cubic-bezier(.2,.8,.2,1); width: 0; }
+  .seg.tp { background: var(--allow); } .seg.fp { background: var(--block); opacity: .75; } .seg.miss { background: repeating-linear-gradient(45deg, var(--line), var(--line) 3px, transparent 3px, transparent 6px); }
+  .bar.best .lab b { color: var(--allow); }
+  .keyrow { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .keyrow i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  #timeline svg { width: 100%; height: auto; display: block; margin-top: 10px; }
+  .tl-bar { fill: var(--accent); opacity: .85; }
+  .tl-axis { stroke: var(--line); } .tl-t { fill: var(--muted); font: 500 11px var(--sans); }
+  .tl-mark { stroke-width: 1.5; } .tl-mark-t { font: 600 11px var(--sans); }
+  .notice { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface-2); display: grid; grid-template-columns: auto 1fr; gap: 12px; }
+  .notice .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 800; }
+  .notice .t { font-size: 13px; color: var(--muted); } .notice .m { font-size: 14.5px; }
+
+  /* precedent */
+  .prec { display: flex; flex-direction: column; }
+  .prow { display: grid; grid-template-columns: 74px 1fr 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line-2); align-items: center; }
+  .prow:first-child { border-top: 0; }
+  .score { font: 700 15px var(--sans); font-variant-numeric: tabular-nums; }
+  .score .sb { height: 4px; border-radius: 2px; background: var(--line-2); margin-top: 5px; overflow: hidden; } .score .sb i { display: block; height: 100%; background: var(--accent); }
+  .ptitle { font-weight: 600; font-size: 14px; } .ptitle a { color: inherit; text-decoration: none; } .ptitle a:hover { text-decoration: underline; }
+  .psha { font: 500 12px var(--mono); color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font: 500 11.5px var(--mono); border-radius: 5px; padding: 2px 7px; background: var(--allow-bg); color: var(--allow); }
+  .prow.top { background: linear-gradient(90deg, var(--accent-soft), transparent 70%); border-radius: 10px; padding-left: 10px; }
+
+  /* console */
+  .console-out { max-height: 320px; overflow: auto; margin-top: 10px; }
+  footer { color: var(--muted); font-size: 13px; padding: 10px 0 48px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  .loadbar { height: 3px; background: var(--line-2); position: fixed; top: 60px; left: 0; right: 0; z-index: 6; }
+  .loadbar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+
+  @media (max-width: 900px) {
+    .hero, .gate, .vgrid { grid-template-columns: 1fr; }
+    .numbers { grid-template-columns: 1fr 1fr; }
+    .num:nth-child(2) { border-right: 0; } .num { border-bottom: 1px solid var(--line-2); }
+    h1 { font-size: 30px; } .crumb { display: none; } .detail { position: static; }
+    .prow { grid-template-columns: 60px 1fr; } .prow .chips { grid-column: 2; }
+  }
+  @media (max-width: 520px) { .wrap { padding: 0 16px; } .numbers { grid-template-columns: 1fr; } .num { border-right: 0; } .engine span.long { display: none; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>ShakeFix + Relate</h1>
-  <p class="sub">One shake. The graph decides what an AI fix may touch, and who else was hurt and never said so.
-    Everything below is recomputed live in your browser by <b>Relate WASM 1.5.0</b> from the same Cypher file the CLI uses.</p>
-  <div class="card"><div class="status" id="status">Loading Relate WASM…</div></div>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</div>
+    <div class="crumb">Case <b>#1</b> · <span class="mono">/cart</span> · build <b class="mono">b2</b></div>
+    <div class="spacer"></div>
+    <div class="engine"><span class="dot busy" id="dot"></span><span id="engine">Starting Relate WASM…</span></div>
+  </div>
+</header>
+<div class="loadbar"><i id="loadbar"></i></div>
 
-  <div class="card" id="shake" hidden>
-    <h2>1 · The shake</h2>
-    <p id="said"></p>
-    <div class="why">Screen → component the user pointed at → the element (scope = this render path):</div>
-    <div class="chain" id="chain"></div>
-    <div class="why" id="guards"></div>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">OpenTelemetry Astronomy Shop · real code · one injected bug</div>
+      <h1>One shake.<br>The graph decides.</h1>
+      <p class="lede">A shopper shakes her phone at a wrong price. An AI agent proposes fixes. A throwaway Relate graph decides what a fix may touch, then finds everyone else who saw the same wrong price and never said a word.</p>
+    </div>
+    <div class="report" id="report">
+      <div class="who"><div class="avatar">S</div><span id="who">Shake report</span></div>
+      <div class="quote" id="quote">…</div>
+      <div class="pricecmp">
+        <div class="price bad"><div class="k">Cart line showed</div><div class="v" id="pbad">—</div></div>
+        <div class="price good"><div class="k">Real price</div><div class="v" id="pgood">—</div></div>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
   </div>
 
-  <div class="card" id="gate" hidden>
-    <h2>2 · Scope gate: 12 fixes an agent might propose</h2>
-    <div class="why">ALLOW = on the path, drawn only on this screen. HOLD = a human approves (the graph names the other screens). BLOCK = off the path or touches a guard test. Click a row.</div>
-    <div class="scroll"><table id="gateTable"></table></div>
-    <div id="gateDetail"></div>
-    <details><summary>Paste your own diff</summary>
-      <textarea id="myDiff" placeholder="diff --git a/src/frontend/... b/src/frontend/..."></textarea>
-      <div class="row"><button id="checkMine">Check it</button><span class="why">Unified diff against the injected-bug tree (Astronomy Shop 3.1.0).</span></div>
-      <div id="mineOut"></div>
-    </details>
+  <div class="numbers">
+    <div class="num"><div class="k">Silent victims found</div><div class="v skel" id="n1">0000</div><div class="s" id="n1s">from one shake</div></div>
+    <div class="num"><div class="k">Missed vs ground truth</div><div class="v skel" id="n2">0</div><div class="s" id="n2s">oracle replays every session</div></div>
+    <div class="num"><div class="k">Victim query</div><div class="v skel" id="n3">000</div><div class="s" id="n3s">one Cypher statement</div></div>
+    <div class="num"><div class="k">Gate verdicts = labels</div><div class="v skel" id="n4">00</div><div class="s">labels written before the run</div></div>
   </div>
 
-  <div class="card" id="victims" hidden>
-    <h2>3 · Silent victims</h2>
-    <div class="grid" id="vStats"></div>
-    <div class="scroll"><table id="vTable"></table></div>
-    <details><summary>The Cypher that found them</summary><pre id="vQuery"></pre></details>
-  </div>
+  <section class="card" id="sec-scope">
+    <div class="card-h"><span class="step">01</span><h2>The shake becomes a graph</h2></div>
+    <div class="card-sub">The screen she saw, the component she pointed at, and every file between them: that path is all a fix may touch. Files also drawn on other screens need a human. Everything else is off the path.</div>
+    <div class="card-b"><div id="graph"></div>
+      <div class="legend"><span><i style="border-color:var(--allow);background:var(--allow-bg)"></i>On the path · ALLOW</span><span><i style="border-color:var(--hold);background:var(--hold-bg)"></i>Shared with other screens · HOLD</span><span><i style="border-color:var(--faint);border-style:dashed"></i>Off the path · BLOCK</span><span id="guards"></span></div>
+    </div>
+  </section>
 
-  <div class="card" id="prec" hidden>
-    <h2>4 · Fix precedent (vector search + traversal, one statement)</h2>
-    <div class="scroll"><table id="pTable"></table></div>
-  </div>
+  <section class="card" id="sec-gate">
+    <div class="card-h"><span class="step">02</span><h2>AI proposes. The graph decides.</h2></div>
+    <div class="card-sub">Twelve fixes a coding agent might propose, each checked by one Cypher statement against this shake's graph. Labels were written before the gate ran. Select a row.</div>
+    <div class="card-b gate">
+      <div>
+        <table id="gateTable"></table>
+        <details class="mine"><summary>Check your own diff</summary>
+          <textarea id="myDiff" placeholder="diff --git a/src/frontend/... b/src/frontend/..."></textarea>
+          <div style="margin-top:10px"><button id="checkMine">Run the gate</button></div>
+          <div id="mineOut"></div>
+        </details>
+      </div>
+      <div class="detail" id="detail"></div>
+    </div>
+  </section>
 
-  <div class="card" id="console" hidden>
-    <h2>Cypher console</h2>
-    <textarea id="q">MATCH (s:Screen)-[:ENTRY]->(f:File)
-RETURN s.route AS screen, f.path AS entry,
-       COUNT { (f)-[:RENDERS]->+(:File) } AS renderPaths
-ORDER BY screen</textarea>
-    <div class="row"><button id="run">Run</button><span class="why" id="qms"></span></div>
-    <div class="scroll" id="qOut"></div>
-  </div>
-  <p class="why">Data: OpenTelemetry Astronomy Shop (Apache-2.0) at a pinned commit; sessions simulated from its own load generator. Source and method: see the repository README.</p>
+  <section class="card" id="sec-victims">
+    <div class="card-h"><span class="step">03</span><h2>Who else saw it, and said nothing?</h2></div>
+    <div class="card-sub">One statement joins the code (which function broke, which screens draw it) to the runtime (each session's build and screens). Then the fix's own code replays what each candidate saw.</div>
+    <div class="card-b vgrid">
+      <div class="panel">
+        <h4>Found vs the true count</h4><div class="s" id="truth">Ground truth: replaying every cart view of every session, no graph.</div>
+        <div class="bars" id="bars"></div>
+        <div class="keyrow"><span><i style="background:var(--allow)"></i>Right</span><span><i style="background:var(--block);opacity:.75"></i>False alarm</span><span><i style="background:repeating-linear-gradient(45deg,var(--faint),var(--faint) 2px,transparent 2px,transparent 4px)"></i>Missed</span></div>
+      </div>
+      <div class="panel" id="timeline">
+        <h4>When they saw it</h4><div class="s">Victims by hour of first cart view · 48 h of sessions</div>
+        <div id="tl"></div>
+        <div class="notice" id="notice" hidden><div class="ic">✓</div><div><div class="t">Notice to each victim (sent only after a person approves)</div><div class="m" id="noticeText"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec-prec">
+    <div class="card-h"><span class="step">04</span><h2>Has this been fixed before?</h2></div>
+    <div class="card-sub">Vector search over 22 real fix commits from the shop's history, then a traversal to the files each touched, in one statement. Green files are on this shake's path.</div>
+    <div class="card-b"><div class="prec" id="prec"></div></div>
+  </section>
+
+  <section class="card" id="sec-console">
+    <div class="card-h"><span class="step">05</span><h2>Ask the graph yourself</h2></div>
+    <div class="card-b">
+      <textarea id="q">MATCH (s:Screen)-[:ENTRY]->(f:File)
+RETURN s.route AS screen, COUNT { (f)-[:RENDERS]->+(:File) } AS renderPaths
+ORDER BY renderPaths DESC</textarea>
+      <div style="margin-top:10px;display:flex;gap:12px;align-items:center"><button id="run">Run on this shake's graph</button><span class="s" id="qms" style="color:var(--muted);font-size:13px"></span></div>
+      <div class="console-out" id="qOut"></div>
+    </div>
+  </section>
+
+  <footer>Engine: <a href="https://github.com/relatedb/relate">Relate</a> WASM 1.5.0, in this tab. App under test: <a href="https://github.com/open-telemetry/opentelemetry-demo">OpenTelemetry Astronomy Shop</a> 3.1.0 (Apache-2.0). Sessions are simulated from the shop's own load generator. Source, method and misses: <a href="https://github.com/spacenos-cto/shakefix-relate">github.com/spacenos-cto/shakefix-relate</a>.</footer>
 </main>
 <script type="module" src="app.mjs"></script>
 </body>

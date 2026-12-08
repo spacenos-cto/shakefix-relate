@@ -26,5 +26,5 @@ Written so you don't have to find them.
 
 1. **Native `.rl` is checked, not the main path.** `npm run native` loads the per-shake graph into a real `.rl` file with the official Relate CLI 1.5.0 and runs the gate statement there: 26/26 file verdicts match the WASM run ([results/native.json](results/native.json)). But the main pipeline and the silent-victim search run on WASM in memory; the 41,611-step store was not loaded into a `.rl` file.
 2. **Relate's own MCP server** (`relate serve`) is not used; our MCP server wraps the WASM engine. Relate's own agent skill was installed and checked on the build machine (`relate skill install --agent claude-code`), but our agent flow does not depend on it.
-3. **Session loading in the browser is slow** (20–60 s for 41,611 screen views on the page thread). A Web Worker with OPFS would fix it.
+3. **Session loading in the browser takes 15–40 s** (41,611 screen views, in a Web Worker so the page stays usable). Persisting the store with OPFS would make repeat visits instant.
 4. **No real users have been notified**: `notices.csv` is a list of simulated sessions.

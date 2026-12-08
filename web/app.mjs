@@ -1,122 +1,205 @@
-// Browser view: Relate WASM + the SAME loaders (src/load.mjs), gate (src/gate.mjs) and Cypher file
-// (cypher/shakefix.cypher) that `npm run proof` uses in Node.
+// Browser view: Relate WASM + the SAME loaders (src/load.mjs), portable core (src/core.mjs) and Cypher file
+// (cypher/shakefix.cypher) that `npm run proof` uses in Node. The runtime layer loads in a Web Worker.
 import init, { RelateDb } from "https://cdn.jsdelivr.net/npm/@relate/relate-wasm@1.5.0/relate.js";
-import { loadCodeGraph, loadSessions } from "../src/load.mjs";
-import { checkPatch } from "../src/gate.mjs";
+import { createCore, parseQueries } from "../src/core.mjs";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const short = f => String(f).replace("src/frontend/", "");
-const chip = v => `<span class="chip ${v}">${v}</span>`;
-const status = t => { $("status").textContent = t; };
+const base = f => String(f).split("/").pop();
+const pill = v => `<span class="pill ${v}">${v}</span>`;
+const fmt = n => Number(n).toLocaleString("en-US");
+const usd = v => `$${Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const clock = s => { const d = Math.floor(s / 86400) + 1, h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60); return `day ${d}, ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`; };
+let statements = 0;
+const theme = new URLSearchParams(location.search).get("theme");
+if (theme) document.documentElement.dataset.theme = theme;
+const engine = (t, state = "busy") => { $("engine").textContent = t; $("dot").className = `dot ${state}`; };
+const progress = p => { $("loadbar").style.width = `${Math.round(p * 100)}%`; if (p >= 1) setTimeout(() => $("loadbar").parentElement.style.opacity = 0, 400); };
+const setNum = (id, html) => { const el = $(id); el.classList.remove("skel"); el.innerHTML = html; };
 
 class Graph {
-  constructor() { this.db = new RelateDb(); this.log = []; }
+  constructor() { this.db = new RelateDb(); }
   run(query, params = null) {
     const env = JSON.parse(this.db.execute(query, params ? JSON.stringify(params) : null));
     if (env.error) throw new Error(env.error);
-    this.log.push({ query, ms: env.elapsed_ms });
+    statements++;
     return env.rows;
   }
+  close() { this.db.free(); }
 }
-function parseQueries(text) {
-  const out = {}; let name = null, buf = [];
-  for (const line of text.split(/\r?\n/)) {
-    const m = line.match(/^\/\/ name: (\S+)/);
-    if (m) { if (name) out[name] = buf.join("\n").trim(); name = m[1]; buf = []; } else if (name) buf.push(line);
-  }
-  if (name) out[name] = buf.join("\n").trim();
-  return out;
+
+// ---------- 01: the scope graph, drawn ----------
+function drawGraph(scope, blocked) {
+  const W = 1180, H = 420, nw = 196, nh = 58;
+  const byName = Object.fromEntries(scope.map(s => [base(s.file), s]));
+  const chain = ["index.tsx", "CartDetail.tsx", "CartItems.tsx", "CartItem.tsx", "ProductPrice.tsx"];
+  const yMid = 178;
+  const nodes = [], edges = [];
+  chain.forEach((n, i) => {
+    const s = byName[n]; if (!s) return;
+    const shared = s.alsoOn.length > 0;
+    nodes.push({ id: n, x: 18 + i * 236, y: yMid, w: nw, h: nh, cls: i === 0 ? "screen" : shared ? "shared" : "path",
+      label: i === 0 ? "cart/index.tsx" : n, meta: i === 0 ? "screen she saw · /cart" : shared ? `also on ${s.alsoOn.length} screens · HOLD` : n === "CartItem.tsx" ? "she pointed here · ALLOW" : "only on /cart · ALLOW" });
+    if (i > 0) edges.push({ a: chain[i - 1], b: n, cls: shared ? "shared" : "path" });
+  });
+  const pp = byName["ProductPrice.tsx"];
+  (pp?.alsoOn ?? []).forEach((r, i) => {
+    const id = `screen:${r}`;
+    nodes.push({ id, x: 610 + i * 190, y: 34, w: 174, h: 44, cls: "other", label: r.replace("[productId]", "[id]").replace("[orderId]", "[id]"), meta: "another screen" });
+    edges.push({ a: id, b: "ProductPrice.tsx", cls: "shared", down: true });
+  });
+  blocked.forEach((b, i) => {
+    const id = `off:${b.file}`;
+    nodes.push({ id, x: 254 + i * 236, y: 330, w: nw, h: nh, cls: "off", label: base(b.file), meta: b.via.length ? `${b.via.length - 1} hop${b.via.length === 2 ? "" : "s"} away · BLOCK` : "no path · BLOCK", via: b.via });
+    edges.push({ a: "index.tsx", b: id, cls: "off", off: true });
+  });
+  const N = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const curve = e => {
+    const a = N[e.a], b = N[e.b];
+    if (e.down) { const x1 = a.x + a.w / 2, y1 = a.y + a.h, x2 = b.x + b.w / 2 + (a.x - 800) / 8, y2 = b.y; return `M${x1},${y1} C${x1},${y1 + 40} ${x2},${y2 - 50} ${x2},${y2}`; }
+    if (e.off) { const x1 = a.x + a.w / 2, y1 = a.y + a.h, x2 = b.x + b.w / 2, y2 = b.y; return `M${x1},${y1} C${x1},${y1 + 70} ${x2},${y2 - 60} ${x2},${y2}`; }
+    const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2; return `M${x1},${y1} C${x1 + 20},${y1} ${x2 - 20},${y2} ${x2},${y2}`;
+  };
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scope graph for this shake">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--allow)"/></marker></defs>
+    ${edges.map((e, i) => `<path class="gedge ${e.cls} reveal" data-o="${e.off ? 30 + i : i}" d="${curve(e)}" ${e.cls === "path" ? 'marker-end="url(#arr)"' : ""}/>`).join("")}
+    ${edges.filter(e => e.off).map((e, i) => { const b = N[e.b]; const x = b.x + b.w / 2, y = b.y - 30; return `<g class="reveal" data-o="${40 + i}"><circle class="xmark" cx="${x}" cy="${y}" r="10"/><text class="xmark-t" x="${x}" y="${y + 4}" text-anchor="middle">✕</text></g>`; }).join("")}
+    ${nodes.map((n, i) => `<g transform="translate(${n.x},${n.y})"><g class="gnode ${n.cls} reveal" data-o="${n.cls === "off" ? 35 + i : n.cls === "other" ? 20 + i : i}"><title>${esc(n.via?.length ? "nearest link: " + n.via.map(base).join(" → ") : n.label)}</title>
+      <rect width="${n.w}" height="${n.h}" rx="10"/><text x="14" y="${n.h > 50 ? 25 : 20}">${esc(n.label)}</text><text class="meta" x="14" y="${n.h > 50 ? 44 : 35}">${esc(n.meta)}</text></g></g>`).join("")}
+    <text x="18" y="${yMid - 18}" style="font:600 12px var(--sans);fill:var(--allow)">THE PATH A FIX MAY TOUCH</text>
+    <text x="18" y="352" style="font:600 12px var(--sans);fill:var(--faint)">WHAT THE AGENT</text>
+    <text x="18" y="368" style="font:600 12px var(--sans);fill:var(--faint)">TRIED INSTEAD</text>
+  </svg>`;
+  $("graph").innerHTML = svg;
+  const els = [...$("graph").querySelectorAll(".reveal")].sort((a, b) => a.dataset.o - b.dataset.o);
+  els.forEach((el, k) => setTimeout(() => el.classList.add("in"), 120 + k * 70));
 }
-const table = (rows, cols) => `<table><tr>${cols.map(c => `<th>${esc(c[0])}</th>`).join("")}</tr>${rows.map(r => `<tr>${cols.map(c => `<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</table>`;
+
+// ---------- 02: the gate ----------
+function renderGate(results) {
+  $("gateTable").innerHTML = `<tr><th></th><th>What the agent proposed</th><th>Label</th><th>Graph</th><th></th></tr>` + results.map((r, i) =>
+    `<tr class="row" data-i="${i}" data-id="${r.id}"><td class="pid">${r.id}</td><td>${esc(r.title)}</td><td>${pill(r.expect)}</td><td>${pill(r.res.verdict)}</td><td class="${r.res.verdict === r.expect ? "match" : "mismatch"}">${r.res.verdict === r.expect ? "✓" : "✗"}</td></tr>`).join("");
+  const select = i => {
+    document.querySelectorAll("#gateTable tr.row").forEach(tr => tr.classList.toggle("sel", Number(tr.dataset.i) === i));
+    $("detail").innerHTML = detailHtml(results[i].id, results[i].title, results[i].res);
+  };
+  document.querySelectorAll("#gateTable tr.row").forEach(tr => tr.onclick = () => select(Number(tr.dataset.i)));
+  const want = new URLSearchParams(location.search).get("patch") ?? "P03";
+  select(Math.max(0, results.findIndex(r => r.id === want)));
+}
+function detailHtml(id, title, res) {
+  const why = { ALLOW: "Ships once its regression test passes.", HOLD: "Waits for a person, who sees the reason.", BLOCK: "Goes back to the agent." }[res.verdict];
+  return `<div class="pid">${esc(id)}</div><h3>${esc(title)}</h3>
+    <div class="verdict">${pill(res.verdict)}<span>${esc(res.note ?? why)}</span></div>
+    ${res.files.map(f => `<div class="frow"><div class="f"><code>${esc(short(f.file))}</code>${pill(f.verdict)}</div>
+      <div class="why">${esc(f.fn !== "(file level)" && f.fn !== "(new file)" ? f.fn + "() · " : "")}${esc(f.why)}</div>
+      ${f.via?.length ? `<div class="via">${f.via.map(v => `<span>${esc(base(v))}</span>`).join("<b>→</b>")}</div>` : ""}</div>`).join("")}`;
+}
+
+// ---------- 03: victims ----------
+function renderBars(m, truth, live) {
+  const rows = [["Reports only (today)", m.reportsOnly], ["Log search, no graph", m.logSearch], ["Same as the reporter, no graph", m.sameAsReporter],
+    ["Graph", m.graphCandidates], ["Graph + replay", { ...m.graphPlusReplay, found: live, truePositives: live, falseAlarms: 0, missed: truth - live }]];
+  const max = Math.max(...rows.map(([, x]) => x.truePositives + x.falseAlarms + x.missed));
+  $("bars").innerHTML = rows.map(([n, x], i) => `<div class="bar ${i === 4 ? "best" : ""}"><div class="lab"><b>${n}</b><span>${fmt(x.found)} found · ${fmt(x.falseAlarms)} false · ${fmt(x.missed)} missed</span></div>
+    <div class="track"><div class="seg tp" data-w="${(100 * x.truePositives) / max}"></div><div class="seg fp" data-w="${(100 * x.falseAlarms) / max}"></div><div class="seg miss" data-w="${(100 * x.missed) / max}"></div></div></div>`).join("");
+  requestAnimationFrame(() => document.querySelectorAll(".seg").forEach((s, k) => setTimeout(() => s.style.width = `${s.dataset.w}%`, 80 * Math.floor(k / 3))));
+}
+function renderTimeline(victims, data) {
+  const W = 560, H = 210, pad = 30, bins = new Array(48).fill(0);
+  for (const v of victims) bins[Math.min(47, Math.floor(v.firstSeen / 3600))]++;
+  const max = Math.max(...bins, 1), bw = (W - pad * 2) / 48, x = h => pad + h * bw, y = c => H - 30 - ((H - 60) * c) / max;
+  const ship = data.builds.find(b => b.id === "b2").deployedAt, shake = data.payload.at / 3600, fix = data.fixT / 3600;
+  const mark = (h, label, color, dy, anchor = "start") => `<line class="tl-mark" x1="${x(h)}" x2="${x(h)}" y1="18" y2="${H - 30}" stroke="${color}"/><text class="tl-mark-t" x="${x(h) + (anchor === "end" ? -4 : 4)}" y="${18 + dy}" fill="${color}" text-anchor="${anchor}">${label}</text>`;
+  $("tl").innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+    <rect x="${x(ship)}" y="18" width="${x(fix) - x(ship)}" height="${H - 48}" fill="var(--block-bg)" opacity=".6"/>
+    ${bins.map((c, h) => c ? `<rect class="tl-bar" x="${x(h) + 1}" y="${y(c)}" width="${bw - 2}" height="${H - 30 - y(c)}" rx="1.5"/>` : "").join("")}
+    <line class="tl-axis" x1="${pad}" x2="${W - pad}" y1="${H - 30}" y2="${H - 30}"/>
+    ${[0, 12, 24, 36, 48].map(h => `<text class="tl-t" x="${x(h)}" y="${H - 12}" text-anchor="middle">${h === 48 ? "48 h" : (h < 24 ? "day 1 " : "day 2 ") + String(h % 24).padStart(2, "0") + ":00"}</text>`).join("")}
+    ${mark(ship, "bad build ships", "var(--block)", 12)}${mark(shake, "the shake", "var(--accent)", 12, "end")}${mark(fix, "fix live", "var(--allow)", 28)}
+  </svg>`;
+}
 
 async function main() {
   const t0 = performance.now();
+  engine("Starting Relate WASM…"); progress(0.05);
   await init();
-  status("Fetching data and Cypher…");
   const [data, qText] = await Promise.all([fetch("data/demo.json").then(r => r.json()), fetch("../cypher/shakefix.cypher").then(r => r.text())]);
-  const Q = parseQueries(qText);
+  progress(0.15);
   const p = data.payload;
+  const product = data.catalog.find(c => p.said.includes(c.name));
+  const m = p.said.match(/says \$([\d.]+); it should be \$([\d.]+)/);
+  $("who").textContent = `Shake report · session ${p.session} · ${clock(p.at)}`;
+  $("quote").textContent = `“My cart says $${m?.[1]} for the ${product?.name ?? "item"}. The price is $${m?.[2]}.”`;
+  $("pbad").textContent = `$${m?.[1]}`; $("pgood").textContent = `$${m?.[2]}`;
+  $("facts").innerHTML = [`screen ${p.route}`, `pointed at ${p.componentStack[0]}`, `build ${p.build}`, `API sent the right price`].map(f => `<span class="fact">${esc(f)}</span>`).join("");
 
-  // per-shake throwaway graph (code layer + the shake)
-  status("Building the per-shake graph…");
-  const sg = new Graph();
-  loadCodeGraph(sg, data.codegraph);
-  const [owner] = sg.run(Q.owner_file, { owner: p.componentStack[0] });
-  const scope = sg.run(Q.scope, { route: p.route, ownerFile: owner.file, element: p.element });
-  const guards = sg.run(Q.guard_tests, { route: p.route, scopeFiles: scope.map(s => s.file) });
-  sg.run(Q.make_shake_graph, { ...p, scope, guards: guards.map(g => g.test) });
-
-  $("said").innerHTML = `<b>“${esc(p.said)}”</b><br><span class="why">Session ${esc(p.session)}, build ${esc(p.build)}, screen <code>${esc(p.route)}</code>, element <code>${esc(p.element)}</code>. The network log shows the API sent the right price, so the data layer is out of scope.</span>`;
-  const order = ["pages/cart/index.tsx", "components/Cart/CartDetail.tsx", "components/CartItems/CartItems.tsx", "components/CartItems/CartItem.tsx", "components/ProductPrice/ProductPrice.tsx"];
-  const byFile = Object.fromEntries(scope.map(s => [short(s.file), s]));
-  $("chain").innerHTML = order.filter(f => byFile[f]).map(f => `<span class="node ${byFile[f].alsoOn.length ? "hold" : ""}" title="${byFile[f].alsoOn.length ? "also drawn on " + esc(byFile[f].alsoOn.join(", ")) : "only on this screen"}">${esc(f.startsWith("pages/") ? f.replace("pages/", "") : f.split("/").pop())}${byFile[f].alsoOn.length ? ` · shared with ${byFile[f].alsoOn.length} screens` : ""}</span>`).join('<span class="arrow">→</span>')
-    + `<span class="why">&nbsp;+ ${scope.length - order.filter(f => byFile[f]).length} style files</span>`;
-  $("guards").innerHTML = `Guard tests (may not be edited): ${guards.map(g => `<code>${esc(short(g.test))}</code>`).join(", ")}`;
-  $("shake").hidden = false;
-
-  // gate over the 12 patches, live
-  const results = data.patches.map(pt => ({ ...pt, res: checkPatch(sg, Q, { shakeId: p.shakeId, route: p.route, diff: pt.diff }) }));
-  $("gateTable").innerHTML = `<tr><th>Patch</th><th>What the agent proposed</th><th>Label (written first)</th><th>Graph verdict</th></tr>` +
-    results.map((r, i) => `<tr class="click" data-i="${i}"><td>${r.id}</td><td>${esc(r.title)}</td><td>${chip(r.expect)}</td><td>${chip(r.res.verdict)}${r.res.verdict === r.expect ? "" : " ✗"}</td></tr>`).join("");
-  const detail = res => table(res.rows, [["File", r => `<code>${esc(short(r.file))}</code>`], ["Function", r => esc(r.fn)], ["Verdict", r => chip(r.verdict)],
-    ["Why", r => esc(r.why) + (r.via?.length ? `<div class="why">nearest link from the screen: ${r.via.map(v => esc(short(v).split("/").pop())).join(" → ")}</div>` : r.verdict === "BLOCK" && !r.why.startsWith("edits") ? `<div class="why">no link from the screen at all</div>` : "")]])
-    + (res.note ? `<p class="why">Overall ${chip(res.verdict)}: ${esc(res.note)}</p>` : "");
-  document.querySelectorAll("#gateTable tr.click").forEach(tr => tr.onclick = () => {
-    const r = results[Number(tr.dataset.i)];
-    $("gateDetail").innerHTML = `<h3>${r.id} · ${esc(r.title)} → ${chip(r.res.verdict)}</h3>${detail(r.res)}<details><summary>The diff</summary><pre>${esc(r.diff)}</pre></details>`;
+  // runtime layer in a worker (starts now, runs in parallel)
+  const Q = parseQueries(qText);
+  const worker = new Worker(new URL("./worker.mjs", import.meta.url), { type: "module" });
+  const victimsDone = new Promise((resolve, reject) => {
+    worker.onmessage = ({ data: msg }) => {
+      if (msg.type === "progress") { progress(0.35 + 0.6 * (msg.done / msg.total)); engine(`Loading sessions into Relate · ${fmt(msg.done)} / ${fmt(msg.total)}`); }
+      else if (msg.type === "done") resolve(msg); else if (msg.type === "error") reject(new Error(msg.message));
+    };
+    worker.onerror = e => reject(new Error(e.message));
   });
+  worker.postMessage({ data, Q });
+
+  // per-shake throwaway graph, built by the portable core
+  engine("Building this shake's graph…");
+  const core = createCore({ newGraph: () => new Graph(), queriesText: qText, codegraph: data.codegraph });
+  const shake = core.openShake(p);
+  $("guards").innerHTML = `Guard tests: ${shake.guardTests.map(t => `<code>${esc(base(t))}</code>`).join(", ")}`;
+  const results = data.patches.map(pt => ({ ...pt, res: core.checkPatch(shake, pt.diff) }));
+  const blocked = ["P07", "P05", "P11", "P04"].map(id => results.find(r => r.id === id).res.files.find(f => f.verdict === "BLOCK")).filter(Boolean)
+    .map(f => ({ file: f.file, via: f.via ?? [] }));
+  drawGraph(shake.scope, blocked);
+  renderGate(results);
+  const agree = results.filter(r => r.res.verdict === r.expect).length;
+  setNum("n4", `${agree}<span class="unit">/${results.length}</span>`);
   $("checkMine").onclick = () => {
-    try { const res = checkPatch(sg, Q, { shakeId: p.shakeId, route: p.route, diff: $("myDiff").value }); $("mineOut").innerHTML = `<p>Verdict: ${chip(res.verdict)}</p>${detail(res)}`; }
-    catch (e) { $("mineOut").innerHTML = `<p class="why">${esc(e.message)}</p>`; }
+    try { const res = core.checkPatch(shake, $("myDiff").value); $("mineOut").innerHTML = `<div class="detail" style="position:static;margin-top:12px">${detailHtml("Your diff", "Pasted patch", res)}</div>`; }
+    catch (e) { $("mineOut").innerHTML = `<p class="s">${esc(e.message)}</p>`; }
   };
-  $("gate").hidden = false;
+  progress(0.35);
 
-  // silent victims on the store graph (runtime layer)
-  status(`Loading ${data.sessions.length} sessions (${data.sessions.reduce((n, s) => n + s.steps.length, 0)} screen views) into Relate WASM… about 20–60 s; sections 1–2 are already live.`);
-  await new Promise(r => setTimeout(r, 30));
-  // expand the compact step format written by proof.mjs
-  for (const s of data.sessions) for (const st of s.steps) { st.lines = st.lines?.map(([productId, quantity]) => ({ productId, quantity })) ?? null; st.productId ??= null; st.apis = []; }
-  const store = new Graph();
-  loadCodeGraph(store, data.codegraph);
-  loadSessions(store, { sessions: data.sessions, catalog: data.catalog, builds: data.builds });
-  store.run("UNWIND $ids AS id MATCH (b:Build {id: 'b2'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {change: 'introduced'}]->(s)", { ids: data.bugSymbols });
-  store.run("UNWIND $ids AS id MATCH (b:Build {id: 'b3'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {change: 'fixed'}]->(s)", { ids: data.fixSymbols });
-  const tq = performance.now();
-  const cand = store.run(Q.silent_victims, { symbol: data.bugSymbols[0], shaker: data.shakerSession });
-  const qms = Math.round(performance.now() - tq);
-  const lines = store.run(Q.victim_lines, { sessions: cand.map(c => c.session), route: p.route });
-  // replay with the fixed (= upstream) expression vs the buggy one, as in src/oracle.mjs
-  const show = (u, n) => (u + n / 1e9).toFixed(2);
-  const confirmed = new Set(lines.filter(l => { const tn = l.nanos * l.quantity; return show(l.units * l.quantity + Math.floor(tn / 1e9), tn % 1e9) !== show(l.units * l.quantity + Math.ceil(tn / 1e9), tn % 1e9); }).map(l => l.session));
-  const m = data.results.victims;
-  $("vStats").innerHTML = [
-    ["1 shake found", `${confirmed.size}`, "silent victims (graph + replay, live in this tab)"],
-    ["True count", `${data.truthCount}`, "oracle: every cart view of every session replayed"],
-    ["Graph query", `${qms} ms`, `${cand.length} candidates from one Cypher statement`],
-  ].map(([a, b, c]) => `<div class="stat"><div class="label">${a}</div><div class="big">${b}</div><div class="why">${c}</div></div>`).join("");
-  $("vTable").innerHTML = `<tr><th>Method</th><th>Found</th><th>False alarms</th><th>Missed</th><th>Precision</th><th>Recall</th></tr>` +
-    [["Reports only (today)", m.reportsOnly], ["Log search, no graph", m.logSearch], ["Same as reporter, no graph", m.sameAsReporter], ["Graph", m.graphCandidates], ["Graph + replay", m.graphPlusReplay]]
-      .map(([n, x]) => `<tr><td>${n}</td><td>${x.found}</td><td>${x.falseAlarms}</td><td>${x.missed}</td><td>${x.precision}%</td><td>${x.recall}%</td></tr>`).join("");
-  $("vQuery").textContent = Q.silent_victims;
-  $("victims").hidden = false;
-
-  // precedent: vector + traversal
+  // precedent: vector + traversal in one statement
+  const sg = shake.graph;
   if (data.precedents?.length) {
     sg.run("CREATE VECTOR INDEX precedent_vec IF NOT EXISTS FOR (p:Precedent) ON p.vec");
     sg.run(`UNWIND $rows AS x CREATE (p:Precedent {sha: x.sha, subject: x.subject, date: x.date, vec: x.vec})
             WITH p, x UNWIND x.files AS f MATCH (file:File {path: f}) CREATE (p)-[:TOUCHED]->(file)`, { rows: data.precedents });
     const hits = sg.run(Q.precedent, { vec: data.queryVec, shakeId: p.shakeId });
-    $("pTable").innerHTML = table(hits, [["Score", h => h.score], ["Real past fix", h => `<code>${esc(h.sha)}</code> ${esc(h.subject)}`], ["Files on this shake's path", h => h.onThisPath.map(f => `<code>${esc(short(f))}</code>`).join("<br>") || "none"]]);
-    $("prec").hidden = false;
+    $("prec").innerHTML = hits.map((h, i) => { const pr = h.subject.match(/#(\d+)/)?.[1];
+      return `<div class="prow ${i === 0 ? "top" : ""}"><div class="score">${h.score.toFixed(2)}<div class="sb"><i style="width:${Math.round(h.score * 100)}%"></i></div></div>
+        <div><div class="ptitle">${pr ? `<a href="https://github.com/open-telemetry/opentelemetry-demo/pull/${pr}" target="_blank" rel="noopener">${esc(h.subject)}</a>` : esc(h.subject)}</div><div class="psha">${esc(h.sha)}${i === 0 ? " · the commit that wrote the line that broke" : ""}</div></div>
+        <div class="chips">${h.onThisPath.map(f => `<span class="chip">${esc(base(f))}</span>`).join("")}</div></div>`; }).join("");
   }
 
   // console
-  const runQ = () => { try { const t = performance.now(); const rows = sg.run($("q").value); $("qms").textContent = `${rows.length} rows · ${Math.round(performance.now() - t)} ms (per-shake graph)`;
-      const cols = rows.length ? Object.keys(rows[0]) : []; $("qOut").innerHTML = table(rows.slice(0, 200), cols.map(c => [c, r => esc(JSON.stringify(r[c]))])); }
-    catch (e) { $("qOut").innerHTML = `<p class="why">${esc(e.message)}</p>`; } };
+  const runQ = () => { try { const t = performance.now(); const rows = sg.run($("q").value); $("qms").textContent = `${rows.length} rows · ${Math.max(1, Math.round(performance.now() - t))} ms`;
+      const cols = rows.length ? Object.keys(rows[0]) : [];
+      $("qOut").innerHTML = `<table><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${rows.slice(0, 200).map(r => `<tr>${cols.map(c => `<td class="mono">${esc(typeof r[c] === "string" ? r[c] : JSON.stringify(r[c]))}</td>`).join("")}</tr>`).join("")}</table>`; }
+    catch (e) { $("qOut").innerHTML = `<p class="s">${esc(e.message)}</p>`; } };
   $("run").onclick = runQ; runQ();
-  $("console").hidden = false;
-  status(`Done in ${((performance.now() - t0) / 1000).toFixed(1)} s, all in this tab: ${sg.log.length + store.log.length} Cypher statements on Relate WASM.`);
+
+  // victims (worker)
+  const v = await victimsDone;
+  worker.terminate();
+  statements += v.statements;
+  const live = v.confirmed.length;
+  setNum("n1", fmt(live)); $("n1s").textContent = `of ${fmt(data.truthCount)} true · from one shake`;
+  setNum("n2", fmt(Math.max(0, data.truthCount - live))); $("n2s").textContent = "and 0 false alarms after replay";
+  setNum("n3", `${v.ms}<span class="unit">ms</span>`); $("n3s").textContent = `over ${fmt(v.rels)} relationships`;
+  $("truth").textContent = `True count ${fmt(data.truthCount)}: every cart view of every session replayed with the original and the buggy code, no graph.`;
+  renderBars(data.results.victims, data.truthCount, live);
+  renderTimeline(v.confirmed, data);
+  const n = v.confirmed[0], prod = data.catalog.find(c => c.id === n?.product);
+  if (n && prod) { $("noticeText").textContent = `On ${clock(n.firstSeen)} your cart showed ${prod.name} ×${n.quantity} at ${usd(n.bad)}. The right price is ${usd(n.good)}, and checkout always charged the right amount. We've fixed it.`; $("notice").hidden = false; }
+  progress(1);
+  document.body.dataset.ready = "1";
+  engine(`Relate WASM 1.5.0 · ${statements} Cypher statements · ${((performance.now() - t0) / 1000).toFixed(1)} s, all in this tab`, "live");
 }
-main().catch(e => { status(`Error: ${e.message}`); console.error(e); });
+main().catch(e => { engine(`Error: ${e.message}`, ""); console.error(e); });

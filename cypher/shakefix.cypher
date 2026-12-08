@@ -108,8 +108,8 @@ ORDER BY firstSeen;
 
 // name: victim_lines
 // What each candidate actually saw (for replaying the fix's regression check).
-UNWIND $sessions AS sid
-MATCH (s:Session {id: sid})-[:STEP]->(st:Step)-[:ON]->(:Screen {route: $route})
+MATCH (s:Session)-[:STEP]->(st:Step)-[:ON]->(:Screen {route: $route})
+WHERE s.id IN $sessions
 MATCH (st)-[r:SHOWED]->(p:Product)
 RETURN s.id AS session, st.i AS step, p.id AS product, p.units AS units, p.nanos AS nanos, r.quantity AS quantity;
 

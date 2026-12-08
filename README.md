@@ -6,7 +6,7 @@ Tested on a real open-source shop, the [OpenTelemetry Astronomy Shop](https://gi
 
 | | Measured (`npm run proof`, [results/RESULTS.md](results/RESULTS.md)) |
 |---|---|
-| **1 shake found 1,450 silent victims** | out of 1,450 true (0 missed, 0 false alarms after replay), in **318 ms**, one Cypher statement, 4,000 sessions |
+| **1 shake found 1,450 silent victims** | out of 1,450 true (0 missed, 0 false alarms after replay), in **under a second** (544 ms in the committed run), one Cypher statement, 4,000 sessions |
 | Without the graph | log search: 805 false alarms (64% precision). "Same as the reporter": missed 1,080 of 1,450 (25% recall) |
 | **Scope gate on 12 agent fixes** | matched all 12 hand labels written beforehand. With no gate, **4 harmful fixes ship** (one passes the new regression test but shows wrong prices on the product page for 7 of 10 products) |
 | **Backtest on 10 real human fixes** from the shop's git history | 3 allowed, 1 held for a human, **6 blocked**: real fixes often reach beyond the path ([MISSES.md](MISSES.md)) |
@@ -16,9 +16,9 @@ Tested on a real open-source shop, the [OpenTelemetry Astronomy Shop](https://gi
 npm ci; npm run proof
 ```
 
-Node 20+ and git. No database server, no API keys, no paid services. About 1 minute. Then `npm run view` shows it all recomputed in your browser by Relate WASM.
+Node 20+ and git. No database server, no API keys, no paid services. About 20 seconds. Then `npm run view` shows it all recomputed in your browser by Relate WASM.
 
-**No install at all:** [open the browser view](https://spacenos-cto.github.io/shakefix-relate/web/) (GitHub Pages; Relate WASM recomputes everything in the tab, about a minute).
+**No install at all:** [open the browser view](https://spacenos-cto.github.io/shakefix-relate/web/) (GitHub Pages; Relate WASM recomputes everything in the tab, sessions load in a Web Worker).
 
 ---
 
