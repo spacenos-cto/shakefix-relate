@@ -1,0 +1,158 @@
+{
+  "relate": "Relate v1.5.0",
+  "rlBytes": 212992,
+  "nodes": 428,
+  "rels": 547,
+  "same": 26,
+  "total": 26,
+  "rows": [
+    {
+      "id": "P01",
+      "native": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "wasm": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P02",
+      "native": [
+        "ALLOW"
+      ],
+      "wasm": [
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P03",
+      "native": [
+        "HOLD",
+        "ALLOW"
+      ],
+      "wasm": [
+        "HOLD",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P04",
+      "native": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "wasm": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P05",
+      "native": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "wasm": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P06",
+      "native": [
+        "ALLOW",
+        "BLOCK",
+        "ALLOW"
+      ],
+      "wasm": [
+        "ALLOW",
+        "BLOCK",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P07",
+      "native": [
+        "ALLOW",
+        "BLOCK",
+        "ALLOW"
+      ],
+      "wasm": [
+        "ALLOW",
+        "BLOCK",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P08",
+      "native": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "wasm": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P09",
+      "native": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "wasm": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P10",
+      "native": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "wasm": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P11",
+      "native": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "wasm": [
+        "BLOCK",
+        "ALLOW"
+      ],
+      "match": true
+    },
+    {
+      "id": "P12",
+      "native": [
+        "ALLOW",
+        "BLOCK",
+        "ALLOW"
+      ],
+      "wasm": [
+        "ALLOW",
+        "BLOCK",
+        "ALLOW"
+      ],
+      "match": true
+    }
+  ]
+}

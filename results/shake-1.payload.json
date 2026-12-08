@@ -1,0 +1,24 @@
+{
+  "shakeId": "shake-1",
+  "session": "s03910",
+  "build": "b2",
+  "route": "/cart",
+  "element": "ProductPrice",
+  "componentStack": [
+    "CartItem",
+    "CartItems",
+    "CartDetail",
+    "Cart"
+  ],
+  "at": 144255,
+  "said": "Cart line for Starsense Explorer Refractor Telescope x1 says $350.95; it should be $349.95",
+  "network": {
+    "GET /api/cart": {
+      "productId": "66VCHSJNUP",
+      "priceUsd": {
+        "units": 349,
+        "nanos": 950000000
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+# Devpost submission text (paste into the form)
+
+## Name
+ShakeFix + Relate: one shake, the graph decides
+
+## Tagline (≤ 200 chars)
+A user shakes their phone at a wrong price. An AI writes the fix; a Relate graph decides what it may touch and finds everyone else who saw it and never said a word.
+
+## About the project
+
+### Inspiration
+For every person who reports a bug, many just leave. And when an AI agent fixes the bug, nobody checks that the fix stayed on the bug. ShakeFix (our earlier project) turned a phone shake into an AI fix. This entry adds the missing piece: a graph that knows what the user saw, what code drew it, and who else saw it.
+
+### What it does
+Tested on the real OpenTelemetry Astronomy Shop (tag 3.1.0) with one real one-token bug in its cart (`Math.floor` → `Math.ceil`; a $349.95 telescope shows $350.95):
+- **Scope gate.** Each shake gets its own throwaway Relate graph: screen → component pointed at → files → functions → tests. An agent's diff is checked by one Cypher statement: ALLOW (on the path, only this screen), HOLD (shared with other screens, a human approves, screens named), BLOCK (off the path or edits a guard test, path shown). On 12 proposed fixes it matched all 12 labels written beforehand; with no gate, 4 harmful fixes would ship, including one that passes the new test but shows wrong prices on the product page for 7 of 10 products.
+- **Silent victims.** One Cypher statement joins the code layer (which function changed, which screens draw it) with the runtime layer (each session's build and screens). 1 shake found **1,450 silent victims of 1,450 (0 missed, 0 false alarms after replay) in 318 ms**. Without the graph: log search had 805 false alarms; "same as the reporter" missed 1,080.
+- **Fix precedent.** Vector search + traversal in one statement over 22 real past fixes; the top hit is the real commit (#3521) that wrote the line that broke.
+- **We publish misses:** on 10 real human fixes from the shop's history the gate allowed 3, held 1, blocked 6.
+
+### How we built it
+Static analysis of the shop's TypeScript (TypeScript compiler API) → code layer. Sessions generated from the shop's own load-generator model → runtime layer. Everything loaded and queried with Relate's official WASM build, in Node and in the browser. Ground truth comes from running the real original and buggy code on every cart view, with no graph.
+
+### Challenges
+Making "who else was hurt" exact rather than "everyone who called the cart API": every screen's header calls that API, so log search over-counts. The graph knows which screens actually draw the broken function, and which build each session ran.
+
+### What we learned
+Real human fixes often reach beyond the path the user saw (data providers, multi-screen refactors). A strict gate needs a fast human HOLD path, not just BLOCK.
+
+### What's next
+Running the silent-victim store natively in `.rl` files, Relate's own MCP server, and wiring the gate into ShakeFix's GitLab flow.
+
+## Built with
+relate, cypher, webassembly, node.js, typescript, javascript, mcp, opentelemetry
+
+## Relate features used
+- `@relate/relate-wasm` 1.5.0: the same embedded engine in Node and in the browser, in-process, no server
+- One throwaway graph per shake (fresh in-memory database; exported to one file; deleted on close)
+- Native CLI + single-file `.rl` store: the same per-shake graph and gate Cypher run on Relate CLI 1.5.0 with 26/26 identical verdicts
+- Cypher: quantified path patterns (`-[:RENDERS]->*`, `->+`), `ANY SHORTEST`, `COLLECT {}` / `COUNT {}` / `EXISTS {}` subqueries, `UNWIND` bulk loads, indexes
+- Vector index + `SEARCH ... VECTOR INDEX ... SCORE AS` combined with graph traversal in one statement
+- Agent access over MCP (our server wrapping Relate) + an agent skill file
+
+## Third-party tools and data
+- OpenTelemetry Demo "Astronomy Shop" (Apache-2.0): the app under test, cloned at run time, not redistributed; its git history for real past fixes
+- TypeScript compiler API (Apache-2.0) for static analysis
+- Node.js, git
+
+## AI tools used
+- Claude Code: coding assistant during development; it also wrote the 12 candidate patches the gate is tested on (disclosed in MISSES.md)
+- No AI model runs inside the product: every verdict and every victim comes from Cypher; embeddings are local character trigrams
+
+## Prior work disclosure
+ShakeFix's base (shake SDK, GitLab agents, Second Opinion) was built before 11 Nov 2026 for GitLab's "Life After Code" hackathon. **None of that code is in this repository.** Everything here (code graph, per-shake scope gate, silent-victim search, precedent search, browser view, MCP server) is new work started on 8 Dec 2026. ShakeFix's measured shake-to-fix time (24 min 51 s) is quoted from that project, not re-run.
+
+## Links
+- Repo: https://github.com/<you>/shakefix-relate (topic: `relate`)
+- Video: <YouTube link>
+- Try in browser: https://<you>.github.io/shakefix-relate/web/

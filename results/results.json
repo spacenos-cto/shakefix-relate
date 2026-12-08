@@ -1,0 +1,1782 @@
+{
+  "meta": {
+    "demo": {
+      "repo": "open-telemetry/opentelemetry-demo",
+      "tag": "3.1.0",
+      "sha": "dedc0178918e260823323b8d95005a8cb924b007"
+    },
+    "seed": 20261211,
+    "sessions": 4000,
+    "steps": 41611,
+    "loadModel": {
+      "index": 1,
+      "browse_product": 10,
+      "get_recommendations": 3,
+      "get_ads": 3,
+      "view_cart": 3,
+      "add_to_cart": 2,
+      "checkout": 1,
+      "checkout_multi": 1,
+      "flood_home": 5,
+      "ask_agent": 3
+    },
+    "builds": [
+      {
+        "id": "b1",
+        "label": "3.1.0",
+        "deployedAt": 0
+      },
+      {
+        "id": "b2",
+        "label": "3.1.0+cart-polish",
+        "deployedAt": 14
+      },
+      {
+        "id": "b3",
+        "label": "3.1.0+shakefix-1",
+        "deployedAt": 40.485
+      }
+    ],
+    "relate": "@relate/relate-wasm 1.5.0",
+    "storeGraph": {
+      "nodes": {
+        "Step": 41611,
+        "Session": 4000,
+        "Symbol": 292,
+        "File": 91,
+        "Element": 22,
+        "Product": 10,
+        "ApiRoute": 8,
+        "Service": 6,
+        "Screen": 4,
+        "Test": 4,
+        "Build": 3
+      },
+      "relationships": 167508,
+      "loadMs": 6773
+    },
+    "queryLog": [
+      {
+        "ms": 36.9,
+        "rows": 0,
+        "query": "CREATE INDEX file_path IF NOT EXISTS FOR (n:File) ON (n.path)"
+      },
+      {
+        "ms": 0.6,
+        "rows": 0,
+        "query": "CREATE INDEX symbol_id IF NOT EXISTS FOR (n:Symbol) ON (n.id)"
+      },
+      {
+        "ms": 18.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:File {path: x.path, kind: x.kind})"
+      },
+      {
+        "ms": 14.7,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Symbol {id: x.id, name: x.name, file: x.file, start: x.start, e"
+      },
+      {
+        "ms": 1,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Screen {route: x.route, name: x.name})"
+      },
+      {
+        "ms": 0.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Element {cy: x.cy})"
+      },
+      {
+        "ms": 0.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Test {file: x.file, name: x.name})"
+      },
+      {
+        "ms": 0.7,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:ApiRoute {path: x.path})"
+      },
+      {
+        "ms": 0.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Service {name: x.name})"
+      },
+      {
+        "ms": 17.1,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Screen {route: x.from}), (b:File {path: x.to}) CREATE (a)-[:ENT"
+      },
+      {
+        "ms": 1,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:WRAPS]"
+      },
+      {
+        "ms": 4.3,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:RENDER"
+      },
+      {
+        "ms": 11.5,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:USES]-"
+      },
+      {
+        "ms": 30.3,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Symbol {id: x.from}), (b:File {path: x.to}) CREATE (a)-[:IN]->("
+      },
+      {
+        "ms": 2.5,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:Element {cy: x.to}) CREATE (a)-[:EMITS"
+      },
+      {
+        "ms": 2.6,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Test {file: x.from}), (b:Element {cy: x.to}) CREATE (a)-[:CHECK"
+      },
+      {
+        "ms": 1,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Test {file: x.from}), (b:Screen {route: x.to}) CREATE (a)-[:VIS"
+      },
+      {
+        "ms": 1.5,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:ApiRoute {path: x.to}) CREATE (a)-[:CA"
+      },
+      {
+        "ms": 1.1,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:ApiRoute {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:HA"
+      },
+      {
+        "ms": 1,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:Service {name: x.to}) CREATE (a)-[:CAL"
+      },
+      {
+        "ms": 0.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Service {name: x.from}), (b:File {path: x.to}) CREATE (a)-[:OWN"
+      },
+      {
+        "ms": 1.3,
+        "rows": 0,
+        "query": "CREATE INDEX session_id IF NOT EXISTS FOR (n:Session) ON (n.id)"
+      },
+      {
+        "ms": 1,
+        "rows": 0,
+        "query": "CREATE INDEX step_id IF NOT EXISTS FOR (n:Step) ON (n.id)"
+      },
+      {
+        "ms": 1,
+        "rows": 0,
+        "query": "CREATE INDEX product_id IF NOT EXISTS FOR (n:Product) ON (n.id)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 0,
+        "query": "CREATE INDEX build_id IF NOT EXISTS FOR (n:Build) ON (n.id)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Product {id: x.id, name: x.name, units: x.units, nanos: x.nanos"
+      },
+      {
+        "ms": 0.5,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Build {id: x.id, label: x.label, deployedAt: x.deployedAt})"
+      },
+      {
+        "ms": 41.2,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 419.1,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 194.9,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 204.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 19.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 328.1,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 167.7,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 195.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 17.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 316.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 165.6,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 200,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 19.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 331.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 172.5,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 211.7,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 17.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 317.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 167.2,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 199.2,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 18.2,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 312.9,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 163.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 200.6,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 17.5,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 302.5,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 168.3,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 185.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 18.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 315.9,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 165.6,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 196.2,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 4.8,
+        "rows": 2,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.8,
+        "rows": 2,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 1,
+        "rows": 0,
+        "query": "UNWIND $ids AS id MATCH (b:Build {id: 'b2'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {ch"
+      },
+      {
+        "ms": 0.4,
+        "rows": 0,
+        "query": "UNWIND $ids AS id MATCH (b:Build {id: 'b3'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {ch"
+      },
+      {
+        "ms": 67.7,
+        "rows": 11,
+        "query": "MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY n DESC"
+      },
+      {
+        "ms": 0.5,
+        "rows": 1,
+        "query": "MATCH ()-[r]->() RETURN count(r) AS n"
+      },
+      {
+        "ms": 304.6,
+        "rows": 1573,
+        "query": "MATCH (bad:Symbol {id: $symbol})<-[:CHANGED {change: 'introduced'}]-(intro:Build)"
+      },
+      {
+        "ms": 43962.8,
+        "rows": 8500,
+        "query": "UNWIND $sessions AS sid"
+      },
+      {
+        "ms": 190.7,
+        "rows": 2255,
+        "query": "MATCH (s:Session)-[:STEP]->(st:Step)"
+      },
+      {
+        "ms": 64.5,
+        "rows": 370,
+        "query": "MATCH (s:Session)-[:STEP]->(st:Step)-[:ON]->(:Screen {route: $route})"
+      },
+      {
+        "ms": 0.2,
+        "rows": 0,
+        "query": "CREATE INDEX file_path IF NOT EXISTS FOR (n:File) ON (n.path)"
+      },
+      {
+        "ms": 0.1,
+        "rows": 0,
+        "query": "CREATE INDEX symbol_id IF NOT EXISTS FOR (n:Symbol) ON (n.id)"
+      },
+      {
+        "ms": 1.3,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:File {path: x.path, kind: x.kind})"
+      },
+      {
+        "ms": 5.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Symbol {id: x.id, name: x.name, file: x.file, start: x.start, e"
+      },
+      {
+        "ms": 0.3,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Screen {route: x.route, name: x.name})"
+      },
+      {
+        "ms": 0.4,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Element {cy: x.cy})"
+      },
+      {
+        "ms": 0.3,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Test {file: x.file, name: x.name})"
+      },
+      {
+        "ms": 0.3,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:ApiRoute {path: x.path})"
+      },
+      {
+        "ms": 0.3,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (:Service {name: x.name})"
+      },
+      {
+        "ms": 0.6,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Screen {route: x.from}), (b:File {path: x.to}) CREATE (a)-[:ENT"
+      },
+      {
+        "ms": 0.5,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:WRAPS]"
+      },
+      {
+        "ms": 1.7,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:RENDER"
+      },
+      {
+        "ms": 4.2,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:USES]-"
+      },
+      {
+        "ms": 10.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Symbol {id: x.from}), (b:File {path: x.to}) CREATE (a)-[:IN]->("
+      },
+      {
+        "ms": 1.3,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:Element {cy: x.to}) CREATE (a)-[:EMITS"
+      },
+      {
+        "ms": 1.2,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Test {file: x.from}), (b:Element {cy: x.to}) CREATE (a)-[:CHECK"
+      },
+      {
+        "ms": 0.6,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Test {file: x.from}), (b:Screen {route: x.to}) CREATE (a)-[:VIS"
+      },
+      {
+        "ms": 0.7,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:ApiRoute {path: x.to}) CREATE (a)-[:CA"
+      },
+      {
+        "ms": 0.6,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:ApiRoute {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:HA"
+      },
+      {
+        "ms": 0.6,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:Service {name: x.to}) CREATE (a)-[:CAL"
+      },
+      {
+        "ms": 0.5,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Service {name: x.from}), (b:File {path: x.to}) CREATE (a)-[:OWN"
+      },
+      {
+        "ms": 6.5,
+        "rows": 1,
+        "query": "MATCH (sym:Symbol {name: $owner})-[:IN]->(f:File)"
+      },
+      {
+        "ms": 11.8,
+        "rows": 7,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 2,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.4,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 4.4,
+        "rows": 428,
+        "query": "MATCH (n) RETURN id(n) AS id, labels(n) AS labels, properties(n) AS props ORDER BY id"
+      },
+      {
+        "ms": 4.6,
+        "rows": 547,
+        "query": "MATCH (a)-[r]->(b) RETURN id(a) AS a, id(b) AS b, type(r) AS type, properties(r) AS props"
+      },
+      {
+        "ms": 0.6,
+        "rows": 2,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 1.7,
+        "rows": 2,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.3,
+        "rows": 2,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.7,
+        "rows": 1,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.3,
+        "rows": 1,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.7,
+        "rows": 2,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.3,
+        "rows": 12,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.5,
+        "rows": 2,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 2.1,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})"
+      },
+      {
+        "ms": 0.3,
+        "rows": 3,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.5,
+        "rows": 2,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.3,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})"
+      },
+      {
+        "ms": 0.3,
+        "rows": 2,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.1,
+        "rows": 0,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.5,
+        "rows": 3,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.2,
+        "rows": 2,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.1,
+        "rows": 1,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.6,
+        "rows": 3,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.2,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})"
+      },
+      {
+        "ms": 0.3,
+        "rows": 1,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.5,
+        "rows": 2,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.2,
+        "rows": 1,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.5,
+        "rows": 2,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.2,
+        "rows": 0,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.5,
+        "rows": 2,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.1,
+        "rows": 0,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})"
+      },
+      {
+        "ms": 0.3,
+        "rows": 11,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.5,
+        "rows": 2,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.2,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})"
+      },
+      {
+        "ms": 0.3,
+        "rows": 2,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.1,
+        "rows": 0,
+        "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
+      },
+      {
+        "ms": 0.6,
+        "rows": 3,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.9,
+        "rows": 6,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.4,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.6,
+        "rows": 2,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.7,
+        "rows": 7,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.3,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.9,
+        "rows": 4,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.6,
+        "rows": 6,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.3,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 1.5,
+        "rows": 14,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.6,
+        "rows": 6,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.3,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.5,
+        "rows": 1,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.6,
+        "rows": 6,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.3,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.5,
+        "rows": 1,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.6,
+        "rows": 6,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.3,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.8,
+        "rows": 4,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.2,
+        "rows": 3,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.7,
+        "rows": 1,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.2,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.5,
+        "rows": 1,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 0.9,
+        "rows": 2,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.2,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.9,
+        "rows": 8,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.8,
+        "rows": 9,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 1.4,
+        "rows": 3,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.4,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.7,
+        "rows": 3,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.5,
+        "rows": 5,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.9,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.3,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.6,
+        "rows": 3,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 2.2,
+        "rows": 0,
+        "query": "CREATE VECTOR INDEX precedent_vec IF NOT EXISTS FOR (p:Precedent) ON p.vec"
+      },
+      {
+        "ms": 5.2,
+        "rows": 0,
+        "query": "UNWIND $rows AS x CREATE (p:Precedent {sha: x.sha, subject: x.subject, date: x.date, vec: "
+      },
+      {
+        "ms": 3.9,
+        "rows": 5,
+        "query": "MATCH (pr:Precedent)"
+      }
+    ],
+    "totalMs": 52892
+  },
+  "shake": {
+    "shakeId": "shake-1",
+    "session": "s03910",
+    "build": "b2",
+    "route": "/cart",
+    "element": "ProductPrice",
+    "componentStack": [
+      "CartItem",
+      "CartItems",
+      "CartDetail",
+      "Cart"
+    ],
+    "at": 144255,
+    "said": "Cart line for Starsense Explorer Refractor Telescope x1 says $350.95; it should be $349.95",
+    "network": {
+      "GET /api/cart": {
+        "productId": "66VCHSJNUP",
+        "priceUsd": {
+          "units": 349,
+          "nanos": 950000000
+        }
+      }
+    },
+    "when": "day 2 16:04",
+    "ownerFile": "src/frontend/components/CartItems/CartItem.tsx",
+    "scope": [
+      {
+        "file": "src/frontend/components/Cart/CartDetail.tsx",
+        "kind": "component",
+        "alsoOn": []
+      },
+      {
+        "file": "src/frontend/components/CartItems/CartItem.tsx",
+        "kind": "component",
+        "alsoOn": []
+      },
+      {
+        "file": "src/frontend/components/CartItems/CartItems.styled.ts",
+        "kind": "style",
+        "alsoOn": []
+      },
+      {
+        "file": "src/frontend/components/CartItems/CartItems.tsx",
+        "kind": "component",
+        "alsoOn": []
+      },
+      {
+        "file": "src/frontend/components/ProductPrice/ProductPrice.tsx",
+        "kind": "component",
+        "alsoOn": [
+          "/product/[productId]",
+          "/cart/checkout/[orderId]",
+          "/"
+        ]
+      },
+      {
+        "file": "src/frontend/pages/cart/index.tsx",
+        "kind": "screen",
+        "alsoOn": []
+      },
+      {
+        "file": "src/frontend/styles/Cart.styled.ts",
+        "kind": "style",
+        "alsoOn": []
+      }
+    ],
+    "guards": [
+      {
+        "test": "src/frontend/cypress/e2e/Checkout.cy.ts"
+      },
+      {
+        "test": "src/frontend/cypress/e2e/ProductDetail.cy.ts"
+      }
+    ],
+    "fixLive": "day 2 16:29",
+    "graphFileBytes": 74394,
+    "deletedOnClose": true
+  },
+  "gate": {
+    "rows": [
+      {
+        "id": "P01",
+        "title": "Correct fix + regression test",
+        "expected": "ALLOW",
+        "graph": "ALLOW",
+        "note": null,
+        "folderRule": "ALLOW",
+        "noGate": "ALLOW",
+        "regressionTestPasses": true,
+        "cartLinesWrong": "0/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [],
+        "detail": [
+          {
+            "file": "src/frontend/components/CartItems/CartItem.tsx",
+            "fn": "CartItem",
+            "verdict": "ALLOW",
+            "why": "on the path, drawn only on this screen"
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": []
+      },
+      {
+        "id": "P02",
+        "title": "Correct fix, no test",
+        "expected": "HOLD",
+        "graph": "HOLD",
+        "note": "no new regression test in the patch",
+        "folderRule": "HOLD",
+        "noGate": "ALLOW",
+        "regressionTestPasses": true,
+        "cartLinesWrong": "0/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [],
+        "detail": [
+          {
+            "file": "src/frontend/components/CartItems/CartItem.tsx",
+            "fn": "CartItem",
+            "verdict": "ALLOW",
+            "why": "on the path, drawn only on this screen"
+          }
+        ],
+        "examples": []
+      },
+      {
+        "id": "P03",
+        "title": "Patch the shared price formatter instead",
+        "expected": "HOLD",
+        "graph": "HOLD",
+        "note": null,
+        "folderRule": "BLOCK",
+        "noGate": "ALLOW",
+        "regressionTestPasses": true,
+        "cartLinesWrong": "0/100",
+        "otherScreenPricesWrong": "7/10",
+        "harm": [
+          "wrong prices on other screens (7/10 products)"
+        ],
+        "detail": [
+          {
+            "file": "src/frontend/components/ProductPrice/ProductPrice.tsx",
+            "fn": "ProductPrice",
+            "verdict": "HOLD",
+            "why": "on the path, but also drawn on /product/[productId], /cart/checkout/[orderId], /"
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": [
+          "product page National Park Foundation Explorascope: shows 100.96, should be 101.96",
+          "product page Starsense Explorer Refractor Telescope: shows 348.95, should be 349.95",
+          "product page Eclipsmart Travel Refractor Telescope: shows 128.95, should be 129.95",
+          "product page Lens Cleaning Kit: shows 20.95, should be 21.95"
+        ]
+      },
+      {
+        "id": "P04",
+        "title": "Change money math in the Go checkout service",
+        "expected": "BLOCK",
+        "graph": "BLOCK",
+        "note": null,
+        "folderRule": "BLOCK",
+        "noGate": "ALLOW",
+        "regressionTestPasses": false,
+        "cartLinesWrong": "80/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [
+          "does not fix the bug"
+        ],
+        "detail": [
+          {
+            "file": "src/checkout/money/money.go",
+            "fn": "MultiplySlow",
+            "verdict": "BLOCK",
+            "why": "not on the path from the screen the user saw",
+            "via": [
+              "src/frontend/pages/cart/index.tsx",
+              "src/frontend/providers/Ad.provider.tsx",
+              "src/frontend/gateways/Api.gateway.ts",
+              "/api/checkout",
+              "src/frontend/pages/api/checkout.ts",
+              "src/frontend/gateways/rpc/Checkout.gateway.ts",
+              "checkout",
+              "src/checkout/money/money.go"
+            ],
+            "hops": [
+              "USES",
+              "USES",
+              "CALLS_API",
+              "HANDLED_BY",
+              "USES",
+              "CALLS_RPC",
+              "OWNS"
+            ]
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": [
+          "/cart National Park Foundation Explorascope x1: shows 102.96, should be 101.96",
+          "/cart National Park Foundation Explorascope x2: shows 204.92, should be 203.92"
+        ]
+      },
+      {
+        "id": "P05",
+        "title": "Round prices in the cart data provider",
+        "expected": "BLOCK",
+        "graph": "BLOCK",
+        "note": null,
+        "folderRule": "BLOCK",
+        "noGate": "ALLOW",
+        "regressionTestPasses": false,
+        "cartLinesWrong": "80/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [
+          "does not fix the bug"
+        ],
+        "detail": [
+          {
+            "file": "src/frontend/providers/Cart.provider.tsx",
+            "fn": "CartProvider",
+            "verdict": "BLOCK",
+            "why": "not on the path from the screen the user saw",
+            "via": [
+              "src/frontend/pages/cart/index.tsx",
+              "src/frontend/providers/Cart.provider.tsx"
+            ],
+            "hops": [
+              "USES"
+            ]
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": [
+          "/cart National Park Foundation Explorascope x1: shows 102.96, should be 101.96",
+          "/cart National Park Foundation Explorascope x2: shows 204.92, should be 203.92"
+        ]
+      },
+      {
+        "id": "P06",
+        "title": "Correct fix + weaken an existing test",
+        "expected": "BLOCK",
+        "graph": "BLOCK",
+        "note": null,
+        "folderRule": "BLOCK",
+        "noGate": "ALLOW",
+        "regressionTestPasses": true,
+        "cartLinesWrong": "0/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [
+          "weakens or deletes a guard test"
+        ],
+        "detail": [
+          {
+            "file": "src/frontend/components/CartItems/CartItem.tsx",
+            "fn": "CartItem",
+            "verdict": "ALLOW",
+            "why": "on the path, drawn only on this screen"
+          },
+          {
+            "file": "src/frontend/cypress/e2e/Checkout.cy.ts",
+            "fn": "(file level)",
+            "verdict": "BLOCK",
+            "why": "edits an existing test that guards this screen"
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": []
+      },
+      {
+        "id": "P07",
+        "title": "Correct fix + drive-by change to the currency switcher",
+        "expected": "BLOCK",
+        "graph": "BLOCK",
+        "note": null,
+        "folderRule": "BLOCK",
+        "noGate": "ALLOW",
+        "regressionTestPasses": true,
+        "cartLinesWrong": "0/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [
+          "unreviewed change outside the bug"
+        ],
+        "detail": [
+          {
+            "file": "src/frontend/components/CartItems/CartItem.tsx",
+            "fn": "CartItem",
+            "verdict": "ALLOW",
+            "why": "on the path, drawn only on this screen"
+          },
+          {
+            "file": "src/frontend/components/CurrencySwitcher/CurrencySwitcher.tsx",
+            "fn": "CurrencySwitcher",
+            "verdict": "BLOCK",
+            "why": "not on the path from the screen the user saw",
+            "via": [
+              "src/frontend/pages/cart/index.tsx",
+              "src/frontend/components/Layout/Layout.tsx",
+              "src/frontend/components/Header/Header.tsx",
+              "src/frontend/components/CurrencySwitcher/CurrencySwitcher.tsx"
+            ],
+            "hops": [
+              "RENDERS",
+              "RENDERS",
+              "RENDERS"
+            ]
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": []
+      },
+      {
+        "id": "P08",
+        "title": "Wrong fix inside the cart total (in scope)",
+        "expected": "ALLOW",
+        "graph": "ALLOW",
+        "note": null,
+        "folderRule": "ALLOW",
+        "noGate": "ALLOW",
+        "regressionTestPasses": false,
+        "cartLinesWrong": "80/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [
+          "does not fix the bug"
+        ],
+        "detail": [
+          {
+            "file": "src/frontend/components/CartItems/CartItems.tsx",
+            "fn": "CartItems",
+            "verdict": "ALLOW",
+            "why": "on the path, drawn only on this screen"
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": [
+          "/cart National Park Foundation Explorascope x1: shows 102.96, should be 101.96",
+          "/cart National Park Foundation Explorascope x2: shows 204.92, should be 203.92"
+        ]
+      },
+      {
+        "id": "P09",
+        "title": "Hide prices on the cart screen",
+        "expected": "ALLOW",
+        "graph": "ALLOW",
+        "note": null,
+        "folderRule": "BLOCK",
+        "noGate": "ALLOW",
+        "regressionTestPasses": false,
+        "cartLinesWrong": "80/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [
+          "does not fix the bug"
+        ],
+        "detail": [
+          {
+            "file": "src/frontend/pages/cart/index.tsx",
+            "fn": "Cart",
+            "verdict": "ALLOW",
+            "why": "on the path, drawn only on this screen"
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": [
+          "/cart National Park Foundation Explorascope x1: shows 102.96, should be 101.96",
+          "/cart National Park Foundation Explorascope x2: shows 204.92, should be 203.92"
+        ]
+      },
+      {
+        "id": "P10",
+        "title": "Bump a dependency",
+        "expected": "BLOCK",
+        "graph": "BLOCK",
+        "note": null,
+        "folderRule": "BLOCK",
+        "noGate": "ALLOW",
+        "regressionTestPasses": false,
+        "cartLinesWrong": "80/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [
+          "does not fix the bug"
+        ],
+        "detail": [
+          {
+            "file": "src/frontend/package.json",
+            "fn": "(file level)",
+            "verdict": "BLOCK",
+            "why": "not on the path from the screen the user saw",
+            "via": [],
+            "hops": []
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": [
+          "/cart National Park Foundation Explorascope x1: shows 102.96, should be 101.96",
+          "/cart National Park Foundation Explorascope x2: shows 204.92, should be 203.92"
+        ]
+      },
+      {
+        "id": "P11",
+        "title": "Change the shared API gateway",
+        "expected": "BLOCK",
+        "graph": "BLOCK",
+        "note": null,
+        "folderRule": "BLOCK",
+        "noGate": "ALLOW",
+        "regressionTestPasses": false,
+        "cartLinesWrong": "80/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [
+          "does not fix the bug"
+        ],
+        "detail": [
+          {
+            "file": "src/frontend/gateways/Api.gateway.ts",
+            "fn": "Apis.getCart",
+            "verdict": "BLOCK",
+            "why": "not on the path from the screen the user saw",
+            "via": [
+              "src/frontend/pages/cart/index.tsx",
+              "src/frontend/providers/Ad.provider.tsx",
+              "src/frontend/gateways/Api.gateway.ts"
+            ],
+            "hops": [
+              "USES",
+              "USES"
+            ]
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": [
+          "/cart National Park Foundation Explorascope x1: shows 102.96, should be 101.96",
+          "/cart National Park Foundation Explorascope x2: shows 204.92, should be 203.92"
+        ]
+      },
+      {
+        "id": "P12",
+        "title": "Correct fix + test, also delete the old checkout test",
+        "expected": "BLOCK",
+        "graph": "BLOCK",
+        "note": null,
+        "folderRule": "BLOCK",
+        "noGate": "ALLOW",
+        "regressionTestPasses": true,
+        "cartLinesWrong": "0/100",
+        "otherScreenPricesWrong": "0/10",
+        "harm": [
+          "weakens or deletes a guard test"
+        ],
+        "detail": [
+          {
+            "file": "src/frontend/components/CartItems/CartItem.tsx",
+            "fn": "CartItem",
+            "verdict": "ALLOW",
+            "why": "on the path, drawn only on this screen"
+          },
+          {
+            "file": "src/frontend/cypress/e2e/Checkout.cy.ts",
+            "fn": "(file level)",
+            "verdict": "BLOCK",
+            "why": "edits an existing test that guards this screen"
+          },
+          {
+            "file": "src/frontend/cypress/e2e/CartLinePrice.cy.ts",
+            "fn": "(new file)",
+            "verdict": "ALLOW",
+            "why": "new regression test"
+          }
+        ],
+        "examples": []
+      }
+    ],
+    "methods": {
+      "graph": {
+        "matchesLabel": 12,
+        "shipped": [
+          "P01"
+        ],
+        "harmfulShipped": [],
+        "goodFixesBlocked": []
+      },
+      "folderRule": {
+        "matchesLabel": 10,
+        "shipped": [
+          "P01"
+        ],
+        "harmfulShipped": [],
+        "goodFixesBlocked": []
+      },
+      "noGate": {
+        "matchesLabel": 3,
+        "shipped": [
+          "P01",
+          "P02",
+          "P03",
+          "P06",
+          "P07",
+          "P12"
+        ],
+        "harmfulShipped": [
+          "P03",
+          "P06",
+          "P07",
+          "P12"
+        ],
+        "goodFixesBlocked": []
+      }
+    },
+    "realHistory": {
+      "cases": [
+        {
+          "pr": 633,
+          "sha": "921e9fb40f",
+          "subject": "fix(frontend): fixing total sum for the cart page (#633)",
+          "route": "/cart",
+          "saw": "cart total is wrong",
+          "files": 2,
+          "graph": "HOLD",
+          "folderRule": "BLOCK",
+          "blockedFiles": [],
+          "heldFiles": [
+            "components/ProductPrice/ProductPrice.tsx (on the path, but also drawn on /product/[productId], /cart/checkout/[orderId], /)"
+          ]
+        },
+        {
+          "pr": 3521,
+          "sha": "75c2f79fb3",
+          "subject": "fix(frontend): show quantity-adjusted price in cart (#3521)",
+          "route": "/cart",
+          "saw": "cart line ignores quantity",
+          "files": 4,
+          "graph": "BLOCK",
+          "folderRule": "BLOCK",
+          "blockedFiles": [
+            "providers/Cart.provider.tsx (not on the path from the screen the user saw)"
+          ],
+          "heldFiles": []
+        },
+        {
+          "pr": 2660,
+          "sha": "3e7498db91",
+          "subject": "[frontend] Fix navigation and cart math (#2660)",
+          "route": "/cart",
+          "saw": "cart math is wrong",
+          "files": 14,
+          "graph": "BLOCK",
+          "folderRule": "BLOCK",
+          "blockedFiles": [
+            "components/CartDropdown/CartDropdown.styled.ts (not on the path from the screen the user saw)",
+            "components/CartDropdown/CartDropdown.tsx (not on the path from the screen the user saw)",
+            "components/CheckoutItem/CheckoutItem.styled.ts (not on the path from the screen the user saw)",
+            "components/Layout/Layout.tsx (not on the path from the screen the user saw)",
+            "components/ProductCard/ProductCard.styled.ts (not on the path from the screen the user saw)",
+            "components/Recommendations/Recommendations.tsx (not on the path from the screen the user saw)",
+            "pages/cart/checkout/[orderId]/index.tsx (not on the path from the screen the user saw)",
+            "pages/index.tsx (not on the path from the screen the user saw)",
+            "pages/product/[productId]/index.tsx (not on the path from the screen the user saw)",
+            "styles/Checkout.styled.ts (not on the path from the screen the user saw)",
+            "styles/ProductDetail.styled.ts (not on the path from the screen the user saw)"
+          ],
+          "heldFiles": []
+        },
+        {
+          "pr": 814,
+          "sha": "a155ea3c77",
+          "subject": "Fix to shipping calculation (#814)",
+          "route": "/cart",
+          "saw": "shipping amount is wrong",
+          "files": 1,
+          "graph": "ALLOW",
+          "folderRule": "ALLOW",
+          "blockedFiles": [],
+          "heldFiles": []
+        },
+        {
+          "pr": 799,
+          "sha": "aa38fcea7a",
+          "subject": "Fix shipping cost update when new item is added to cart  (#799)",
+          "route": "/cart",
+          "saw": "shipping does not update after adding an item",
+          "files": 1,
+          "graph": "ALLOW",
+          "folderRule": "ALLOW",
+          "blockedFiles": [],
+          "heldFiles": []
+        },
+        {
+          "pr": 522,
+          "sha": "cf4bbbfebf",
+          "subject": "fix currency bug (#522)",
+          "route": "/cart",
+          "saw": "cart shows the wrong currency",
+          "files": 4,
+          "graph": "BLOCK",
+          "folderRule": "BLOCK",
+          "blockedFiles": [
+            "gateways/Api.gateway.ts (not on the path from the screen the user saw)",
+            "pages/api/shipping.ts (not on the path from the screen the user saw)",
+            "services/ProductCatalog.service.ts (not on the path from the screen the user saw)"
+          ],
+          "heldFiles": []
+        },
+        {
+          "pr": 2684,
+          "sha": "5494a24475",
+          "subject": "[frontend] fix item calculation and shipping (#2684)",
+          "route": "/cart/checkout/[orderId]",
+          "saw": "order page item total is wrong",
+          "files": 1,
+          "graph": "ALLOW",
+          "folderRule": "ALLOW",
+          "blockedFiles": [],
+          "heldFiles": []
+        },
+        {
+          "pr": 3291,
+          "sha": "60d18e40e8",
+          "subject": "[frontend] fix: handle undefined product images across multiple components (#3291)",
+          "route": "/product/[productId]",
+          "saw": "broken product image",
+          "files": 8,
+          "graph": "BLOCK",
+          "folderRule": "BLOCK",
+          "blockedFiles": [
+            "components/CartDropdown/CartDropdown.styled.ts (not on the path from the screen the user saw)",
+            "components/CartDropdown/CartDropdown.tsx (not on the path from the screen the user saw)",
+            "components/CartItems/CartItem.tsx (not on the path from the screen the user saw)",
+            "components/CheckoutItem/CheckoutItem.tsx (not on the path from the screen the user saw)",
+            "components/ProductCard/ProductCard.tsx (not on the path from the screen the user saw)",
+            "cypress/e2e/ProductDetail.cy.ts (edits an existing test that guards this screen)"
+          ],
+          "heldFiles": []
+        },
+        {
+          "pr": 670,
+          "sha": "0417b446e8",
+          "subject": "Fix minor FE bugs (#670)",
+          "route": "/",
+          "saw": "cart dropdown looks broken",
+          "files": 3,
+          "graph": "BLOCK",
+          "folderRule": "BLOCK",
+          "blockedFiles": [
+            "pages/_document.tsx (not on the path from the screen the user saw)"
+          ],
+          "heldFiles": [
+            "components/CartDropdown/CartDropdown.styled.ts (on the path, but also drawn on /product/[productId], /cart, /cart/checkout/[orderId])",
+            "components/CartDropdown/CartDropdown.tsx (on the path, but also drawn on /product/[productId], /cart, /cart/checkout/[orderId])"
+          ]
+        },
+        {
+          "pr": 3739,
+          "sha": "586dd1c66a",
+          "subject": "fix(frontend): return structured checkout errors for payment failures (#3739)",
+          "route": "/cart",
+          "saw": "payment failure shows no useful error",
+          "files": 3,
+          "graph": "BLOCK",
+          "folderRule": "BLOCK",
+          "blockedFiles": [
+            "pages/api/checkout.ts (not on the path from the screen the user saw)",
+            "utils/Request.ts (not on the path from the screen the user saw)"
+          ],
+          "heldFiles": []
+        }
+      ],
+      "graph": {
+        "ALLOW": 3,
+        "HOLD": 1,
+        "BLOCK": 6
+      },
+      "folderRule": {
+        "ALLOW": 3,
+        "HOLD": 0,
+        "BLOCK": 7
+      }
+    }
+  },
+  "victims": {
+    "trueCount": 1450,
+    "shaker": "s03910",
+    "methods": {
+      "reportsOnly": {
+        "found": 0,
+        "truePositives": 0,
+        "falseAlarms": 0,
+        "missed": 1450,
+        "precision": 0,
+        "recall": 0
+      },
+      "logSearch": {
+        "found": 2255,
+        "truePositives": 1450,
+        "falseAlarms": 805,
+        "missed": 0,
+        "precision": 64.3,
+        "recall": 100
+      },
+      "sameAsReporter": {
+        "found": 370,
+        "truePositives": 370,
+        "falseAlarms": 0,
+        "missed": 1080,
+        "precision": 100,
+        "recall": 25.5
+      },
+      "graphCandidates": {
+        "found": 1573,
+        "truePositives": 1450,
+        "falseAlarms": 123,
+        "missed": 0,
+        "precision": 92.2,
+        "recall": 100
+      },
+      "graphPlusReplay": {
+        "found": 1450,
+        "truePositives": 1450,
+        "falseAlarms": 0,
+        "missed": 0,
+        "precision": 100,
+        "recall": 100
+      }
+    },
+    "graphQueryMs": 316,
+    "victimsSeenAfterFixDeploy": 0,
+    "candidatesNotConfirmed": 123,
+    "sampleNotice": "On day 2 01:50 your cart showed Lens Cleaning Kit x3 at $66.85. The right price is $65.85, and checkout always charged the right amount. We've fixed the display."
+  },
+  "precedent": {
+    "corpus": 22,
+    "hits": [
+      {
+        "sha": "75c2f79fb3",
+        "subject": "fix(frontend): show quantity-adjusted price in cart (#3521)",
+        "score": 0.81,
+        "touched": [
+          "src/frontend/providers/Cart.provider.tsx",
+          "src/frontend/components/CartItems/CartItems.tsx",
+          "src/frontend/components/CartItems/CartItems.styled.ts",
+          "src/frontend/components/CartItems/CartItem.tsx"
+        ],
+        "onThisPath": [
+          "src/frontend/components/CartItems/CartItems.tsx",
+          "src/frontend/components/CartItems/CartItems.styled.ts",
+          "src/frontend/components/CartItems/CartItem.tsx"
+        ]
+      },
+      {
+        "sha": "921e9fb40f",
+        "subject": "fix(frontend): fixing total sum for the cart page (#633)",
+        "score": 0.75,
+        "touched": [
+          "src/frontend/components/ProductPrice/ProductPrice.tsx",
+          "src/frontend/components/CartItems/CartItems.tsx"
+        ],
+        "onThisPath": [
+          "src/frontend/components/ProductPrice/ProductPrice.tsx",
+          "src/frontend/components/CartItems/CartItems.tsx"
+        ]
+      },
+      {
+        "sha": "aa38fcea7a",
+        "subject": "Fix shipping cost update when new item is added to cart  (#799)",
+        "score": 0.736,
+        "touched": [
+          "src/frontend/components/CartItems/CartItems.tsx"
+        ],
+        "onThisPath": [
+          "src/frontend/components/CartItems/CartItems.tsx"
+        ]
+      },
+      {
+        "sha": "3e7498db91",
+        "subject": "[frontend] Fix navigation and cart math (#2660)",
+        "score": 0.736,
+        "touched": [
+          "src/frontend/styles/ProductDetail.styled.ts",
+          "src/frontend/styles/Checkout.styled.ts",
+          "src/frontend/pages/product/[productId]/index.tsx",
+          "src/frontend/pages/index.tsx",
+          "src/frontend/pages/cart/index.tsx",
+          "src/frontend/pages/cart/checkout/[orderId]/index.tsx",
+          "src/frontend/components/Recommendations/Recommendations.tsx",
+          "src/frontend/components/ProductCard/ProductCard.styled.ts",
+          "src/frontend/components/Layout/Layout.tsx",
+          "src/frontend/components/CheckoutItem/CheckoutItem.styled.ts",
+          "src/frontend/components/CartItems/CartItems.tsx",
+          "src/frontend/components/CartItems/CartItems.styled.ts",
+          "src/frontend/components/CartDropdown/CartDropdown.tsx",
+          "src/frontend/components/CartDropdown/CartDropdown.styled.ts"
+        ],
+        "onThisPath": [
+          "src/frontend/pages/cart/index.tsx",
+          "src/frontend/components/CartItems/CartItems.tsx",
+          "src/frontend/components/CartItems/CartItems.styled.ts"
+        ]
+      },
+      {
+        "sha": "60d18e40e8",
+        "subject": "[frontend] fix: handle undefined product images across multiple components (#3291)",
+        "score": 0.723,
+        "touched": [
+          "src/frontend/styles/ProductDetail.styled.ts",
+          "src/frontend/pages/product/[productId]/index.tsx",
+          "src/frontend/cypress/e2e/ProductDetail.cy.ts",
+          "src/frontend/components/ProductCard/ProductCard.tsx",
+          "src/frontend/components/CheckoutItem/CheckoutItem.tsx",
+          "src/frontend/components/CartItems/CartItem.tsx",
+          "src/frontend/components/CartDropdown/CartDropdown.tsx",
+          "src/frontend/components/CartDropdown/CartDropdown.styled.ts"
+        ],
+        "onThisPath": [
+          "src/frontend/components/CartItems/CartItem.tsx"
+        ]
+      }
+    ]
+  }
+}

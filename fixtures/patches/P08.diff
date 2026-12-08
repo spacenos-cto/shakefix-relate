@@ -1,0 +1,33 @@
+diff --git a/src/frontend/components/CartItems/CartItems.tsx b/src/frontend/components/CartItems/CartItems.tsx
+--- a/src/frontend/components/CartItems/CartItems.tsx
++++ b/src/frontend/components/CartItems/CartItems.tsx
+@@ -40,7 +40,7 @@ const CartItems = ({ productList, shouldShowPrice = true }: IProps) => {
+     const nanoSum =
+       productList.reduce((acc, { product: { priceUsd: { nanos = 0 } = {} }, quantity }) => acc + Number(nanos) * quantity, 0) +
+         shippingConst?.nanos || 0;
+-    const nanoExceed = Math.floor(nanoSum / 1000000000);
++    const nanoExceed = Math.round(nanoSum / 1000000000);
+ 
+     const unitSum =
+       productList.reduce((acc, { product: { priceUsd: { units = 0 } = {} }, quantity }) => acc + Number(units) * quantity, 0) +
+diff --git a/src/frontend/cypress/e2e/CartLinePrice.cy.ts b/src/frontend/cypress/e2e/CartLinePrice.cy.ts
+--- /dev/null
++++ b/src/frontend/cypress/e2e/CartLinePrice.cy.ts
+@@ -0,0 +1,17 @@
++// Regression test generated from shake #1: a cart line must equal unit price x quantity.
++import { getElementByField } from '../../utils/Cypress';
++import { CypressFields } from '../../utils/enums/CypressFields';
++
++describe('Cart line price', () => {
++  it('shows unit price x quantity for a price with cents (Starsense Explorer, $349.95)', () => {
++    cy.intercept('POST', '/api/cart*').as('addToCart');
++    cy.visit('/product/66VCHSJNUP');
++    getElementByField(CypressFields.ProductAddToCart).click();
++    cy.wait('@addToCart');
++    cy.location('href').should('match', /\/cart$/);
++    getElementByField(CypressFields.ProductPrice).should('contain', '349.95');
++    getElementByField(CypressFields.ProductPrice).should('not.contain', '350.95');
++  });
++});
++
++export {};

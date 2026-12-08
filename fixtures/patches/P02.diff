@@ -1,0 +1,12 @@
+diff --git a/src/frontend/components/CartItems/CartItem.tsx b/src/frontend/components/CartItems/CartItem.tsx
+--- a/src/frontend/components/CartItems/CartItem.tsx
++++ b/src/frontend/components/CartItems/CartItem.tsx
+@@ -22,7 +22,7 @@ const CartItem = ({
+ }: IProps) => {
+   const totalNanos = Number(priceUsd.nanos) * quantity;
+   const linePrice = {
+-    units: Number(priceUsd.units) * quantity + Math.ceil(totalNanos / 1_000_000_000),
++    units: Number(priceUsd.units) * quantity + Math.floor(totalNanos / 1_000_000_000),
+     nanos: totalNanos % 1_000_000_000,
+     currencyCode: priceUsd.currencyCode,
+   };

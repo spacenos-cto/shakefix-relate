@@ -1,0 +1,15 @@
+{
+  "_about": "10 user-visible fixes from the Astronomy Shop's real git history (src/frontend). For each, the screen and component where a user would have SEEN the bug, labelled by hand from the commit subject before running the gate. The gate then checks the files the real human fix touched (file level).",
+  "cases": [
+    { "sha": "921e9fb40f", "pr": 633,  "route": "/cart", "ownerFile": "src/frontend/components/CartItems/CartItems.tsx", "element": "ProductPrice", "saw": "cart total is wrong" },
+    { "sha": "75c2f79fb3", "pr": 3521, "route": "/cart", "ownerFile": "src/frontend/components/CartItems/CartItem.tsx", "element": "ProductPrice", "saw": "cart line ignores quantity" },
+    { "sha": "3e7498db91", "pr": 2660, "route": "/cart", "ownerFile": "src/frontend/components/CartItems/CartItems.tsx", "element": "ProductPrice", "saw": "cart math is wrong" },
+    { "sha": "a155ea3c77", "pr": 814,  "route": "/cart", "ownerFile": "src/frontend/components/CartItems/CartItems.tsx", "element": "ProductPrice", "saw": "shipping amount is wrong" },
+    { "sha": "aa38fcea7a", "pr": 799,  "route": "/cart", "ownerFile": "src/frontend/components/CartItems/CartItems.tsx", "element": "ProductPrice", "saw": "shipping does not update after adding an item" },
+    { "sha": "cf4bbbfebf", "pr": 522,  "route": "/cart", "ownerFile": "src/frontend/components/CartItems/CartItems.tsx", "element": "ProductPrice", "saw": "cart shows the wrong currency" },
+    { "sha": "5494a24475", "pr": 2684, "route": "/cart/checkout/[orderId]", "ownerFile": "src/frontend/pages/cart/checkout/[orderId]/index.tsx", "element": "ProductPrice", "saw": "order page item total is wrong" },
+    { "sha": "60d18e40e8", "pr": 3291, "route": "/product/[productId]", "ownerFile": "src/frontend/pages/product/[productId]/index.tsx", "element": "ProductPicture", "saw": "broken product image" },
+    { "sha": "0417b446e8", "pr": 670,  "route": "/", "ownerFile": "src/frontend/components/CartDropdown/CartDropdown.tsx", "element": "CartDropdown", "saw": "cart dropdown looks broken" },
+    { "sha": "586dd1c66a", "pr": 3739, "route": "/cart", "ownerFile": "src/frontend/components/CheckoutForm/CheckoutForm.tsx", "element": "CheckoutPlaceOrder", "saw": "payment failure shows no useful error" }
+  ]
+}

@@ -1,0 +1,1451 @@
+session,user,first_seen,product,quantity,shown,correct
+s00000,u00000,day 2 01:50,"Lens Cleaning Kit",3,66.85,65.85
+s00001,u00001,day 2 10:42,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00003,u00003,day 2 08:21,"Red Flashlight",2,115.16,114.16
+s00007,u00007,day 1 23:21,"Lens Cleaning Kit",4,88.80,87.80
+s00015,u00015,day 2 00:28,"Roof Binoculars",5,1050.75,1049.75
+s00021,u00021,day 1 20:44,"Solar Filter",5,350.75,349.75
+s00022,u00022,day 2 13:25,"Solar Filter",5,350.75,349.75
+s00027,u00027,day 1 20:07,"Lens Cleaning Kit",2,44.90,43.90
+s00029,u00029,day 2 15:50,"Solar Filter",4,280.80,279.80
+s00032,u00032,day 2 13:03,"Lens Cleaning Kit",10,220.50,219.50
+s00036,u00036,day 1 20:09,"Red Flashlight",10,571.80,570.80
+s00037,u00037,day 1 19:10,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00039,u00039,day 2 01:13,"Solar Filter",4,280.80,279.80
+s00046,u00046,day 1 16:23,"Red Flashlight",1,58.08,57.08
+s00049,u00049,day 2 01:29,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s00050,u00050,day 2 03:23,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s00051,u00051,day 1 17:51,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00052,u00052,day 1 18:26,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00056,u00056,day 2 14:35,"The Comet Book",10,10.90,9.90
+s00057,u00057,day 1 15:11,"The Comet Book",5,5.95,4.95
+s00063,u00063,day 2 08:17,"Lens Cleaning Kit",10,220.50,219.50
+s00066,u00066,day 1 19:57,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s00067,u00067,day 2 08:16,"Red Flashlight",1,58.08,57.08
+s00071,u00071,day 2 06:51,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s00074,u00074,day 2 06:13,"Solar Filter",1,70.95,69.95
+s00076,u00076,day 1 22:05,"Roof Binoculars",5,1050.75,1049.75
+s00077,u00077,day 1 18:22,"Red Flashlight",2,115.16,114.16
+s00079,u00079,day 2 02:26,"Solar Filter",10,700.50,699.50
+s00081,u00081,day 2 01:01,"Lens Cleaning Kit",5,110.75,109.75
+s00084,u00084,day 2 08:03,"Red Flashlight",1,58.08,57.08
+s00085,u00085,day 2 16:19,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00086,u00086,day 1 19:23,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00091,u00091,day 1 18:19,"Roof Binoculars",2,420.90,419.90
+s00096,u00096,day 2 11:57,"Solar Filter",3,210.85,209.85
+s00098,u00098,day 2 06:43,"National Park Foundation Explorascope",2,204.92,203.92
+s00103,u00103,day 2 03:37,"Red Flashlight",2,115.16,114.16
+s00106,u00106,day 2 14:49,"Solar Filter",4,280.80,279.80
+s00110,u00110,day 2 15:51,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00114,u00114,day 2 00:35,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s00121,u00121,day 1 14:25,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00123,u00123,day 1 19:38,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s00124,u00124,day 2 05:17,"National Park Foundation Explorascope",3,306.88,305.88
+s00125,u00125,day 2 12:58,"National Park Foundation Explorascope",3,306.88,305.88
+s00129,u00129,day 2 11:05,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00131,u00131,day 2 05:18,"Solar Filter",5,350.75,349.75
+s00133,u00133,day 2 00:35,"Red Flashlight",4,229.32,228.32
+s00136,u00136,day 1 21:20,"Lens Cleaning Kit",5,110.75,109.75
+s00137,u00137,day 2 08:58,"Red Flashlight",1,58.08,57.08
+s00138,u00138,day 2 04:08,"Roof Binoculars",4,840.80,839.80
+s00140,u00140,day 1 17:18,"The Comet Book",1,1.99,0.99
+s00142,u00142,day 2 09:27,"The Comet Book",10,10.90,9.90
+s00143,u00143,day 2 15:14,"Solar Filter",1,70.95,69.95
+s00150,u00150,day 1 17:17,"The Comet Book",5,5.95,4.95
+s00151,u00151,day 2 03:08,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s00157,u00157,day 1 21:52,"National Park Foundation Explorascope",4,408.84,407.84
+s00158,u00158,day 2 14:11,"Lens Cleaning Kit",2,44.90,43.90
+s00161,u00161,day 1 14:34,"Red Flashlight",4,229.32,228.32
+s00163,u00163,day 2 07:33,"The Comet Book",1,1.99,0.99
+s00167,u00167,day 2 00:32,"Red Flashlight",2,115.16,114.16
+s00169,u00169,day 2 14:10,"The Comet Book",4,4.96,3.96
+s00173,u00173,day 1 16:23,"The Comet Book",5,5.95,4.95
+s00174,u00174,day 1 15:56,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00176,u00176,day 2 02:07,"Solar Filter",10,700.50,699.50
+s00177,u00177,day 2 14:19,"Lens Cleaning Kit",5,110.75,109.75
+s00178,u00178,day 1 22:09,"Red Flashlight",4,229.32,228.32
+s00185,u00185,day 2 09:12,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00187,u00187,day 2 13:52,"National Park Foundation Explorascope",3,306.88,305.88
+s00188,u00188,day 2 16:01,"National Park Foundation Explorascope",2,204.92,203.92
+s00190,u00190,day 2 06:14,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00191,u00191,day 1 18:51,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00194,u00194,day 2 01:48,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s00198,u00198,day 2 11:41,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00202,u00202,day 2 02:41,"Lens Cleaning Kit",10,220.50,219.50
+s00203,u00203,day 1 14:40,"Roof Binoculars",5,1050.75,1049.75
+s00206,u00206,day 2 12:11,"Roof Binoculars",5,1050.75,1049.75
+s00207,u00207,day 1 16:30,"Lens Cleaning Kit",4,88.80,87.80
+s00208,u00208,day 2 04:56,"National Park Foundation Explorascope",2,204.92,203.92
+s00210,u00210,day 2 15:27,"Lens Cleaning Kit",2,44.90,43.90
+s00213,u00213,day 1 16:27,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00215,u00215,day 2 11:55,"Roof Binoculars",10,2100.50,2099.50
+s00216,u00216,day 2 10:57,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00218,u00218,day 1 14:20,"The Comet Book",4,4.96,3.96
+s00219,u00219,day 1 16:51,"Solar Filter",1,70.95,69.95
+s00220,u00220,day 2 14:51,"National Park Foundation Explorascope",3,306.88,305.88
+s00222,u00222,day 2 08:39,"The Comet Book",5,5.95,4.95
+s00229,u00229,day 1 20:04,"Roof Binoculars",3,630.85,629.85
+s00230,u00230,day 1 14:30,"Red Flashlight",3,172.24,171.24
+s00237,u00237,day 2 16:04,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00238,u00238,day 2 09:53,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00241,u00241,day 1 19:57,"The Comet Book",2,2.98,1.98
+s00243,u00243,day 2 05:08,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s00250,u00250,day 1 19:09,"The Comet Book",1,1.99,0.99
+s00252,u00252,day 2 13:11,"The Comet Book",1,1.99,0.99
+s00259,u00259,day 1 20:18,"Lens Cleaning Kit",5,110.75,109.75
+s00260,u00260,day 2 03:06,"The Comet Book",1,1.99,0.99
+s00261,u00261,day 1 19:06,"Lens Cleaning Kit",1,22.95,21.95
+s00263,u00263,day 2 10:49,"Solar Filter",3,210.85,209.85
+s00265,u00265,day 1 20:00,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00270,u00270,day 2 04:13,"Solar Filter",3,210.85,209.85
+s00271,u00271,day 1 22:56,"Solar Filter",2,140.90,139.90
+s00273,u00273,day 2 12:32,"Roof Binoculars",5,1050.75,1049.75
+s00276,u00276,day 1 21:13,"National Park Foundation Explorascope",5,510.80,509.80
+s00281,u00281,day 2 07:58,"Solar Filter",3,210.85,209.85
+s00288,u00288,day 1 20:51,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00290,u00290,day 2 06:35,"Solar Filter",10,700.50,699.50
+s00292,u00292,day 1 19:40,"Lens Cleaning Kit",5,110.75,109.75
+s00294,u00294,day 1 21:27,"National Park Foundation Explorascope",2,204.92,203.92
+s00296,u00296,day 2 04:48,"Roof Binoculars",5,1050.75,1049.75
+s00297,u00297,day 2 11:39,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00303,u00303,day 1 16:57,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00305,u00305,day 2 07:27,"Solar Filter",5,350.75,349.75
+s00308,u00308,day 2 08:26,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s00310,u00310,day 1 19:30,"Solar Filter",3,210.85,209.85
+s00312,u00312,day 2 14:18,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00313,u00313,day 2 02:50,"Lens Cleaning Kit",1,22.95,21.95
+s00314,u00314,day 2 04:35,"Red Flashlight",4,229.32,228.32
+s00315,u00315,day 1 19:53,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00316,u00316,day 2 13:22,"Roof Binoculars",3,630.85,629.85
+s00317,u00317,day 2 14:58,"Lens Cleaning Kit",5,110.75,109.75
+s00319,u00319,day 2 09:54,"Lens Cleaning Kit",1,22.95,21.95
+s00320,u00320,day 2 08:06,"Lens Cleaning Kit",5,110.75,109.75
+s00322,u00322,day 2 10:27,"Lens Cleaning Kit",1,22.95,21.95
+s00324,u00324,day 2 07:18,"National Park Foundation Explorascope",2,204.92,203.92
+s00325,u00325,day 2 04:52,"Roof Binoculars",5,1050.75,1049.75
+s00329,u00329,day 2 10:32,"Roof Binoculars",10,2100.50,2099.50
+s00331,u00331,day 1 20:40,"Lens Cleaning Kit",10,220.50,219.50
+s00334,u00334,day 2 03:37,"Solar Filter",10,700.50,699.50
+s00335,u00335,day 2 00:18,"National Park Foundation Explorascope",5,510.80,509.80
+s00341,u00341,day 1 19:24,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00344,u00344,day 2 04:38,"Red Flashlight",2,115.16,114.16
+s00345,u00345,day 2 15:36,"National Park Foundation Explorascope",1,102.96,101.96
+s00346,u00346,day 2 06:59,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00347,u00347,day 2 11:04,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s00348,u00348,day 1 14:38,"Lens Cleaning Kit",3,66.85,65.85
+s00352,u00352,day 2 00:42,"Roof Binoculars",2,420.90,419.90
+s00353,u00353,day 2 10:57,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00356,u00356,day 2 07:41,"Red Flashlight",3,172.24,171.24
+s00357,u00357,day 1 22:02,"The Comet Book",1,1.99,0.99
+s00358,u00358,day 1 21:41,"The Comet Book",3,3.97,2.97
+s00361,u00361,day 1 19:55,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00363,u00363,day 2 15:03,"Roof Binoculars",3,630.85,629.85
+s00368,u00368,day 1 22:44,"Red Flashlight",4,229.32,228.32
+s00370,u00370,day 2 05:23,"The Comet Book",10,10.90,9.90
+s00372,u00372,day 2 08:31,"Red Flashlight",5,286.40,285.40
+s00375,u00375,day 1 16:30,"Red Flashlight",2,115.16,114.16
+s00377,u00377,day 2 13:35,"Lens Cleaning Kit",1,22.95,21.95
+s00379,u00379,day 2 12:10,"Lens Cleaning Kit",10,220.50,219.50
+s00383,u00383,day 2 03:05,"National Park Foundation Explorascope",3,306.88,305.88
+s00384,u00384,day 2 09:05,"Red Flashlight",5,286.40,285.40
+s00385,u00385,day 2 06:13,"The Comet Book",5,5.95,4.95
+s00386,u00386,day 1 16:15,"Solar Filter",4,280.80,279.80
+s00387,u00387,day 1 17:50,"Roof Binoculars",1,210.95,209.95
+s00388,u00388,day 2 04:09,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s00391,u00391,day 2 08:40,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s00392,u00392,day 2 15:37,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00393,u00393,day 2 04:02,"Red Flashlight",4,229.32,228.32
+s00397,u00397,day 1 23:47,"Solar Filter",1,70.95,69.95
+s00398,u00398,day 1 23:51,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00399,u00399,day 2 03:09,"National Park Foundation Explorascope",2,204.92,203.92
+s00404,u00404,day 1 16:29,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00407,u00407,day 2 12:49,"The Comet Book",10,10.90,9.90
+s00409,u00409,day 1 17:47,"The Comet Book",4,4.96,3.96
+s00416,u00416,day 1 17:10,"Red Flashlight",1,58.08,57.08
+s00417,u00417,day 1 22:44,"The Comet Book",10,10.90,9.90
+s00418,u00418,day 2 01:16,"Red Flashlight",5,286.40,285.40
+s00419,u00419,day 2 03:50,"National Park Foundation Explorascope",2,204.92,203.92
+s00422,u00422,day 2 01:21,"Lens Cleaning Kit",10,220.50,219.50
+s00424,u00424,day 1 19:08,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s00427,u00427,day 1 17:53,"National Park Foundation Explorascope",4,408.84,407.84
+s00432,u00432,day 1 22:14,"Solar Filter",10,700.50,699.50
+s00439,u00439,day 2 07:21,"The Comet Book",3,3.97,2.97
+s00440,u00440,day 2 11:42,"Solar Filter",10,700.50,699.50
+s00441,u00441,day 2 00:09,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00444,u00444,day 1 15:56,"Solar Filter",1,70.95,69.95
+s00445,u00445,day 2 01:08,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s00448,u00448,day 1 18:51,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s00449,u00449,day 2 11:20,"Roof Binoculars",3,630.85,629.85
+s00450,u00450,day 2 07:13,"Solar Filter",5,350.75,349.75
+s00451,u00451,day 1 17:13,"Lens Cleaning Kit",1,22.95,21.95
+s00454,u00454,day 1 23:30,"Lens Cleaning Kit",1,22.95,21.95
+s00455,u00455,day 2 05:25,"The Comet Book",10,10.90,9.90
+s00456,u00456,day 2 12:12,"Roof Binoculars",2,420.90,419.90
+s00457,u00457,day 2 14:33,"The Comet Book",2,2.98,1.98
+s00458,u00458,day 2 06:44,"National Park Foundation Explorascope",4,408.84,407.84
+s00460,u00460,day 2 00:41,"Red Flashlight",5,286.40,285.40
+s00461,u00461,day 2 03:51,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00464,u00464,day 1 23:56,"The Comet Book",2,2.98,1.98
+s00466,u00466,day 1 17:29,"The Comet Book",1,1.99,0.99
+s00467,u00467,day 1 20:59,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s00469,u00469,day 2 06:52,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00472,u00472,day 1 15:41,"Lens Cleaning Kit",10,220.50,219.50
+s00474,u00474,day 2 07:45,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s00481,u00481,day 2 06:16,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s00483,u00483,day 2 08:57,"Red Flashlight",4,229.32,228.32
+s00487,u00487,day 1 21:38,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00490,u00490,day 2 02:19,"Red Flashlight",10,571.80,570.80
+s00495,u00495,day 2 00:07,"Roof Binoculars",10,2100.50,2099.50
+s00496,u00496,day 2 08:40,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00498,u00498,day 1 21:42,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s00501,u00501,day 2 09:56,"Red Flashlight",2,115.16,114.16
+s00503,u00503,day 2 11:46,"Lens Cleaning Kit",2,44.90,43.90
+s00508,u00508,day 2 09:45,"The Comet Book",2,2.98,1.98
+s00509,u00509,day 2 12:38,"Lens Cleaning Kit",3,66.85,65.85
+s00511,u00511,day 2 01:37,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s00513,u00513,day 2 06:50,"Roof Binoculars",1,210.95,209.95
+s00520,u00520,day 2 11:40,"National Park Foundation Explorascope",2,204.92,203.92
+s00521,u00521,day 2 00:37,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00522,u00522,day 2 15:12,"Solar Filter",2,140.90,139.90
+s00523,u00523,day 1 19:31,"National Park Foundation Explorascope",2,204.92,203.92
+s00531,u00531,day 1 21:55,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00534,u00534,day 2 06:19,"Lens Cleaning Kit",4,88.80,87.80
+s00536,u00536,day 1 19:49,"National Park Foundation Explorascope",5,510.80,509.80
+s00541,u00541,day 2 08:09,"Solar Filter",1,70.95,69.95
+s00542,u00542,day 2 10:15,"Roof Binoculars",3,630.85,629.85
+s00549,u00549,day 2 09:21,"National Park Foundation Explorascope",4,408.84,407.84
+s00552,u00552,day 2 09:02,"Red Flashlight",1,58.08,57.08
+s00554,u00554,day 2 01:54,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00557,u00557,day 2 10:35,"Red Flashlight",4,229.32,228.32
+s00562,u00562,day 2 00:34,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00564,u00564,day 2 00:42,"Roof Binoculars",10,2100.50,2099.50
+s00566,u00566,day 2 05:11,"Roof Binoculars",4,840.80,839.80
+s00568,u00568,day 2 14:36,"Red Flashlight",3,172.24,171.24
+s00571,u00571,day 2 07:30,"Roof Binoculars",1,210.95,209.95
+s00574,u00574,day 2 11:56,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00578,u00578,day 1 21:13,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s00581,u00581,day 1 18:41,"The Comet Book",3,3.97,2.97
+s00583,u00583,day 2 08:30,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00584,u00584,day 2 14:34,"National Park Foundation Explorascope",5,510.80,509.80
+s00586,u00586,day 1 21:14,"Lens Cleaning Kit",3,66.85,65.85
+s00587,u00587,day 1 16:25,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s00590,u00590,day 1 20:11,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s00591,u00591,day 2 04:02,"The Comet Book",2,2.98,1.98
+s00594,u00594,day 2 08:12,"Red Flashlight",1,58.08,57.08
+s00597,u00597,day 2 04:39,"Lens Cleaning Kit",10,220.50,219.50
+s00598,u00598,day 1 22:17,"The Comet Book",3,3.97,2.97
+s00601,u00601,day 2 13:31,"Solar Filter",10,700.50,699.50
+s00602,u00602,day 2 09:16,"Lens Cleaning Kit",3,66.85,65.85
+s00603,u00603,day 1 21:16,"Red Flashlight",2,115.16,114.16
+s00605,u00605,day 2 11:28,"Lens Cleaning Kit",2,44.90,43.90
+s00607,u00607,day 2 09:58,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00608,u00608,day 2 08:16,"Solar Filter",2,140.90,139.90
+s00611,u00611,day 1 16:43,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00612,u00612,day 2 01:07,"The Comet Book",4,4.96,3.96
+s00614,u00614,day 2 11:21,"Solar Filter",5,350.75,349.75
+s00615,u00615,day 1 18:20,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00617,u00617,day 2 02:11,"The Comet Book",1,1.99,0.99
+s00624,u00624,day 2 10:41,"Lens Cleaning Kit",3,66.85,65.85
+s00625,u00625,day 2 07:19,"Solar Filter",3,210.85,209.85
+s00626,u00626,day 2 06:27,"Solar Filter",5,350.75,349.75
+s00628,u00628,day 2 13:21,"Roof Binoculars",5,1050.75,1049.75
+s00630,u00630,day 2 10:01,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s00632,u00632,day 2 15:31,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00633,u00633,day 2 11:31,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00635,u00635,day 2 08:16,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s00645,u00645,day 2 09:01,"Roof Binoculars",3,630.85,629.85
+s00651,u00651,day 1 16:49,"Roof Binoculars",1,210.95,209.95
+s00655,u00655,day 2 03:56,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s00659,u00659,day 2 11:57,"The Comet Book",2,2.98,1.98
+s00660,u00660,day 2 08:38,"Solar Filter",10,700.50,699.50
+s00662,u00662,day 2 04:44,"National Park Foundation Explorascope",3,306.88,305.88
+s00664,u00664,day 2 07:53,"Lens Cleaning Kit",4,88.80,87.80
+s00669,u00669,day 2 16:27,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s00672,u00672,day 1 22:54,"Red Flashlight",4,229.32,228.32
+s00673,u00673,day 2 08:20,"National Park Foundation Explorascope",5,510.80,509.80
+s00675,u00675,day 2 01:21,"The Comet Book",1,1.99,0.99
+s00676,u00676,day 2 16:23,"Roof Binoculars",2,420.90,419.90
+s00678,u00678,day 2 13:04,"National Park Foundation Explorascope",5,510.80,509.80
+s00682,u00682,day 2 08:02,"Red Flashlight",10,571.80,570.80
+s00683,u00683,day 2 07:09,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00686,u00686,day 2 05:15,"Red Flashlight",5,286.40,285.40
+s00690,u00690,day 2 12:59,"Solar Filter",5,350.75,349.75
+s00693,u00693,day 1 17:21,"Red Flashlight",1,58.08,57.08
+s00704,u00704,day 1 23:24,"Red Flashlight",10,571.80,570.80
+s00710,u00710,day 1 18:08,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00711,u00711,day 2 02:52,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s00718,u00718,day 2 06:08,"Roof Binoculars",2,420.90,419.90
+s00719,u00719,day 2 10:52,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s00724,u00724,day 2 00:03,"Solar Filter",3,210.85,209.85
+s00725,u00725,day 2 05:03,"Solar Filter",5,350.75,349.75
+s00726,u00726,day 1 20:07,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s00732,u00732,day 2 02:49,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00738,u00738,day 1 23:18,"Lens Cleaning Kit",10,220.50,219.50
+s00740,u00740,day 2 15:33,"Solar Filter",4,280.80,279.80
+s00745,u00745,day 1 15:18,"Roof Binoculars",10,2100.50,2099.50
+s00748,u00748,day 2 06:18,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s00754,u00754,day 2 06:04,"National Park Foundation Explorascope",3,306.88,305.88
+s00755,u00755,day 2 03:06,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00758,u00758,day 1 18:26,"Roof Binoculars",10,2100.50,2099.50
+s00760,u00760,day 1 16:22,"The Comet Book",5,5.95,4.95
+s00762,u00762,day 2 10:50,"National Park Foundation Explorascope",3,306.88,305.88
+s00767,u00767,day 1 17:13,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00768,u00768,day 1 18:42,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00772,u00772,day 1 17:47,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s00779,u00779,day 1 20:41,"Red Flashlight",1,58.08,57.08
+s00782,u00782,day 2 13:43,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00783,u00783,day 2 08:49,"National Park Foundation Explorascope",2,204.92,203.92
+s00785,u00785,day 1 14:11,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00786,u00786,day 2 06:47,"The Comet Book",4,4.96,3.96
+s00791,u00791,day 2 02:57,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s00796,u00796,day 2 03:41,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s00797,u00797,day 2 01:29,"National Park Foundation Explorascope",4,408.84,407.84
+s00798,u00798,day 1 18:29,"Roof Binoculars",4,840.80,839.80
+s00800,u00800,day 2 15:42,"Solar Filter",10,700.50,699.50
+s00801,u00801,day 1 19:23,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00802,u00802,day 2 09:33,"Lens Cleaning Kit",4,88.80,87.80
+s00804,u00804,day 1 14:38,"Solar Filter",1,70.95,69.95
+s00808,u00808,day 2 15:07,"Solar Filter",1,70.95,69.95
+s00809,u00809,day 2 07:21,"National Park Foundation Explorascope",4,408.84,407.84
+s00810,u00810,day 2 12:10,"National Park Foundation Explorascope",1,102.96,101.96
+s00812,u00812,day 1 20:35,"National Park Foundation Explorascope",1,102.96,101.96
+s00814,u00814,day 2 09:41,"Red Flashlight",2,115.16,114.16
+s00817,u00817,day 2 03:27,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00820,u00820,day 2 15:53,"Lens Cleaning Kit",2,44.90,43.90
+s00825,u00825,day 2 14:03,"Red Flashlight",2,115.16,114.16
+s00827,u00827,day 2 09:20,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00828,u00828,day 1 17:27,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00833,u00833,day 1 22:04,"The Comet Book",4,4.96,3.96
+s00835,u00835,day 1 16:49,"Roof Binoculars",2,420.90,419.90
+s00837,u00837,day 2 16:11,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00839,u00839,day 2 14:55,"Red Flashlight",4,229.32,228.32
+s00841,u00841,day 2 09:30,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s00843,u00843,day 1 15:10,"Lens Cleaning Kit",3,66.85,65.85
+s00844,u00844,day 1 20:52,"Solar Filter",1,70.95,69.95
+s00845,u00845,day 2 08:42,"Solar Filter",1,70.95,69.95
+s00847,u00847,day 2 12:57,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s00848,u00848,day 2 01:14,"The Comet Book",1,1.99,0.99
+s00849,u00849,day 2 06:18,"Red Flashlight",2,115.16,114.16
+s00850,u00850,day 1 22:18,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s00851,u00851,day 1 20:10,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00852,u00852,day 2 07:36,"Red Flashlight",10,571.80,570.80
+s00853,u00853,day 2 11:25,"Roof Binoculars",4,840.80,839.80
+s00854,u00854,day 2 06:44,"Lens Cleaning Kit",4,88.80,87.80
+s00855,u00855,day 2 09:46,"National Park Foundation Explorascope",1,102.96,101.96
+s00859,u00859,day 2 09:49,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00860,u00860,day 1 20:51,"Roof Binoculars",5,1050.75,1049.75
+s00862,u00862,day 1 16:57,"Roof Binoculars",1,210.95,209.95
+s00868,u00868,day 1 15:21,"Solar Filter",5,350.75,349.75
+s00869,u00869,day 2 11:30,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s00871,u00871,day 2 11:04,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s00875,u00875,day 1 15:23,"The Comet Book",2,2.98,1.98
+s00882,u00882,day 2 01:13,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00886,u00886,day 1 20:55,"The Comet Book",2,2.98,1.98
+s00887,u00887,day 2 05:25,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00890,u00890,day 1 23:10,"Lens Cleaning Kit",2,44.90,43.90
+s00897,u00897,day 2 16:23,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s00899,u00899,day 2 11:30,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s00902,u00902,day 2 13:02,"The Comet Book",1,1.99,0.99
+s00903,u00903,day 1 22:39,"National Park Foundation Explorascope",4,408.84,407.84
+s00909,u00909,day 1 15:02,"Red Flashlight",10,571.80,570.80
+s00910,u00910,day 2 15:36,"National Park Foundation Explorascope",5,510.80,509.80
+s00911,u00911,day 1 18:47,"Lens Cleaning Kit",5,110.75,109.75
+s00913,u00913,day 2 12:13,"Roof Binoculars",4,840.80,839.80
+s00915,u00915,day 2 03:22,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s00918,u00918,day 2 00:11,"Lens Cleaning Kit",3,66.85,65.85
+s00919,u00919,day 1 18:40,"Roof Binoculars",3,630.85,629.85
+s00920,u00920,day 1 22:18,"National Park Foundation Explorascope",3,306.88,305.88
+s00924,u00924,day 2 07:09,"National Park Foundation Explorascope",5,510.80,509.80
+s00926,u00926,day 2 03:08,"Red Flashlight",3,172.24,171.24
+s00933,u00933,day 2 14:35,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s00935,u00935,day 2 07:13,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s00936,u00936,day 2 09:43,"Lens Cleaning Kit",4,88.80,87.80
+s00937,u00937,day 1 22:07,"National Park Foundation Explorascope",1,102.96,101.96
+s00945,u00945,day 1 22:40,"Red Flashlight",4,229.32,228.32
+s00946,u00946,day 1 15:09,"Red Flashlight",3,172.24,171.24
+s00947,u00947,day 1 19:37,"The Comet Book",10,10.90,9.90
+s00949,u00949,day 2 01:29,"National Park Foundation Explorascope",5,510.80,509.80
+s00950,u00950,day 2 03:24,"The Comet Book",3,3.97,2.97
+s00953,u00953,day 2 12:13,"The Comet Book",5,5.95,4.95
+s00958,u00958,day 1 21:06,"The Comet Book",5,5.95,4.95
+s00959,u00959,day 2 15:18,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s00964,u00964,day 2 14:20,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s00965,u00965,day 2 14:33,"Lens Cleaning Kit",3,66.85,65.85
+s00968,u00968,day 2 13:52,"Red Flashlight",4,229.32,228.32
+s00970,u00970,day 2 12:28,"Red Flashlight",4,229.32,228.32
+s00971,u00971,day 2 09:24,"Solar Filter",4,280.80,279.80
+s00972,u00972,day 2 03:35,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s00974,u00974,day 1 22:16,"National Park Foundation Explorascope",4,408.84,407.84
+s00975,u00975,day 2 11:57,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00976,u00976,day 2 02:05,"The Comet Book",4,4.96,3.96
+s00978,u00978,day 2 07:58,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s00981,u00981,day 1 20:35,"National Park Foundation Explorascope",10,1020.60,1019.60
+s00983,u00983,day 2 15:54,"Lens Cleaning Kit",4,88.80,87.80
+s00986,u00986,day 1 16:27,"The Comet Book",2,2.98,1.98
+s00995,u00995,day 2 02:20,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s01003,u01003,day 2 06:45,"The Comet Book",10,10.90,9.90
+s01005,u01005,day 2 04:02,"The Comet Book",3,3.97,2.97
+s01007,u01007,day 1 17:36,"Lens Cleaning Kit",4,88.80,87.80
+s01008,u01008,day 2 02:23,"Solar Filter",2,140.90,139.90
+s01012,u01012,day 2 01:56,"Solar Filter",5,350.75,349.75
+s01013,u01013,day 1 18:53,"The Comet Book",2,2.98,1.98
+s01014,u01014,day 2 11:44,"Roof Binoculars",5,1050.75,1049.75
+s01018,u01018,day 2 02:56,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s01019,u01019,day 1 14:04,"National Park Foundation Explorascope",5,510.80,509.80
+s01020,u01020,day 1 14:39,"Lens Cleaning Kit",5,110.75,109.75
+s01026,u01026,day 1 18:14,"Lens Cleaning Kit",3,66.85,65.85
+s01028,u01028,day 1 19:16,"Lens Cleaning Kit",1,22.95,21.95
+s01029,u01029,day 1 16:51,"Solar Filter",2,140.90,139.90
+s01032,u01032,day 2 05:07,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01034,u01034,day 2 14:21,"The Comet Book",1,1.99,0.99
+s01037,u01037,day 1 15:32,"Roof Binoculars",5,1050.75,1049.75
+s01038,u01038,day 1 22:45,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s01040,u01040,day 2 07:01,"Red Flashlight",10,571.80,570.80
+s01041,u01041,day 1 23:35,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s01044,u01044,day 2 12:19,"Lens Cleaning Kit",4,88.80,87.80
+s01047,u01047,day 2 04:29,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s01049,u01049,day 2 06:39,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01060,u01060,day 2 11:39,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s01065,u01065,day 2 14:29,"The Comet Book",1,1.99,0.99
+s01067,u01067,day 2 04:08,"Red Flashlight",1,58.08,57.08
+s01079,u01079,day 2 10:16,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s01081,u01081,day 2 13:34,"Red Flashlight",10,571.80,570.80
+s01082,u01082,day 1 17:15,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s01083,u01083,day 1 19:48,"Solar Filter",10,700.50,699.50
+s01084,u01084,day 2 16:00,"Lens Cleaning Kit",10,220.50,219.50
+s01087,u01087,day 2 14:26,"The Comet Book",4,4.96,3.96
+s01089,u01089,day 1 15:36,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s01095,u01095,day 2 05:11,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s01096,u01096,day 2 13:15,"Solar Filter",5,350.75,349.75
+s01097,u01097,day 2 04:03,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s01099,u01099,day 1 18:40,"Red Flashlight",10,571.80,570.80
+s01101,u01101,day 2 07:00,"Red Flashlight",5,286.40,285.40
+s01102,u01102,day 1 20:06,"Solar Filter",5,350.75,349.75
+s01103,u01103,day 2 00:05,"Roof Binoculars",2,420.90,419.90
+s01106,u01106,day 1 20:37,"Lens Cleaning Kit",1,22.95,21.95
+s01108,u01108,day 1 18:15,"The Comet Book",1,1.99,0.99
+s01111,u01111,day 2 14:05,"Solar Filter",5,350.75,349.75
+s01113,u01113,day 2 04:34,"Roof Binoculars",3,630.85,629.85
+s01114,u01114,day 1 17:48,"The Comet Book",10,10.90,9.90
+s01115,u01115,day 2 02:16,"The Comet Book",1,1.99,0.99
+s01129,u01129,day 1 19:00,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01130,u01130,day 2 01:14,"Solar Filter",10,700.50,699.50
+s01131,u01131,day 2 07:32,"Red Flashlight",1,58.08,57.08
+s01133,u01133,day 1 15:19,"Red Flashlight",10,571.80,570.80
+s01135,u01135,day 2 13:41,"Solar Filter",5,350.75,349.75
+s01140,u01140,day 1 19:47,"Red Flashlight",4,229.32,228.32
+s01146,u01146,day 2 16:02,"Red Flashlight",2,115.16,114.16
+s01151,u01151,day 1 20:42,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s01153,u01153,day 2 10:45,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s01154,u01154,day 2 11:45,"Roof Binoculars",5,1050.75,1049.75
+s01155,u01155,day 1 15:30,"The Comet Book",5,5.95,4.95
+s01156,u01156,day 2 11:19,"Lens Cleaning Kit",2,44.90,43.90
+s01157,u01157,day 1 20:01,"Red Flashlight",3,172.24,171.24
+s01158,u01158,day 2 15:51,"Roof Binoculars",5,1050.75,1049.75
+s01164,u01164,day 2 12:19,"Solar Filter",2,140.90,139.90
+s01165,u01165,day 1 18:29,"Solar Filter",1,70.95,69.95
+s01166,u01166,day 2 04:33,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s01167,u01167,day 1 22:39,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s01168,u01168,day 2 09:40,"The Comet Book",3,3.97,2.97
+s01169,u01169,day 1 23:51,"National Park Foundation Explorascope",2,204.92,203.92
+s01171,u01171,day 1 23:41,"National Park Foundation Explorascope",3,306.88,305.88
+s01173,u01173,day 2 08:11,"Roof Binoculars",4,840.80,839.80
+s01177,u01177,day 2 08:20,"Lens Cleaning Kit",3,66.85,65.85
+s01178,u01178,day 2 13:15,"Roof Binoculars",10,2100.50,2099.50
+s01179,u01179,day 1 18:51,"Solar Filter",4,280.80,279.80
+s01181,u01181,day 1 14:46,"The Comet Book",1,1.99,0.99
+s01183,u01183,day 1 19:02,"Lens Cleaning Kit",1,22.95,21.95
+s01185,u01185,day 1 20:42,"Lens Cleaning Kit",3,66.85,65.85
+s01187,u01187,day 2 13:33,"The Comet Book",10,10.90,9.90
+s01188,u01188,day 1 21:44,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01193,u01193,day 1 22:58,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s01195,u01195,day 2 10:03,"Red Flashlight",5,286.40,285.40
+s01196,u01196,day 2 12:32,"Red Flashlight",4,229.32,228.32
+s01197,u01197,day 2 03:54,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s01198,u01198,day 1 18:01,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01199,u01199,day 2 03:25,"National Park Foundation Explorascope",3,306.88,305.88
+s01201,u01201,day 2 08:21,"Roof Binoculars",1,210.95,209.95
+s01205,u01205,day 1 18:18,"Roof Binoculars",2,420.90,419.90
+s01206,u01206,day 1 20:53,"Solar Filter",5,350.75,349.75
+s01207,u01207,day 2 11:26,"Lens Cleaning Kit",5,110.75,109.75
+s01214,u01214,day 2 16:11,"Solar Filter",5,350.75,349.75
+s01218,u01218,day 1 15:48,"Red Flashlight",1,58.08,57.08
+s01219,u01219,day 2 02:31,"Roof Binoculars",4,840.80,839.80
+s01226,u01226,day 2 01:05,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s01227,u01227,day 2 06:44,"Roof Binoculars",3,630.85,629.85
+s01228,u01228,day 1 15:55,"Solar Filter",4,280.80,279.80
+s01229,u01229,day 2 04:43,"Lens Cleaning Kit",10,220.50,219.50
+s01230,u01230,day 1 16:03,"The Comet Book",2,2.98,1.98
+s01233,u01233,day 2 10:03,"Red Flashlight",5,286.40,285.40
+s01234,u01234,day 1 19:50,"Lens Cleaning Kit",10,220.50,219.50
+s01235,u01235,day 1 18:58,"The Comet Book",10,10.90,9.90
+s01240,u01240,day 2 14:51,"Lens Cleaning Kit",2,44.90,43.90
+s01244,u01244,day 2 03:12,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01246,u01246,day 2 11:27,"Roof Binoculars",5,1050.75,1049.75
+s01248,u01248,day 2 12:44,"The Comet Book",2,2.98,1.98
+s01250,u01250,day 2 11:29,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s01252,u01252,day 2 08:18,"The Comet Book",2,2.98,1.98
+s01256,u01256,day 2 14:56,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01258,u01258,day 2 08:48,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s01261,u01261,day 2 14:08,"Lens Cleaning Kit",4,88.80,87.80
+s01262,u01262,day 2 12:17,"Lens Cleaning Kit",10,220.50,219.50
+s01266,u01266,day 2 01:19,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s01267,u01267,day 1 16:00,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s01269,u01269,day 1 14:08,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01272,u01272,day 2 14:43,"The Comet Book",2,2.98,1.98
+s01274,u01274,day 2 11:19,"Red Flashlight",10,571.80,570.80
+s01275,u01275,day 2 10:13,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s01276,u01276,day 2 01:44,"The Comet Book",4,4.96,3.96
+s01278,u01278,day 1 16:51,"National Park Foundation Explorascope",1,102.96,101.96
+s01290,u01290,day 2 07:51,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s01302,u01302,day 2 00:44,"The Comet Book",4,4.96,3.96
+s01306,u01306,day 2 05:22,"Solar Filter",4,280.80,279.80
+s01313,u01313,day 2 05:37,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s01314,u01314,day 2 14:41,"National Park Foundation Explorascope",2,204.92,203.92
+s01320,u01320,day 2 01:51,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s01328,u01328,day 2 07:05,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s01329,u01329,day 1 22:55,"Solar Filter",1,70.95,69.95
+s01331,u01331,day 1 22:31,"National Park Foundation Explorascope",4,408.84,407.84
+s01332,u01332,day 2 06:32,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01337,u01337,day 2 10:30,"The Comet Book",1,1.99,0.99
+s01345,u01345,day 2 09:25,"Solar Filter",2,140.90,139.90
+s01348,u01348,day 1 19:59,"Red Flashlight",2,115.16,114.16
+s01349,u01349,day 1 20:21,"The Comet Book",4,4.96,3.96
+s01353,u01353,day 2 10:24,"Roof Binoculars",4,840.80,839.80
+s01355,u01355,day 2 12:15,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s01360,u01360,day 2 01:52,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s01361,u01361,day 2 11:22,"Lens Cleaning Kit",5,110.75,109.75
+s01367,u01367,day 2 13:16,"National Park Foundation Explorascope",4,408.84,407.84
+s01371,u01371,day 2 07:17,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s01375,u01375,day 2 10:09,"The Comet Book",1,1.99,0.99
+s01380,u01380,day 1 18:36,"Lens Cleaning Kit",3,66.85,65.85
+s01382,u01382,day 1 21:51,"The Comet Book",5,5.95,4.95
+s01386,u01386,day 2 16:26,"Red Flashlight",10,571.80,570.80
+s01387,u01387,day 2 08:26,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s01388,u01388,day 2 09:19,"Lens Cleaning Kit",10,220.50,219.50
+s01389,u01389,day 2 10:45,"Lens Cleaning Kit",1,22.95,21.95
+s01390,u01390,day 2 09:40,"Red Flashlight",3,172.24,171.24
+s01391,u01391,day 2 08:39,"Roof Binoculars",4,840.80,839.80
+s01392,u01392,day 2 13:36,"The Comet Book",5,5.95,4.95
+s01395,u01395,day 1 15:02,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s01396,u01396,day 2 10:16,"The Comet Book",4,4.96,3.96
+s01401,u01401,day 2 07:29,"Roof Binoculars",2,420.90,419.90
+s01402,u01402,day 2 03:24,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01409,u01409,day 2 12:33,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01411,u01411,day 2 03:51,"Roof Binoculars",1,210.95,209.95
+s01412,u01412,day 2 09:44,"The Comet Book",1,1.99,0.99
+s01413,u01413,day 1 16:36,"Red Flashlight",5,286.40,285.40
+s01415,u01415,day 1 19:42,"Red Flashlight",4,229.32,228.32
+s01419,u01419,day 2 04:25,"National Park Foundation Explorascope",2,204.92,203.92
+s01420,u01420,day 2 13:40,"Solar Filter",10,700.50,699.50
+s01422,u01422,day 2 09:36,"Solar Filter",1,70.95,69.95
+s01425,u01425,day 1 20:37,"Solar Filter",4,280.80,279.80
+s01427,u01427,day 1 17:13,"Roof Binoculars",3,630.85,629.85
+s01431,u01431,day 1 16:41,"National Park Foundation Explorascope",2,204.92,203.92
+s01433,u01433,day 2 14:02,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s01434,u01434,day 2 09:09,"National Park Foundation Explorascope",2,204.92,203.92
+s01439,u01439,day 2 08:06,"Lens Cleaning Kit",1,22.95,21.95
+s01449,u01449,day 2 03:09,"Solar Filter",1,70.95,69.95
+s01450,u01450,day 1 17:47,"National Park Foundation Explorascope",5,510.80,509.80
+s01452,u01452,day 2 15:05,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s01456,u01456,day 1 18:35,"Lens Cleaning Kit",1,22.95,21.95
+s01457,u01457,day 1 22:04,"National Park Foundation Explorascope",10,1020.60,1019.60
+s01459,u01459,day 2 01:57,"Solar Filter",10,700.50,699.50
+s01461,u01461,day 1 19:54,"Red Flashlight",1,58.08,57.08
+s01462,u01462,day 2 11:02,"Roof Binoculars",4,840.80,839.80
+s01464,u01464,day 1 18:42,"Solar Filter",1,70.95,69.95
+s01471,u01471,day 2 14:38,"Red Flashlight",2,115.16,114.16
+s01472,u01472,day 2 04:07,"Roof Binoculars",4,840.80,839.80
+s01474,u01474,day 2 15:37,"National Park Foundation Explorascope",2,204.92,203.92
+s01475,u01475,day 2 08:36,"Roof Binoculars",3,630.85,629.85
+s01481,u01481,day 2 07:17,"Red Flashlight",10,571.80,570.80
+s01482,u01482,day 2 10:33,"National Park Foundation Explorascope",2,204.92,203.92
+s01484,u01484,day 2 00:00,"Red Flashlight",10,571.80,570.80
+s01485,u01485,day 2 10:48,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s01488,u01488,day 2 13:32,"Roof Binoculars",4,840.80,839.80
+s01502,u01502,day 1 19:19,"Solar Filter",5,350.75,349.75
+s01510,u01510,day 2 09:39,"Red Flashlight",3,172.24,171.24
+s01511,u01511,day 2 14:42,"National Park Foundation Explorascope",10,1020.60,1019.60
+s01515,u01515,day 2 07:06,"Lens Cleaning Kit",1,22.95,21.95
+s01519,u01519,day 2 07:01,"National Park Foundation Explorascope",1,102.96,101.96
+s01520,u01520,day 2 12:34,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s01523,u01523,day 2 12:43,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s01526,u01526,day 2 02:25,"Lens Cleaning Kit",2,44.90,43.90
+s01529,u01529,day 2 08:41,"Roof Binoculars",4,840.80,839.80
+s01531,u01531,day 2 11:20,"Lens Cleaning Kit",3,66.85,65.85
+s01534,u01534,day 2 13:28,"Roof Binoculars",1,210.95,209.95
+s01543,u01543,day 2 07:41,"The Comet Book",3,3.97,2.97
+s01545,u01545,day 2 01:11,"The Comet Book",4,4.96,3.96
+s01546,u01546,day 2 15:13,"Roof Binoculars",10,2100.50,2099.50
+s01550,u01550,day 2 13:00,"National Park Foundation Explorascope",1,102.96,101.96
+s01553,u01553,day 1 19:37,"Lens Cleaning Kit",3,66.85,65.85
+s01556,u01556,day 1 22:39,"Lens Cleaning Kit",4,88.80,87.80
+s01558,u01558,day 2 01:31,"Solar Filter",10,700.50,699.50
+s01559,u01559,day 1 21:48,"National Park Foundation Explorascope",5,510.80,509.80
+s01560,u01560,day 2 16:14,"The Comet Book",10,10.90,9.90
+s01561,u01561,day 1 23:30,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s01566,u01566,day 2 11:18,"Roof Binoculars",1,210.95,209.95
+s01568,u01568,day 1 21:18,"Red Flashlight",10,571.80,570.80
+s01572,u01572,day 2 04:09,"National Park Foundation Explorascope",10,1020.60,1019.60
+s01575,u01575,day 2 13:03,"National Park Foundation Explorascope",4,408.84,407.84
+s01577,u01577,day 2 05:38,"Solar Filter",5,350.75,349.75
+s01580,u01580,day 2 08:07,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01582,u01582,day 1 23:51,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s01585,u01585,day 2 05:09,"Red Flashlight",10,571.80,570.80
+s01590,u01590,day 1 17:45,"Lens Cleaning Kit",3,66.85,65.85
+s01591,u01591,day 2 10:58,"Red Flashlight",3,172.24,171.24
+s01592,u01592,day 1 23:03,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s01595,u01595,day 2 07:59,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s01601,u01601,day 2 01:42,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s01604,u01604,day 2 09:36,"Roof Binoculars",2,420.90,419.90
+s01605,u01605,day 2 13:16,"Roof Binoculars",4,840.80,839.80
+s01606,u01606,day 2 14:26,"National Park Foundation Explorascope",1,102.96,101.96
+s01608,u01608,day 1 23:55,"The Comet Book",2,2.98,1.98
+s01612,u01612,day 2 14:51,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01613,u01613,day 2 11:12,"Red Flashlight",5,286.40,285.40
+s01615,u01615,day 2 05:23,"National Park Foundation Explorascope",4,408.84,407.84
+s01619,u01619,day 1 18:00,"Red Flashlight",10,571.80,570.80
+s01620,u01620,day 2 11:39,"Lens Cleaning Kit",10,220.50,219.50
+s01622,u01622,day 2 15:53,"The Comet Book",5,5.95,4.95
+s01624,u01624,day 2 13:55,"Solar Filter",5,350.75,349.75
+s01628,u01628,day 2 09:55,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s01629,u01629,day 2 02:52,"National Park Foundation Explorascope",4,408.84,407.84
+s01630,u01630,day 2 05:04,"The Comet Book",2,2.98,1.98
+s01633,u01633,day 2 10:14,"Lens Cleaning Kit",2,44.90,43.90
+s01634,u01634,day 2 13:41,"Red Flashlight",5,286.40,285.40
+s01636,u01636,day 1 17:01,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s01638,u01638,day 1 16:18,"Lens Cleaning Kit",5,110.75,109.75
+s01639,u01639,day 2 13:22,"The Comet Book",3,3.97,2.97
+s01640,u01640,day 1 17:04,"National Park Foundation Explorascope",10,1020.60,1019.60
+s01641,u01641,day 1 15:01,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s01644,u01644,day 2 03:09,"National Park Foundation Explorascope",1,102.96,101.96
+s01646,u01646,day 1 21:51,"The Comet Book",5,5.95,4.95
+s01647,u01647,day 2 10:52,"Red Flashlight",2,115.16,114.16
+s01648,u01648,day 1 14:54,"National Park Foundation Explorascope",3,306.88,305.88
+s01649,u01649,day 2 03:37,"Roof Binoculars",5,1050.75,1049.75
+s01655,u01655,day 2 09:45,"Roof Binoculars",5,1050.75,1049.75
+s01660,u01660,day 2 13:09,"Lens Cleaning Kit",4,88.80,87.80
+s01663,u01663,day 1 15:32,"Roof Binoculars",1,210.95,209.95
+s01673,u01673,day 2 12:22,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s01675,u01675,day 2 13:19,"National Park Foundation Explorascope",1,102.96,101.96
+s01676,u01676,day 2 15:14,"The Comet Book",1,1.99,0.99
+s01679,u01679,day 2 12:50,"Red Flashlight",10,571.80,570.80
+s01681,u01681,day 1 16:13,"National Park Foundation Explorascope",1,102.96,101.96
+s01683,u01683,day 2 05:29,"Roof Binoculars",5,1050.75,1049.75
+s01685,u01685,day 2 07:10,"Red Flashlight",4,229.32,228.32
+s01686,u01686,day 2 08:11,"Solar Filter",5,350.75,349.75
+s01691,u01691,day 1 21:23,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01693,u01693,day 1 23:29,"Lens Cleaning Kit",10,220.50,219.50
+s01696,u01696,day 2 05:19,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01697,u01697,day 1 17:38,"Solar Filter",2,140.90,139.90
+s01698,u01698,day 2 12:30,"The Comet Book",5,5.95,4.95
+s01699,u01699,day 1 16:23,"Lens Cleaning Kit",1,22.95,21.95
+s01703,u01703,day 1 16:50,"National Park Foundation Explorascope",10,1020.60,1019.60
+s01704,u01704,day 2 02:03,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s01707,u01707,day 1 14:37,"Lens Cleaning Kit",1,22.95,21.95
+s01713,u01713,day 1 17:47,"Red Flashlight",5,286.40,285.40
+s01717,u01717,day 1 18:13,"Solar Filter",10,700.50,699.50
+s01719,u01719,day 2 11:23,"The Comet Book",5,5.95,4.95
+s01720,u01720,day 2 06:27,"Lens Cleaning Kit",10,220.50,219.50
+s01723,u01723,day 2 05:25,"Lens Cleaning Kit",1,22.95,21.95
+s01727,u01727,day 2 09:16,"The Comet Book",1,1.99,0.99
+s01730,u01730,day 2 07:14,"Solar Filter",4,280.80,279.80
+s01733,u01733,day 1 15:20,"Red Flashlight",4,229.32,228.32
+s01735,u01735,day 1 19:39,"The Comet Book",1,1.99,0.99
+s01739,u01739,day 1 14:16,"Lens Cleaning Kit",10,220.50,219.50
+s01742,u01742,day 2 12:33,"National Park Foundation Explorascope",5,510.80,509.80
+s01743,u01743,day 1 17:45,"The Comet Book",10,10.90,9.90
+s01745,u01745,day 2 05:58,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s01746,u01746,day 1 20:01,"Lens Cleaning Kit",2,44.90,43.90
+s01748,u01748,day 1 17:57,"Lens Cleaning Kit",1,22.95,21.95
+s01749,u01749,day 2 04:21,"The Comet Book",1,1.99,0.99
+s01753,u01753,day 2 05:32,"Lens Cleaning Kit",10,220.50,219.50
+s01754,u01754,day 2 02:25,"National Park Foundation Explorascope",10,1020.60,1019.60
+s01756,u01756,day 2 07:58,"Solar Filter",1,70.95,69.95
+s01765,u01765,day 1 21:19,"National Park Foundation Explorascope",3,306.88,305.88
+s01766,u01766,day 1 17:35,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01767,u01767,day 1 14:51,"Roof Binoculars",10,2100.50,2099.50
+s01768,u01768,day 1 15:37,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s01774,u01774,day 2 09:54,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s01775,u01775,day 2 14:26,"Solar Filter",4,280.80,279.80
+s01777,u01777,day 2 13:14,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s01778,u01778,day 2 04:25,"Roof Binoculars",1,210.95,209.95
+s01779,u01779,day 2 07:46,"Red Flashlight",2,115.16,114.16
+s01785,u01785,day 2 00:10,"National Park Foundation Explorascope",1,102.96,101.96
+s01789,u01789,day 2 15:07,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01791,u01791,day 2 00:56,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01795,u01795,day 1 22:45,"Solar Filter",2,140.90,139.90
+s01797,u01797,day 2 12:04,"Solar Filter",3,210.85,209.85
+s01800,u01800,day 2 10:12,"Red Flashlight",3,172.24,171.24
+s01801,u01801,day 2 13:57,"The Comet Book",2,2.98,1.98
+s01811,u01811,day 2 08:43,"Roof Binoculars",3,630.85,629.85
+s01812,u01812,day 2 15:26,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01817,u01817,day 1 15:50,"The Comet Book",4,4.96,3.96
+s01821,u01821,day 2 14:34,"National Park Foundation Explorascope",3,306.88,305.88
+s01830,u01830,day 2 13:42,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01832,u01832,day 2 13:43,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s01833,u01833,day 2 10:38,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s01834,u01834,day 1 15:00,"The Comet Book",3,3.97,2.97
+s01839,u01839,day 2 05:38,"Solar Filter",4,280.80,279.80
+s01840,u01840,day 1 18:54,"Roof Binoculars",4,840.80,839.80
+s01841,u01841,day 1 16:39,"Solar Filter",1,70.95,69.95
+s01848,u01848,day 2 01:21,"National Park Foundation Explorascope",1,102.96,101.96
+s01851,u01851,day 2 11:54,"Roof Binoculars",5,1050.75,1049.75
+s01855,u01855,day 1 23:07,"Red Flashlight",1,58.08,57.08
+s01856,u01856,day 1 22:22,"The Comet Book",4,4.96,3.96
+s01857,u01857,day 1 22:31,"Roof Binoculars",1,210.95,209.95
+s01861,u01861,day 2 03:28,"Lens Cleaning Kit",2,44.90,43.90
+s01862,u01862,day 1 17:55,"Solar Filter",5,350.75,349.75
+s01863,u01863,day 2 01:12,"Solar Filter",10,700.50,699.50
+s01864,u01864,day 2 01:03,"Lens Cleaning Kit",4,88.80,87.80
+s01869,u01869,day 2 02:18,"The Comet Book",3,3.97,2.97
+s01870,u01870,day 2 16:18,"Roof Binoculars",5,1050.75,1049.75
+s01871,u01871,day 2 13:59,"Lens Cleaning Kit",5,110.75,109.75
+s01872,u01872,day 1 23:15,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s01874,u01874,day 2 02:06,"The Comet Book",1,1.99,0.99
+s01875,u01875,day 1 23:58,"Lens Cleaning Kit",5,110.75,109.75
+s01877,u01877,day 2 05:52,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s01883,u01883,day 2 07:43,"Red Flashlight",2,115.16,114.16
+s01886,u01886,day 1 21:29,"Solar Filter",5,350.75,349.75
+s01891,u01891,day 1 16:02,"Solar Filter",1,70.95,69.95
+s01892,u01892,day 2 02:24,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s01898,u01898,day 1 18:44,"The Comet Book",2,2.98,1.98
+s01904,u01904,day 2 03:30,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s01908,u01908,day 1 15:01,"Solar Filter",5,350.75,349.75
+s01910,u01910,day 2 14:35,"National Park Foundation Explorascope",2,204.92,203.92
+s01917,u01917,day 2 05:38,"Solar Filter",10,700.50,699.50
+s01918,u01918,day 1 19:09,"The Comet Book",2,2.98,1.98
+s01920,u01920,day 2 01:00,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s01929,u01929,day 1 21:01,"Solar Filter",10,700.50,699.50
+s01930,u01930,day 2 13:24,"Red Flashlight",3,172.24,171.24
+s01935,u01935,day 2 10:33,"The Comet Book",2,2.98,1.98
+s01937,u01937,day 2 00:33,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s01939,u01939,day 1 20:42,"Solar Filter",2,140.90,139.90
+s01940,u01940,day 2 00:19,"Lens Cleaning Kit",1,22.95,21.95
+s01943,u01943,day 2 06:46,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s01945,u01945,day 2 10:33,"Roof Binoculars",2,420.90,419.90
+s01949,u01949,day 2 06:04,"National Park Foundation Explorascope",4,408.84,407.84
+s01953,u01953,day 1 14:14,"Solar Filter",4,280.80,279.80
+s01958,u01958,day 1 23:22,"Red Flashlight",5,286.40,285.40
+s01965,u01965,day 1 22:25,"Solar Filter",2,140.90,139.90
+s01966,u01966,day 2 03:25,"Roof Binoculars",2,420.90,419.90
+s01969,u01969,day 2 03:56,"Red Flashlight",3,172.24,171.24
+s01974,u01974,day 2 16:28,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s01977,u01977,day 2 13:27,"Lens Cleaning Kit",10,220.50,219.50
+s01982,u01982,day 1 14:04,"Red Flashlight",1,58.08,57.08
+s01984,u01984,day 2 09:44,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s01985,u01985,day 1 17:06,"Lens Cleaning Kit",5,110.75,109.75
+s01988,u01988,day 2 05:17,"Lens Cleaning Kit",4,88.80,87.80
+s01989,u01989,day 2 10:40,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s01992,u01992,day 2 10:47,"Roof Binoculars",2,420.90,419.90
+s01994,u01994,day 2 06:16,"National Park Foundation Explorascope",5,510.80,509.80
+s01996,u01996,day 1 19:59,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s01998,u01998,day 1 17:22,"Lens Cleaning Kit",3,66.85,65.85
+s02000,u02000,day 1 15:39,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s02001,u02001,day 1 17:12,"Red Flashlight",10,571.80,570.80
+s02002,u02002,day 2 09:54,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s02004,u02004,day 1 20:09,"National Park Foundation Explorascope",3,306.88,305.88
+s02007,u02007,day 2 13:12,"Lens Cleaning Kit",4,88.80,87.80
+s02010,u02010,day 2 08:59,"Roof Binoculars",1,210.95,209.95
+s02014,u02014,day 1 23:51,"Red Flashlight",4,229.32,228.32
+s02016,u02016,day 2 11:36,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s02021,u02021,day 2 02:28,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s02022,u02022,day 2 07:58,"Solar Filter",4,280.80,279.80
+s02026,u02026,day 1 16:02,"Red Flashlight",10,571.80,570.80
+s02027,u02027,day 2 05:57,"Red Flashlight",1,58.08,57.08
+s02032,u02032,day 1 22:15,"The Comet Book",3,3.97,2.97
+s02036,u02036,day 2 13:19,"Roof Binoculars",5,1050.75,1049.75
+s02037,u02037,day 1 14:23,"Lens Cleaning Kit",3,66.85,65.85
+s02038,u02038,day 1 23:51,"Lens Cleaning Kit",3,66.85,65.85
+s02039,u02039,day 2 07:56,"Solar Filter",3,210.85,209.85
+s02044,u02044,day 1 21:52,"The Comet Book",1,1.99,0.99
+s02046,u02046,day 2 12:34,"Solar Filter",10,700.50,699.50
+s02049,u02049,day 2 09:27,"Lens Cleaning Kit",1,22.95,21.95
+s02050,u02050,day 2 01:13,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s02053,u02053,day 2 04:42,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02056,u02056,day 1 22:23,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s02058,u02058,day 2 01:12,"Solar Filter",3,210.85,209.85
+s02066,u02066,day 1 14:15,"National Park Foundation Explorascope",2,204.92,203.92
+s02067,u02067,day 1 20:04,"Red Flashlight",2,115.16,114.16
+s02068,u02068,day 2 11:47,"National Park Foundation Explorascope",1,102.96,101.96
+s02070,u02070,day 1 21:25,"Solar Filter",3,210.85,209.85
+s02075,u02075,day 2 08:16,"Solar Filter",2,140.90,139.90
+s02079,u02079,day 1 21:51,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s02083,u02083,day 2 10:30,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s02084,u02084,day 2 02:15,"Roof Binoculars",5,1050.75,1049.75
+s02086,u02086,day 1 16:12,"Roof Binoculars",1,210.95,209.95
+s02088,u02088,day 2 09:40,"Red Flashlight",1,58.08,57.08
+s02089,u02089,day 1 14:51,"National Park Foundation Explorascope",2,204.92,203.92
+s02091,u02091,day 1 14:09,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s02094,u02094,day 2 11:00,"The Comet Book",2,2.98,1.98
+s02095,u02095,day 2 06:11,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02098,u02098,day 1 21:13,"National Park Foundation Explorascope",5,510.80,509.80
+s02101,u02101,day 1 17:54,"Roof Binoculars",10,2100.50,2099.50
+s02109,u02109,day 2 09:10,"The Comet Book",3,3.97,2.97
+s02111,u02111,day 1 14:10,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s02117,u02117,day 2 11:44,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02123,u02123,day 1 16:29,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s02124,u02124,day 2 10:09,"The Comet Book",1,1.99,0.99
+s02130,u02130,day 1 21:34,"Solar Filter",5,350.75,349.75
+s02135,u02135,day 2 05:55,"Red Flashlight",2,115.16,114.16
+s02138,u02138,day 1 14:20,"Lens Cleaning Kit",3,66.85,65.85
+s02142,u02142,day 2 00:34,"Roof Binoculars",2,420.90,419.90
+s02149,u02149,day 1 23:33,"Lens Cleaning Kit",5,110.75,109.75
+s02150,u02150,day 1 14:12,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s02155,u02155,day 1 15:15,"Red Flashlight",3,172.24,171.24
+s02157,u02157,day 2 08:14,"National Park Foundation Explorascope",5,510.80,509.80
+s02158,u02158,day 2 07:27,"Red Flashlight",3,172.24,171.24
+s02159,u02159,day 1 23:37,"Solar Filter",5,350.75,349.75
+s02161,u02161,day 2 09:28,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02167,u02167,day 1 17:20,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02169,u02169,day 1 15:51,"Solar Filter",5,350.75,349.75
+s02176,u02176,day 1 21:56,"Roof Binoculars",10,2100.50,2099.50
+s02178,u02178,day 2 01:08,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s02182,u02182,day 1 18:38,"The Comet Book",1,1.99,0.99
+s02185,u02185,day 1 21:27,"Roof Binoculars",4,840.80,839.80
+s02187,u02187,day 2 00:01,"Lens Cleaning Kit",2,44.90,43.90
+s02189,u02189,day 1 23:09,"Roof Binoculars",2,420.90,419.90
+s02190,u02190,day 2 00:04,"Lens Cleaning Kit",1,22.95,21.95
+s02194,u02194,day 1 14:50,"Red Flashlight",10,571.80,570.80
+s02197,u02197,day 1 15:00,"The Comet Book",5,5.95,4.95
+s02200,u02200,day 2 02:05,"The Comet Book",1,1.99,0.99
+s02202,u02202,day 2 05:23,"Red Flashlight",2,115.16,114.16
+s02203,u02203,day 1 17:36,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s02205,u02205,day 2 13:18,"The Comet Book",10,10.90,9.90
+s02206,u02206,day 2 05:11,"Lens Cleaning Kit",5,110.75,109.75
+s02207,u02207,day 1 23:54,"National Park Foundation Explorascope",3,306.88,305.88
+s02208,u02208,day 2 10:16,"Lens Cleaning Kit",10,220.50,219.50
+s02214,u02214,day 1 15:33,"The Comet Book",3,3.97,2.97
+s02218,u02218,day 2 02:20,"National Park Foundation Explorascope",4,408.84,407.84
+s02222,u02222,day 1 22:39,"National Park Foundation Explorascope",10,1020.60,1019.60
+s02223,u02223,day 2 11:12,"Red Flashlight",10,571.80,570.80
+s02230,u02230,day 1 14:24,"Red Flashlight",1,58.08,57.08
+s02231,u02231,day 2 03:19,"Roof Binoculars",10,2100.50,2099.50
+s02232,u02232,day 1 17:50,"National Park Foundation Explorascope",2,204.92,203.92
+s02234,u02234,day 2 15:59,"The Comet Book",1,1.99,0.99
+s02236,u02236,day 1 16:51,"Roof Binoculars",4,840.80,839.80
+s02239,u02239,day 2 13:55,"Lens Cleaning Kit",4,88.80,87.80
+s02243,u02243,day 2 00:54,"Lens Cleaning Kit",10,220.50,219.50
+s02246,u02246,day 1 20:58,"The Comet Book",3,3.97,2.97
+s02249,u02249,day 2 16:11,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s02257,u02257,day 2 01:24,"The Comet Book",4,4.96,3.96
+s02258,u02258,day 2 08:04,"Roof Binoculars",1,210.95,209.95
+s02261,u02261,day 2 03:16,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s02263,u02263,day 1 18:01,"Lens Cleaning Kit",10,220.50,219.50
+s02264,u02264,day 1 21:00,"The Comet Book",5,5.95,4.95
+s02269,u02269,day 2 06:46,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s02270,u02270,day 2 11:10,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s02271,u02271,day 1 18:52,"Red Flashlight",10,571.80,570.80
+s02272,u02272,day 2 00:41,"Red Flashlight",10,571.80,570.80
+s02276,u02276,day 1 21:04,"The Comet Book",10,10.90,9.90
+s02282,u02282,day 2 10:40,"Lens Cleaning Kit",4,88.80,87.80
+s02283,u02283,day 2 11:44,"Lens Cleaning Kit",3,66.85,65.85
+s02284,u02284,day 1 20:52,"Solar Filter",1,70.95,69.95
+s02285,u02285,day 2 15:59,"Roof Binoculars",2,420.90,419.90
+s02286,u02286,day 1 16:02,"Red Flashlight",1,58.08,57.08
+s02289,u02289,day 1 21:54,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s02291,u02291,day 2 11:55,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s02295,u02295,day 2 11:04,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s02296,u02296,day 2 05:58,"Roof Binoculars",4,840.80,839.80
+s02298,u02298,day 2 00:07,"Roof Binoculars",10,2100.50,2099.50
+s02303,u02303,day 1 20:08,"National Park Foundation Explorascope",10,1020.60,1019.60
+s02304,u02304,day 1 22:01,"Solar Filter",5,350.75,349.75
+s02306,u02306,day 2 10:29,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s02308,u02308,day 2 08:41,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s02314,u02314,day 1 22:40,"The Comet Book",4,4.96,3.96
+s02315,u02315,day 2 03:28,"Lens Cleaning Kit",5,110.75,109.75
+s02319,u02319,day 1 23:04,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s02321,u02321,day 2 05:18,"Solar Filter",2,140.90,139.90
+s02322,u02322,day 1 17:42,"National Park Foundation Explorascope",1,102.96,101.96
+s02323,u02323,day 2 13:44,"Roof Binoculars",4,840.80,839.80
+s02326,u02326,day 1 23:00,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s02329,u02329,day 1 18:55,"National Park Foundation Explorascope",3,306.88,305.88
+s02332,u02332,day 2 02:48,"National Park Foundation Explorascope",5,510.80,509.80
+s02334,u02334,day 1 22:45,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s02335,u02335,day 2 02:51,"The Comet Book",1,1.99,0.99
+s02336,u02336,day 2 07:39,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s02337,u02337,day 2 07:27,"National Park Foundation Explorascope",1,102.96,101.96
+s02339,u02339,day 1 15:02,"Roof Binoculars",5,1050.75,1049.75
+s02342,u02342,day 2 05:36,"Roof Binoculars",10,2100.50,2099.50
+s02345,u02345,day 1 20:02,"Roof Binoculars",10,2100.50,2099.50
+s02351,u02351,day 1 16:43,"National Park Foundation Explorascope",1,102.96,101.96
+s02352,u02352,day 2 04:44,"Lens Cleaning Kit",1,22.95,21.95
+s02356,u02356,day 2 08:14,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s02359,u02359,day 2 14:23,"Solar Filter",4,280.80,279.80
+s02364,u02364,day 2 15:54,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s02366,u02366,day 2 09:16,"Red Flashlight",5,286.40,285.40
+s02367,u02367,day 1 14:45,"Lens Cleaning Kit",3,66.85,65.85
+s02368,u02368,day 2 10:23,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s02369,u02369,day 1 18:19,"Red Flashlight",10,571.80,570.80
+s02372,u02372,day 2 14:54,"Red Flashlight",3,172.24,171.24
+s02374,u02374,day 2 01:58,"National Park Foundation Explorascope",2,204.92,203.92
+s02379,u02379,day 2 04:12,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s02381,u02381,day 2 06:39,"Lens Cleaning Kit",5,110.75,109.75
+s02382,u02382,day 1 14:38,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s02385,u02385,day 1 17:01,"National Park Foundation Explorascope",4,408.84,407.84
+s02389,u02389,day 2 13:11,"Lens Cleaning Kit",2,44.90,43.90
+s02390,u02390,day 1 17:57,"National Park Foundation Explorascope",2,204.92,203.92
+s02392,u02392,day 2 10:47,"Roof Binoculars",2,420.90,419.90
+s02394,u02394,day 2 09:48,"The Comet Book",4,4.96,3.96
+s02396,u02396,day 1 21:34,"The Comet Book",4,4.96,3.96
+s02398,u02398,day 1 20:00,"Roof Binoculars",3,630.85,629.85
+s02399,u02399,day 2 11:05,"Solar Filter",5,350.75,349.75
+s02402,u02402,day 1 17:48,"Roof Binoculars",3,630.85,629.85
+s02406,u02406,day 1 17:33,"Roof Binoculars",3,630.85,629.85
+s02408,u02408,day 1 17:34,"Solar Filter",10,700.50,699.50
+s02410,u02410,day 2 11:33,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02416,u02416,day 1 20:42,"Lens Cleaning Kit",10,220.50,219.50
+s02418,u02418,day 2 06:11,"The Comet Book",2,2.98,1.98
+s02421,u02421,day 2 07:16,"The Comet Book",5,5.95,4.95
+s02425,u02425,day 2 14:16,"The Comet Book",10,10.90,9.90
+s02429,u02429,day 2 15:48,"Red Flashlight",3,172.24,171.24
+s02431,u02431,day 1 14:44,"The Comet Book",1,1.99,0.99
+s02434,u02434,day 2 02:27,"The Comet Book",2,2.98,1.98
+s02436,u02436,day 2 00:54,"National Park Foundation Explorascope",1,102.96,101.96
+s02444,u02444,day 1 22:11,"Lens Cleaning Kit",5,110.75,109.75
+s02448,u02448,day 2 08:03,"National Park Foundation Explorascope",2,204.92,203.92
+s02450,u02450,day 1 14:31,"Roof Binoculars",5,1050.75,1049.75
+s02454,u02454,day 1 18:06,"Roof Binoculars",1,210.95,209.95
+s02456,u02456,day 2 15:07,"Roof Binoculars",1,210.95,209.95
+s02457,u02457,day 1 20:20,"Roof Binoculars",4,840.80,839.80
+s02458,u02458,day 2 00:50,"National Park Foundation Explorascope",4,408.84,407.84
+s02459,u02459,day 2 12:41,"Roof Binoculars",10,2100.50,2099.50
+s02462,u02462,day 2 07:40,"Solar Filter",5,350.75,349.75
+s02463,u02463,day 1 22:30,"The Comet Book",4,4.96,3.96
+s02464,u02464,day 1 15:52,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s02466,u02466,day 1 20:31,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s02470,u02470,day 2 04:46,"National Park Foundation Explorascope",3,306.88,305.88
+s02474,u02474,day 2 14:28,"National Park Foundation Explorascope",2,204.92,203.92
+s02476,u02476,day 2 04:19,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s02477,u02477,day 1 17:50,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s02481,u02481,day 2 06:01,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s02482,u02482,day 2 15:06,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02487,u02487,day 2 16:13,"Lens Cleaning Kit",4,88.80,87.80
+s02488,u02488,day 2 07:21,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s02492,u02492,day 1 23:00,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s02493,u02493,day 2 08:59,"The Comet Book",3,3.97,2.97
+s02496,u02496,day 2 08:04,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02502,u02502,day 2 13:18,"Solar Filter",2,140.90,139.90
+s02506,u02506,day 2 16:13,"Lens Cleaning Kit",1,22.95,21.95
+s02515,u02515,day 2 06:40,"Solar Filter",3,210.85,209.85
+s02521,u02521,day 2 09:23,"National Park Foundation Explorascope",10,1020.60,1019.60
+s02523,u02523,day 2 03:12,"The Comet Book",1,1.99,0.99
+s02528,u02528,day 2 02:42,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s02529,u02529,day 2 02:26,"Red Flashlight",1,58.08,57.08
+s02535,u02535,day 1 15:23,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02536,u02536,day 2 16:06,"The Comet Book",3,3.97,2.97
+s02541,u02541,day 2 12:35,"Lens Cleaning Kit",3,66.85,65.85
+s02543,u02543,day 1 21:14,"Roof Binoculars",3,630.85,629.85
+s02544,u02544,day 2 04:08,"The Comet Book",1,1.99,0.99
+s02548,u02548,day 1 18:34,"Lens Cleaning Kit",10,220.50,219.50
+s02550,u02550,day 2 05:41,"Lens Cleaning Kit",2,44.90,43.90
+s02553,u02553,day 2 01:33,"National Park Foundation Explorascope",5,510.80,509.80
+s02555,u02555,day 2 13:28,"Red Flashlight",2,115.16,114.16
+s02558,u02558,day 1 15:58,"Red Flashlight",10,571.80,570.80
+s02561,u02561,day 2 15:57,"Lens Cleaning Kit",3,66.85,65.85
+s02565,u02565,day 1 19:27,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s02566,u02566,day 1 15:07,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s02573,u02573,day 2 02:36,"Lens Cleaning Kit",2,44.90,43.90
+s02578,u02578,day 1 22:12,"Red Flashlight",2,115.16,114.16
+s02579,u02579,day 1 18:10,"National Park Foundation Explorascope",10,1020.60,1019.60
+s02580,u02580,day 2 07:53,"Roof Binoculars",4,840.80,839.80
+s02581,u02581,day 1 22:39,"Red Flashlight",10,571.80,570.80
+s02583,u02583,day 2 05:58,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s02587,u02587,day 1 23:01,"Roof Binoculars",1,210.95,209.95
+s02588,u02588,day 2 15:40,"Lens Cleaning Kit",4,88.80,87.80
+s02589,u02589,day 1 18:40,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s02596,u02596,day 2 09:22,"Roof Binoculars",2,420.90,419.90
+s02600,u02600,day 1 23:19,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s02601,u02601,day 1 15:16,"Lens Cleaning Kit",1,22.95,21.95
+s02603,u02603,day 2 12:13,"Solar Filter",5,350.75,349.75
+s02604,u02604,day 2 12:49,"Solar Filter",5,350.75,349.75
+s02607,u02607,day 2 09:02,"Red Flashlight",4,229.32,228.32
+s02612,u02612,day 2 03:01,"Solar Filter",3,210.85,209.85
+s02615,u02615,day 2 15:31,"Red Flashlight",3,172.24,171.24
+s02618,u02618,day 2 02:26,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s02621,u02621,day 1 14:53,"Lens Cleaning Kit",2,44.90,43.90
+s02623,u02623,day 2 06:05,"National Park Foundation Explorascope",2,204.92,203.92
+s02626,u02626,day 2 03:53,"Roof Binoculars",4,840.80,839.80
+s02627,u02627,day 2 14:09,"Red Flashlight",4,229.32,228.32
+s02635,u02635,day 2 12:59,"Roof Binoculars",4,840.80,839.80
+s02636,u02636,day 1 22:25,"Solar Filter",2,140.90,139.90
+s02639,u02639,day 1 16:31,"The Comet Book",10,10.90,9.90
+s02643,u02643,day 2 07:01,"Roof Binoculars",4,840.80,839.80
+s02645,u02645,day 2 15:07,"Lens Cleaning Kit",3,66.85,65.85
+s02647,u02647,day 1 21:50,"Red Flashlight",3,172.24,171.24
+s02651,u02651,day 2 08:22,"Solar Filter",4,280.80,279.80
+s02653,u02653,day 1 22:48,"National Park Foundation Explorascope",4,408.84,407.84
+s02654,u02654,day 1 18:31,"The Comet Book",3,3.97,2.97
+s02655,u02655,day 2 11:26,"The Comet Book",1,1.99,0.99
+s02658,u02658,day 2 11:36,"The Comet Book",10,10.90,9.90
+s02666,u02666,day 2 01:05,"Lens Cleaning Kit",3,66.85,65.85
+s02672,u02672,day 1 23:41,"Roof Binoculars",2,420.90,419.90
+s02679,u02679,day 1 22:40,"National Park Foundation Explorascope",2,204.92,203.92
+s02686,u02686,day 2 03:41,"Roof Binoculars",10,2100.50,2099.50
+s02687,u02687,day 1 19:09,"Lens Cleaning Kit",3,66.85,65.85
+s02688,u02688,day 2 01:46,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s02693,u02693,day 1 15:24,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s02696,u02696,day 2 11:45,"The Comet Book",3,3.97,2.97
+s02697,u02697,day 1 20:09,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s02699,u02699,day 2 09:02,"Solar Filter",2,140.90,139.90
+s02702,u02702,day 1 17:14,"National Park Foundation Explorascope",1,102.96,101.96
+s02703,u02703,day 2 00:23,"National Park Foundation Explorascope",2,204.92,203.92
+s02704,u02704,day 1 22:24,"National Park Foundation Explorascope",5,510.80,509.80
+s02706,u02706,day 2 00:09,"National Park Foundation Explorascope",4,408.84,407.84
+s02707,u02707,day 2 13:52,"National Park Foundation Explorascope",5,510.80,509.80
+s02710,u02710,day 1 20:03,"Roof Binoculars",4,840.80,839.80
+s02717,u02717,day 1 14:08,"Lens Cleaning Kit",3,66.85,65.85
+s02721,u02721,day 2 03:36,"Lens Cleaning Kit",1,22.95,21.95
+s02726,u02726,day 1 20:06,"National Park Foundation Explorascope",5,510.80,509.80
+s02727,u02727,day 2 11:28,"Roof Binoculars",1,210.95,209.95
+s02730,u02730,day 1 19:38,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s02732,u02732,day 2 11:12,"Roof Binoculars",5,1050.75,1049.75
+s02733,u02733,day 2 00:20,"The Comet Book",1,1.99,0.99
+s02734,u02734,day 2 06:24,"Red Flashlight",1,58.08,57.08
+s02735,u02735,day 2 07:43,"Roof Binoculars",4,840.80,839.80
+s02742,u02742,day 2 15:53,"Lens Cleaning Kit",3,66.85,65.85
+s02743,u02743,day 1 14:39,"Lens Cleaning Kit",1,22.95,21.95
+s02745,u02745,day 2 07:09,"Roof Binoculars",10,2100.50,2099.50
+s02746,u02746,day 2 03:13,"Solar Filter",1,70.95,69.95
+s02747,u02747,day 2 10:14,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02752,u02752,day 2 13:58,"Solar Filter",10,700.50,699.50
+s02754,u02754,day 2 02:25,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s02757,u02757,day 2 06:38,"Solar Filter",10,700.50,699.50
+s02759,u02759,day 2 06:43,"Red Flashlight",5,286.40,285.40
+s02760,u02760,day 2 13:55,"Red Flashlight",2,115.16,114.16
+s02764,u02764,day 1 18:13,"Lens Cleaning Kit",5,110.75,109.75
+s02766,u02766,day 1 21:04,"The Comet Book",10,10.90,9.90
+s02769,u02769,day 2 09:47,"Solar Filter",1,70.95,69.95
+s02770,u02770,day 2 13:42,"Red Flashlight",10,571.80,570.80
+s02771,u02771,day 2 14:41,"National Park Foundation Explorascope",10,1020.60,1019.60
+s02772,u02772,day 2 13:06,"Solar Filter",1,70.95,69.95
+s02775,u02775,day 1 19:43,"Lens Cleaning Kit",4,88.80,87.80
+s02777,u02777,day 1 16:54,"Roof Binoculars",10,2100.50,2099.50
+s02778,u02778,day 2 03:35,"Solar Filter",5,350.75,349.75
+s02780,u02780,day 1 19:32,"Roof Binoculars",5,1050.75,1049.75
+s02786,u02786,day 1 20:58,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s02788,u02788,day 1 16:43,"Solar Filter",4,280.80,279.80
+s02793,u02793,day 1 20:53,"Solar Filter",5,350.75,349.75
+s02796,u02796,day 2 08:45,"The Comet Book",4,4.96,3.96
+s02799,u02799,day 2 04:54,"National Park Foundation Explorascope",4,408.84,407.84
+s02802,u02802,day 1 16:15,"Roof Binoculars",1,210.95,209.95
+s02803,u02803,day 1 14:53,"Red Flashlight",4,229.32,228.32
+s02806,u02806,day 2 12:27,"Solar Filter",2,140.90,139.90
+s02807,u02807,day 1 20:49,"Solar Filter",2,140.90,139.90
+s02814,u02814,day 2 13:48,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02824,u02824,day 2 02:37,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s02829,u02829,day 2 05:54,"Lens Cleaning Kit",2,44.90,43.90
+s02832,u02832,day 2 12:27,"Roof Binoculars",1,210.95,209.95
+s02834,u02834,day 2 01:32,"Lens Cleaning Kit",10,220.50,219.50
+s02838,u02838,day 2 11:07,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02839,u02839,day 2 04:54,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s02842,u02842,day 1 18:11,"Solar Filter",10,700.50,699.50
+s02844,u02844,day 2 02:50,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s02848,u02848,day 1 17:49,"Solar Filter",4,280.80,279.80
+s02849,u02849,day 1 16:57,"The Comet Book",2,2.98,1.98
+s02850,u02850,day 2 04:10,"Solar Filter",3,210.85,209.85
+s02860,u02860,day 1 22:59,"Roof Binoculars",10,2100.50,2099.50
+s02862,u02862,day 2 00:20,"Red Flashlight",4,229.32,228.32
+s02867,u02867,day 1 15:54,"Lens Cleaning Kit",5,110.75,109.75
+s02868,u02868,day 2 00:51,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s02873,u02873,day 2 16:09,"Solar Filter",3,210.85,209.85
+s02874,u02874,day 2 10:01,"Red Flashlight",2,115.16,114.16
+s02880,u02880,day 1 18:49,"The Comet Book",5,5.95,4.95
+s02882,u02882,day 1 18:08,"Red Flashlight",5,286.40,285.40
+s02889,u02889,day 2 07:11,"Solar Filter",1,70.95,69.95
+s02895,u02895,day 1 15:14,"Roof Binoculars",1,210.95,209.95
+s02897,u02897,day 1 16:45,"The Comet Book",4,4.96,3.96
+s02904,u02904,day 2 13:17,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s02906,u02906,day 1 18:19,"Red Flashlight",1,58.08,57.08
+s02911,u02911,day 2 15:25,"Lens Cleaning Kit",1,22.95,21.95
+s02912,u02912,day 2 05:48,"Lens Cleaning Kit",3,66.85,65.85
+s02915,u02915,day 1 22:32,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02919,u02919,day 2 13:45,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s02920,u02920,day 1 19:15,"Lens Cleaning Kit",10,220.50,219.50
+s02921,u02921,day 1 19:20,"Red Flashlight",2,115.16,114.16
+s02922,u02922,day 2 12:18,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s02923,u02923,day 2 07:10,"Lens Cleaning Kit",10,220.50,219.50
+s02924,u02924,day 2 00:23,"Solar Filter",2,140.90,139.90
+s02932,u02932,day 2 06:25,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s02935,u02935,day 1 23:39,"Lens Cleaning Kit",4,88.80,87.80
+s02938,u02938,day 1 22:33,"Lens Cleaning Kit",4,88.80,87.80
+s02942,u02942,day 2 09:57,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s02947,u02947,day 1 14:17,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s02952,u02952,day 2 03:19,"The Comet Book",10,10.90,9.90
+s02955,u02955,day 1 19:42,"Roof Binoculars",2,420.90,419.90
+s02957,u02957,day 2 07:10,"Roof Binoculars",1,210.95,209.95
+s02962,u02962,day 2 07:33,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s02963,u02963,day 2 15:31,"National Park Foundation Explorascope",4,408.84,407.84
+s02965,u02965,day 2 03:23,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s02970,u02970,day 1 15:06,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s02976,u02976,day 2 12:18,"Roof Binoculars",3,630.85,629.85
+s02977,u02977,day 2 00:19,"National Park Foundation Explorascope",2,204.92,203.92
+s02978,u02978,day 1 19:43,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s02980,u02980,day 2 15:23,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s02982,u02982,day 1 20:16,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s02985,u02985,day 2 05:04,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s02986,u02986,day 2 10:24,"The Comet Book",10,10.90,9.90
+s02990,u02990,day 2 07:38,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s02993,u02993,day 2 09:22,"Solar Filter",3,210.85,209.85
+s02994,u02994,day 1 16:24,"Lens Cleaning Kit",3,66.85,65.85
+s03000,u03000,day 1 21:19,"Red Flashlight",2,115.16,114.16
+s03004,u03004,day 2 07:15,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03005,u03005,day 2 07:23,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s03006,u03006,day 2 03:57,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s03007,u03007,day 2 09:10,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03010,u03010,day 1 17:14,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s03015,u03015,day 2 14:40,"The Comet Book",3,3.97,2.97
+s03017,u03017,day 2 16:13,"Red Flashlight",5,286.40,285.40
+s03020,u03020,day 2 02:33,"The Comet Book",3,3.97,2.97
+s03023,u03023,day 2 13:31,"National Park Foundation Explorascope",5,510.80,509.80
+s03024,u03024,day 2 05:46,"Solar Filter",2,140.90,139.90
+s03032,u03032,day 2 13:28,"The Comet Book",2,2.98,1.98
+s03034,u03034,day 2 14:17,"Roof Binoculars",4,840.80,839.80
+s03045,u03045,day 2 03:02,"Red Flashlight",3,172.24,171.24
+s03048,u03048,day 2 12:18,"National Park Foundation Explorascope",2,204.92,203.92
+s03049,u03049,day 1 15:32,"Solar Filter",2,140.90,139.90
+s03051,u03051,day 2 02:42,"Solar Filter",5,350.75,349.75
+s03057,u03057,day 1 22:01,"Solar Filter",3,210.85,209.85
+s03061,u03061,day 1 22:49,"Red Flashlight",5,286.40,285.40
+s03064,u03064,day 2 07:04,"The Comet Book",5,5.95,4.95
+s03065,u03065,day 2 05:39,"The Comet Book",5,5.95,4.95
+s03066,u03066,day 2 00:41,"Roof Binoculars",5,1050.75,1049.75
+s03068,u03068,day 2 03:38,"Lens Cleaning Kit",3,66.85,65.85
+s03069,u03069,day 2 09:13,"Roof Binoculars",10,2100.50,2099.50
+s03072,u03072,day 2 07:02,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s03075,u03075,day 2 08:12,"Lens Cleaning Kit",3,66.85,65.85
+s03076,u03076,day 2 10:04,"Roof Binoculars",2,420.90,419.90
+s03078,u03078,day 1 14:13,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s03082,u03082,day 2 00:16,"The Comet Book",2,2.98,1.98
+s03083,u03083,day 2 05:22,"Lens Cleaning Kit",4,88.80,87.80
+s03086,u03086,day 1 17:57,"National Park Foundation Explorascope",10,1020.60,1019.60
+s03088,u03088,day 2 01:41,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s03090,u03090,day 1 14:27,"National Park Foundation Explorascope",4,408.84,407.84
+s03091,u03091,day 2 09:31,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s03093,u03093,day 2 07:10,"Lens Cleaning Kit",3,66.85,65.85
+s03099,u03099,day 1 22:12,"National Park Foundation Explorascope",4,408.84,407.84
+s03100,u03100,day 1 21:46,"Red Flashlight",4,229.32,228.32
+s03104,u03104,day 2 04:42,"Solar Filter",2,140.90,139.90
+s03105,u03105,day 1 16:45,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s03106,u03106,day 2 04:49,"Lens Cleaning Kit",3,66.85,65.85
+s03107,u03107,day 2 07:46,"Red Flashlight",3,172.24,171.24
+s03110,u03110,day 1 18:37,"The Comet Book",4,4.96,3.96
+s03112,u03112,day 2 03:00,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s03113,u03113,day 2 15:41,"Roof Binoculars",1,210.95,209.95
+s03115,u03115,day 1 15:36,"Lens Cleaning Kit",3,66.85,65.85
+s03116,u03116,day 2 01:45,"The Comet Book",1,1.99,0.99
+s03119,u03119,day 2 04:32,"Lens Cleaning Kit",1,22.95,21.95
+s03122,u03122,day 2 04:55,"Roof Binoculars",10,2100.50,2099.50
+s03123,u03123,day 2 06:13,"Red Flashlight",5,286.40,285.40
+s03124,u03124,day 1 17:09,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s03128,u03128,day 1 22:28,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03133,u03133,day 2 07:34,"Lens Cleaning Kit",2,44.90,43.90
+s03138,u03138,day 2 11:53,"Solar Filter",1,70.95,69.95
+s03145,u03145,day 2 13:55,"National Park Foundation Explorascope",2,204.92,203.92
+s03149,u03149,day 1 18:32,"Solar Filter",5,350.75,349.75
+s03151,u03151,day 2 05:45,"The Comet Book",5,5.95,4.95
+s03152,u03152,day 2 03:45,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03155,u03155,day 2 00:01,"Lens Cleaning Kit",5,110.75,109.75
+s03156,u03156,day 1 16:14,"The Comet Book",3,3.97,2.97
+s03160,u03160,day 2 14:29,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03162,u03162,day 2 08:59,"The Comet Book",1,1.99,0.99
+s03165,u03165,day 1 23:23,"Red Flashlight",3,172.24,171.24
+s03166,u03166,day 2 15:56,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s03169,u03169,day 2 10:02,"Lens Cleaning Kit",10,220.50,219.50
+s03179,u03179,day 2 07:39,"Lens Cleaning Kit",1,22.95,21.95
+s03181,u03181,day 1 18:32,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03182,u03182,day 2 09:47,"Roof Binoculars",2,420.90,419.90
+s03183,u03183,day 2 13:00,"Red Flashlight",5,286.40,285.40
+s03196,u03196,day 2 05:44,"Red Flashlight",5,286.40,285.40
+s03201,u03201,day 2 13:24,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s03203,u03203,day 1 21:40,"Roof Binoculars",2,420.90,419.90
+s03204,u03204,day 2 11:49,"Solar Filter",4,280.80,279.80
+s03213,u03213,day 1 14:54,"Lens Cleaning Kit",10,220.50,219.50
+s03214,u03214,day 1 16:00,"Roof Binoculars",1,210.95,209.95
+s03215,u03215,day 1 19:13,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s03219,u03219,day 2 01:39,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s03220,u03220,day 1 22:00,"Red Flashlight",5,286.40,285.40
+s03224,u03224,day 2 09:38,"The Comet Book",4,4.96,3.96
+s03226,u03226,day 1 18:13,"Lens Cleaning Kit",1,22.95,21.95
+s03228,u03228,day 2 13:56,"National Park Foundation Explorascope",5,510.80,509.80
+s03229,u03229,day 2 10:05,"Roof Binoculars",10,2100.50,2099.50
+s03232,u03232,day 2 01:38,"Red Flashlight",10,571.80,570.80
+s03242,u03242,day 2 14:14,"Roof Binoculars",1,210.95,209.95
+s03245,u03245,day 1 16:15,"Red Flashlight",10,571.80,570.80
+s03250,u03250,day 2 06:21,"Lens Cleaning Kit",10,220.50,219.50
+s03253,u03253,day 2 15:43,"Red Flashlight",3,172.24,171.24
+s03257,u03257,day 2 03:15,"Red Flashlight",10,571.80,570.80
+s03266,u03266,day 2 06:19,"The Comet Book",1,1.99,0.99
+s03270,u03270,day 2 06:33,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03271,u03271,day 2 06:27,"Roof Binoculars",5,1050.75,1049.75
+s03276,u03276,day 1 20:47,"Solar Filter",1,70.95,69.95
+s03278,u03278,day 2 11:15,"Lens Cleaning Kit",3,66.85,65.85
+s03279,u03279,day 1 14:28,"Solar Filter",2,140.90,139.90
+s03280,u03280,day 1 14:15,"Roof Binoculars",5,1050.75,1049.75
+s03285,u03285,day 1 23:41,"The Comet Book",3,3.97,2.97
+s03291,u03291,day 2 12:06,"National Park Foundation Explorascope",2,204.92,203.92
+s03294,u03294,day 1 20:02,"Roof Binoculars",10,2100.50,2099.50
+s03299,u03299,day 2 11:15,"Lens Cleaning Kit",3,66.85,65.85
+s03307,u03307,day 2 06:32,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s03311,u03311,day 1 19:56,"Lens Cleaning Kit",10,220.50,219.50
+s03315,u03315,day 2 10:12,"Lens Cleaning Kit",2,44.90,43.90
+s03317,u03317,day 1 15:59,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s03319,u03319,day 1 14:57,"Red Flashlight",3,172.24,171.24
+s03321,u03321,day 1 22:53,"Solar Filter",4,280.80,279.80
+s03329,u03329,day 2 12:15,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s03332,u03332,day 1 21:36,"The Comet Book",3,3.97,2.97
+s03333,u03333,day 2 03:12,"National Park Foundation Explorascope",10,1020.60,1019.60
+s03335,u03335,day 1 17:57,"National Park Foundation Explorascope",10,1020.60,1019.60
+s03338,u03338,day 2 10:12,"Solar Filter",3,210.85,209.85
+s03341,u03341,day 2 05:14,"Red Flashlight",3,172.24,171.24
+s03342,u03342,day 2 06:06,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03345,u03345,day 2 07:21,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03349,u03349,day 2 12:54,"The Comet Book",1,1.99,0.99
+s03351,u03351,day 1 16:32,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03352,u03352,day 2 12:54,"Solar Filter",4,280.80,279.80
+s03355,u03355,day 2 12:49,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s03357,u03357,day 2 05:53,"The Comet Book",4,4.96,3.96
+s03369,u03369,day 1 15:51,"Solar Filter",3,210.85,209.85
+s03372,u03372,day 1 17:27,"Solar Filter",1,70.95,69.95
+s03374,u03374,day 2 07:04,"The Comet Book",1,1.99,0.99
+s03377,u03377,day 2 09:30,"Solar Filter",5,350.75,349.75
+s03387,u03387,day 1 20:20,"Roof Binoculars",3,630.85,629.85
+s03388,u03388,day 2 06:07,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03389,u03389,day 1 20:19,"The Comet Book",2,2.98,1.98
+s03390,u03390,day 2 06:44,"National Park Foundation Explorascope",4,408.84,407.84
+s03391,u03391,day 2 13:40,"Lens Cleaning Kit",1,22.95,21.95
+s03392,u03392,day 1 14:26,"Roof Binoculars",10,2100.50,2099.50
+s03393,u03393,day 2 01:25,"Roof Binoculars",1,210.95,209.95
+s03397,u03397,day 1 22:00,"The Comet Book",4,4.96,3.96
+s03399,u03399,day 1 20:02,"Solar Filter",1,70.95,69.95
+s03406,u03406,day 2 11:08,"Lens Cleaning Kit",4,88.80,87.80
+s03407,u03407,day 2 14:52,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s03412,u03412,day 2 06:07,"Red Flashlight",2,115.16,114.16
+s03415,u03415,day 2 01:24,"The Comet Book",5,5.95,4.95
+s03417,u03417,day 1 22:39,"Solar Filter",5,350.75,349.75
+s03418,u03418,day 1 20:25,"Roof Binoculars",10,2100.50,2099.50
+s03426,u03426,day 2 15:21,"Roof Binoculars",1,210.95,209.95
+s03429,u03429,day 1 16:26,"National Park Foundation Explorascope",1,102.96,101.96
+s03431,u03431,day 2 11:39,"The Comet Book",2,2.98,1.98
+s03433,u03433,day 2 07:53,"The Comet Book",3,3.97,2.97
+s03434,u03434,day 2 09:32,"Roof Binoculars",10,2100.50,2099.50
+s03437,u03437,day 1 23:30,"National Park Foundation Explorascope",10,1020.60,1019.60
+s03444,u03444,day 1 18:56,"Lens Cleaning Kit",4,88.80,87.80
+s03446,u03446,day 1 23:09,"Roof Binoculars",2,420.90,419.90
+s03447,u03447,day 2 07:26,"Solar Filter",4,280.80,279.80
+s03450,u03450,day 2 14:18,"National Park Foundation Explorascope",1,102.96,101.96
+s03451,u03451,day 2 04:13,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s03452,u03452,day 1 18:24,"Solar Filter",3,210.85,209.85
+s03453,u03453,day 2 13:07,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s03455,u03455,day 2 05:20,"Roof Binoculars",4,840.80,839.80
+s03456,u03456,day 1 22:58,"Lens Cleaning Kit",2,44.90,43.90
+s03458,u03458,day 2 10:18,"Solar Filter",3,210.85,209.85
+s03459,u03459,day 2 09:51,"Red Flashlight",3,172.24,171.24
+s03460,u03460,day 2 15:30,"Lens Cleaning Kit",3,66.85,65.85
+s03461,u03461,day 2 14:13,"Roof Binoculars",5,1050.75,1049.75
+s03463,u03463,day 2 15:48,"The Comet Book",5,5.95,4.95
+s03464,u03464,day 2 07:14,"The Comet Book",1,1.99,0.99
+s03465,u03465,day 1 23:20,"Solar Filter",5,350.75,349.75
+s03466,u03466,day 2 14:32,"National Park Foundation Explorascope",4,408.84,407.84
+s03473,u03473,day 2 03:31,"Lens Cleaning Kit",3,66.85,65.85
+s03476,u03476,day 1 14:49,"Solar Filter",1,70.95,69.95
+s03478,u03478,day 1 15:23,"The Comet Book",10,10.90,9.90
+s03479,u03479,day 1 17:36,"Roof Binoculars",2,420.90,419.90
+s03480,u03480,day 1 14:37,"The Comet Book",2,2.98,1.98
+s03481,u03481,day 2 09:08,"Solar Filter",2,140.90,139.90
+s03482,u03482,day 2 14:33,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s03484,u03484,day 2 11:51,"National Park Foundation Explorascope",5,510.80,509.80
+s03485,u03485,day 2 08:40,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s03488,u03488,day 2 07:08,"The Comet Book",2,2.98,1.98
+s03497,u03497,day 1 14:59,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s03499,u03499,day 2 02:54,"Red Flashlight",2,115.16,114.16
+s03504,u03504,day 1 16:06,"Lens Cleaning Kit",10,220.50,219.50
+s03505,u03505,day 2 03:51,"National Park Foundation Explorascope",3,306.88,305.88
+s03506,u03506,day 2 15:07,"The Comet Book",10,10.90,9.90
+s03512,u03512,day 1 14:13,"National Park Foundation Explorascope",10,1020.60,1019.60
+s03514,u03514,day 2 10:22,"Lens Cleaning Kit",1,22.95,21.95
+s03515,u03515,day 2 05:09,"National Park Foundation Explorascope",4,408.84,407.84
+s03519,u03519,day 2 00:11,"Solar Filter",2,140.90,139.90
+s03520,u03520,day 2 02:37,"National Park Foundation Explorascope",3,306.88,305.88
+s03521,u03521,day 2 06:34,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s03522,u03522,day 2 02:24,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s03525,u03525,day 2 09:49,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s03526,u03526,day 1 15:40,"The Comet Book",10,10.90,9.90
+s03533,u03533,day 1 17:55,"National Park Foundation Explorascope",10,1020.60,1019.60
+s03534,u03534,day 1 19:11,"Lens Cleaning Kit",1,22.95,21.95
+s03535,u03535,day 1 21:54,"Lens Cleaning Kit",2,44.90,43.90
+s03538,u03538,day 2 15:47,"Roof Binoculars",1,210.95,209.95
+s03541,u03541,day 2 06:46,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s03543,u03543,day 2 09:27,"Roof Binoculars",1,210.95,209.95
+s03544,u03544,day 2 09:17,"National Park Foundation Explorascope",10,1020.60,1019.60
+s03545,u03545,day 2 04:52,"Solar Filter",1,70.95,69.95
+s03553,u03553,day 1 22:10,"Solar Filter",2,140.90,139.90
+s03554,u03554,day 1 16:33,"Lens Cleaning Kit",2,44.90,43.90
+s03561,u03561,day 2 00:38,"The Comet Book",5,5.95,4.95
+s03562,u03562,day 1 19:07,"Solar Filter",3,210.85,209.85
+s03564,u03564,day 2 11:36,"Solar Filter",2,140.90,139.90
+s03565,u03565,day 1 17:39,"Lens Cleaning Kit",5,110.75,109.75
+s03566,u03566,day 1 16:08,"Lens Cleaning Kit",5,110.75,109.75
+s03568,u03568,day 1 17:39,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03576,u03576,day 1 22:12,"The Comet Book",10,10.90,9.90
+s03577,u03577,day 2 14:16,"Red Flashlight",5,286.40,285.40
+s03579,u03579,day 2 15:08,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03587,u03587,day 1 14:56,"The Comet Book",3,3.97,2.97
+s03589,u03589,day 2 04:10,"Lens Cleaning Kit",4,88.80,87.80
+s03594,u03594,day 1 15:03,"The Comet Book",4,4.96,3.96
+s03601,u03601,day 2 08:34,"Red Flashlight",5,286.40,285.40
+s03605,u03605,day 2 01:26,"Solar Filter",3,210.85,209.85
+s03606,u03606,day 1 18:14,"Roof Binoculars",5,1050.75,1049.75
+s03612,u03612,day 1 23:15,"Roof Binoculars",2,420.90,419.90
+s03613,u03613,day 2 10:22,"National Park Foundation Explorascope",2,204.92,203.92
+s03616,u03616,day 2 06:32,"Solar Filter",3,210.85,209.85
+s03620,u03620,day 2 15:33,"Roof Binoculars",4,840.80,839.80
+s03623,u03623,day 1 14:54,"Lens Cleaning Kit",3,66.85,65.85
+s03627,u03627,day 1 15:38,"Lens Cleaning Kit",10,220.50,219.50
+s03630,u03630,day 1 19:45,"Lens Cleaning Kit",4,88.80,87.80
+s03631,u03631,day 1 15:45,"Red Flashlight",2,115.16,114.16
+s03636,u03636,day 2 13:05,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03638,u03638,day 1 19:51,"Solar Filter",5,350.75,349.75
+s03639,u03639,day 1 18:18,"Red Flashlight",1,58.08,57.08
+s03640,u03640,day 2 08:31,"Lens Cleaning Kit",10,220.50,219.50
+s03641,u03641,day 1 18:47,"Lens Cleaning Kit",5,110.75,109.75
+s03644,u03644,day 1 17:20,"The Comet Book",10,10.90,9.90
+s03646,u03646,day 2 03:23,"Roof Binoculars",5,1050.75,1049.75
+s03647,u03647,day 2 12:08,"Lens Cleaning Kit",2,44.90,43.90
+s03648,u03648,day 2 16:11,"Roof Binoculars",4,840.80,839.80
+s03649,u03649,day 2 16:06,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s03650,u03650,day 2 12:57,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s03651,u03651,day 2 07:09,"National Park Foundation Explorascope",2,204.92,203.92
+s03652,u03652,day 1 15:23,"Solar Filter",4,280.80,279.80
+s03655,u03655,day 2 05:13,"National Park Foundation Explorascope",2,204.92,203.92
+s03656,u03656,day 2 07:00,"National Park Foundation Explorascope",3,306.88,305.88
+s03657,u03657,day 1 15:53,"National Park Foundation Explorascope",4,408.84,407.84
+s03663,u03663,day 1 20:44,"Lens Cleaning Kit",4,88.80,87.80
+s03664,u03664,day 2 05:40,"Solar Filter",3,210.85,209.85
+s03668,u03668,day 1 20:02,"Solar Filter",10,700.50,699.50
+s03670,u03670,day 1 18:35,"Lens Cleaning Kit",10,220.50,219.50
+s03671,u03671,day 2 11:39,"National Park Foundation Explorascope",2,204.92,203.92
+s03675,u03675,day 2 15:15,"Solar Filter",4,280.80,279.80
+s03677,u03677,day 1 23:31,"Lens Cleaning Kit",4,88.80,87.80
+s03678,u03678,day 2 07:36,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s03679,u03679,day 1 17:57,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s03680,u03680,day 1 17:34,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s03685,u03685,day 2 10:21,"Lens Cleaning Kit",10,220.50,219.50
+s03691,u03691,day 1 23:07,"Red Flashlight",10,571.80,570.80
+s03694,u03694,day 1 17:19,"Lens Cleaning Kit",2,44.90,43.90
+s03697,u03697,day 1 19:38,"Lens Cleaning Kit",4,88.80,87.80
+s03698,u03698,day 1 18:33,"The Comet Book",10,10.90,9.90
+s03699,u03699,day 1 23:10,"National Park Foundation Explorascope",2,204.92,203.92
+s03701,u03701,day 2 03:30,"Lens Cleaning Kit",5,110.75,109.75
+s03703,u03703,day 2 04:06,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s03710,u03710,day 2 00:43,"The Comet Book",10,10.90,9.90
+s03712,u03712,day 2 00:48,"Solar Filter",2,140.90,139.90
+s03715,u03715,day 1 19:34,"Red Flashlight",1,58.08,57.08
+s03716,u03716,day 1 15:27,"National Park Foundation Explorascope",2,204.92,203.92
+s03718,u03718,day 2 04:59,"Roof Binoculars",10,2100.50,2099.50
+s03720,u03720,day 1 15:33,"The Comet Book",5,5.95,4.95
+s03722,u03722,day 2 00:29,"The Comet Book",3,3.97,2.97
+s03724,u03724,day 2 09:19,"The Comet Book",4,4.96,3.96
+s03725,u03725,day 2 00:35,"National Park Foundation Explorascope",3,306.88,305.88
+s03726,u03726,day 2 10:23,"Red Flashlight",3,172.24,171.24
+s03728,u03728,day 2 04:26,"Roof Binoculars",2,420.90,419.90
+s03732,u03732,day 2 10:36,"Roof Binoculars",4,840.80,839.80
+s03733,u03733,day 2 08:04,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s03735,u03735,day 2 13:33,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03736,u03736,day 2 00:48,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s03739,u03739,day 1 23:24,"The Comet Book",4,4.96,3.96
+s03744,u03744,day 2 14:12,"Lens Cleaning Kit",3,66.85,65.85
+s03745,u03745,day 2 02:34,"Solar Filter",10,700.50,699.50
+s03747,u03747,day 2 08:12,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03748,u03748,day 2 05:06,"Solar Filter",3,210.85,209.85
+s03752,u03752,day 2 07:17,"National Park Foundation Explorascope",1,102.96,101.96
+s03763,u03763,day 2 16:15,"Roof Binoculars",2,420.90,419.90
+s03764,u03764,day 2 01:56,"Red Flashlight",4,229.32,228.32
+s03767,u03767,day 1 14:45,"The Comet Book",5,5.95,4.95
+s03769,u03769,day 1 18:33,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s03771,u03771,day 2 09:28,"Red Flashlight",5,286.40,285.40
+s03774,u03774,day 2 07:25,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s03775,u03775,day 2 04:50,"National Park Foundation Explorascope",1,102.96,101.96
+s03776,u03776,day 2 12:29,"Red Flashlight",1,58.08,57.08
+s03777,u03777,day 2 08:34,"Red Flashlight",5,286.40,285.40
+s03779,u03779,day 2 08:33,"Red Flashlight",4,229.32,228.32
+s03780,u03780,day 2 11:09,"Lens Cleaning Kit",10,220.50,219.50
+s03783,u03783,day 1 21:48,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s03784,u03784,day 2 14:08,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s03788,u03788,day 1 19:52,"Starsense Explorer Refractor Telescope",1,350.95,349.95
+s03791,u03791,day 2 14:10,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03793,u03793,day 2 04:15,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s03796,u03796,day 2 13:44,"Lens Cleaning Kit",10,220.50,219.50
+s03800,u03800,day 2 00:10,"The Comet Book",2,2.98,1.98
+s03803,u03803,day 2 02:18,"Lens Cleaning Kit",2,44.90,43.90
+s03805,u03805,day 1 17:58,"Red Flashlight",10,571.80,570.80
+s03811,u03811,day 2 10:42,"Solar Filter",5,350.75,349.75
+s03815,u03815,day 1 17:24,"The Comet Book",1,1.99,0.99
+s03817,u03817,day 1 16:39,"The Comet Book",4,4.96,3.96
+s03819,u03819,day 2 14:58,"National Park Foundation Explorascope",2,204.92,203.92
+s03826,u03826,day 1 19:52,"Roof Binoculars",5,1050.75,1049.75
+s03828,u03828,day 1 17:27,"The Comet Book",10,10.90,9.90
+s03830,u03830,day 2 14:39,"The Comet Book",2,2.98,1.98
+s03831,u03831,day 2 03:39,"National Park Foundation Explorascope",2,204.92,203.92
+s03832,u03832,day 2 01:59,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s03838,u03838,day 1 14:44,"Roof Binoculars",1,210.95,209.95
+s03839,u03839,day 2 00:59,"Red Flashlight",3,172.24,171.24
+s03841,u03841,day 1 22:33,"Lens Cleaning Kit",1,22.95,21.95
+s03845,u03845,day 1 20:03,"National Park Foundation Explorascope",1,102.96,101.96
+s03853,u03853,day 2 00:04,"Red Flashlight",3,172.24,171.24
+s03854,u03854,day 1 23:27,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03857,u03857,day 1 18:59,"National Park Foundation Explorascope",2,204.92,203.92
+s03860,u03860,day 2 09:04,"Eclipsmart Travel Refractor Telescope",2,260.90,259.90
+s03862,u03862,day 2 07:23,"Solar Filter",5,350.75,349.75
+s03868,u03868,day 1 23:46,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s03869,u03869,day 2 04:47,"The Comet Book",2,2.98,1.98
+s03870,u03870,day 2 15:16,"Roof Binoculars",10,2100.50,2099.50
+s03871,u03871,day 2 11:40,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s03872,u03872,day 1 18:17,"Red Flashlight",1,58.08,57.08
+s03873,u03873,day 1 21:04,"Red Flashlight",2,115.16,114.16
+s03876,u03876,day 2 03:46,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s03879,u03879,day 2 05:44,"Starsense Explorer Refractor Telescope",10,3500.50,3499.50
+s03885,u03885,day 1 20:08,"The Comet Book",1,1.99,0.99
+s03886,u03886,day 2 11:09,"Lens Cleaning Kit",1,22.95,21.95
+s03888,u03888,day 2 13:31,"Starsense Explorer Refractor Telescope",2,700.90,699.90
+s03889,u03889,day 2 13:59,"The Comet Book",4,4.96,3.96
+s03895,u03895,day 2 04:39,"Lens Cleaning Kit",2,44.90,43.90
+s03896,u03896,day 2 11:08,"National Park Foundation Explorascope",2,204.92,203.92
+s03901,u03901,day 2 00:13,"Roof Binoculars",3,630.85,629.85
+s03904,u03904,day 2 08:26,"Solar Filter",3,210.85,209.85
+s03905,u03905,day 2 15:04,"Eclipsmart Travel Refractor Telescope",1,130.95,129.95
+s03906,u03906,day 2 00:20,"National Park Foundation Explorascope",3,306.88,305.88
+s03912,u03912,day 2 00:04,"National Park Foundation Explorascope",2,204.92,203.92
+s03913,u03913,day 2 12:33,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s03915,u03915,day 2 16:12,"The Comet Book",10,10.90,9.90
+s03919,u03919,day 2 15:42,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s03920,u03920,day 2 11:10,"Lens Cleaning Kit",10,220.50,219.50
+s03922,u03922,day 2 14:42,"Eclipsmart Travel Refractor Telescope",5,650.75,649.75
+s03931,u03931,day 1 15:23,"Red Flashlight",3,172.24,171.24
+s03934,u03934,day 2 06:30,"The Comet Book",1,1.99,0.99
+s03939,u03939,day 1 21:48,"Red Flashlight",10,571.80,570.80
+s03940,u03940,day 2 05:10,"Roof Binoculars",4,840.80,839.80
+s03941,u03941,day 2 12:59,"Eclipsmart Travel Refractor Telescope",10,1300.50,1299.50
+s03942,u03942,day 2 12:31,"Solar Filter",2,140.90,139.90
+s03945,u03945,day 2 14:36,"The Comet Book",1,1.99,0.99
+s03946,u03946,day 2 01:03,"Lens Cleaning Kit",5,110.75,109.75
+s03949,u03949,day 1 17:31,"Eclipsmart Travel Refractor Telescope",4,520.80,519.80
+s03951,u03951,day 2 11:55,"Starsense Explorer Refractor Telescope",4,1400.80,1399.80
+s03954,u03954,day 2 09:31,"National Park Foundation Explorascope",10,1020.60,1019.60
+s03961,u03961,day 2 15:31,"National Park Foundation Explorascope",2,204.92,203.92
+s03962,u03962,day 2 02:45,"Solar Filter",1,70.95,69.95
+s03963,u03963,day 1 16:08,"Roof Binoculars",4,840.80,839.80
+s03964,u03964,day 1 22:25,"Roof Binoculars",1,210.95,209.95
+s03965,u03965,day 2 02:09,"Eclipsmart Travel Refractor Telescope",3,390.85,389.85
+s03966,u03966,day 1 16:49,"The Comet Book",3,3.97,2.97
+s03968,u03968,day 1 17:05,"Lens Cleaning Kit",10,220.50,219.50
+s03970,u03970,day 2 07:26,"Starsense Explorer Refractor Telescope",3,1050.85,1049.85
+s03975,u03975,day 2 00:31,"Red Flashlight",5,286.40,285.40
+s03977,u03977,day 2 00:38,"Starsense Explorer Refractor Telescope",5,1750.75,1749.75
+s03980,u03980,day 2 10:14,"Solar Filter",2,140.90,139.90
+s03988,u03988,day 1 23:17,"Solar Filter",2,140.90,139.90
+s03991,u03991,day 1 15:05,"Roof Binoculars",4,840.80,839.80
+s03992,u03992,day 2 10:09,"Solar Filter",3,210.85,209.85
+s03993,u03993,day 1 20:47,"National Park Foundation Explorascope",5,510.80,509.80
+s03998,u03998,day 1 23:42,"National Park Foundation Explorascope",5,510.80,509.80
+s03999,u03999,day 1 17:24,"The Comet Book",2,2.98,1.98

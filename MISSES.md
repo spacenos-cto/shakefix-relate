@@ -1,0 +1,30 @@
+# Misses, weak spots and what we did not prove
+
+Written so you don't have to find them.
+
+## What failed or is weak
+
+1. **The gate is strict on real human fixes.** On 10 real fixes from the shop's history it allowed 3, held 1 and **blocked 6**. Real people often fix a display bug by also changing the data provider (#3521), refactoring several screens at once (#2660, #3291) or adding API error handling (#3739). ShakeFix treats BLOCK as "send it back to the agent or a human widens the scope", but a team would see many BLOCKs at first. [Table](results/RESULTS.md#backtest-on-10-real-human-fixes-from-the-demos-git-history).
+2. **The screen and component for each real fix were labelled by hand** from the commit subject. A different reading (e.g. #670 on the cart screen instead of home) changes that row.
+3. **The real fixes are checked against today's code graph**, not the graph at the time of each commit. Files that were renamed since would show as "not on the path".
+4. **The gate judges scope, not correctness.** P08 (wrong fix inside the cart total) and P09 (cosmetic change to the cart screen) are in scope, so the gate allows them. Only the regression test stops them (it fails on both). That is by design, but it means the gate alone is not enough.
+5. **A plain folder rule did almost as well on our 12 patches**: it also let no harmful patch ship. What it lacks is the reason (it blocks P03 without naming the 3 screens) and it blocks the cart screen file itself (P09's file), which is on the path. We did not build a patch set that separates them more sharply.
+6. **"1,450 of 1,450, 0 missed" is partly by construction.** The graph's only possible misses would be sessions that drew `CartItem` on a screen the code graph doesn't know about; in this app `CartItem` is drawn on one screen. Real telemetry would add misses we can't see here: sampled-out traces, sessions without an id, users on cached builds without build tags.
+7. **The precedent embedding is crude**: hashed character trigrams, no semantic model, so it would miss a fix described in different words. It found #3521 because both texts say "price" and "cart". Ranks 2–5 are close in score.
+
+## What is simulated
+
+1. **Sessions are simulated**, not recorded from real people. They follow the shop's own load generator (`locustfile.py`, parsed at run time), with two deviations:
+   - the load generator's HTTP user uses a new user id for every add-to-cart, so its cart views are mostly empty; we keep one cart per session, as a real browser does;
+   - screens follow the frontend code (add-to-cart goes to `/cart`, checkout to the order page, every screen's header calls `GET /api/cart`).
+2. **Timeline is made up**: bug ships at hour 14, the shake happens after hour 40, the fix goes live 24 min 51 s later (ShakeFix's measured time on GitLab, quoted, not re-run here).
+3. **The 12 candidate patches were written by a coding agent during the build**, including the deliberately bad ones. They are not from an independent agent run.
+4. **The replay checks two files**: `CartItem.tsx` and `ProductPrice.tsx`. A patch that changes the number elsewhere (e.g. P05 in the data provider) is scored as "doesn't fix it" without running that code.
+5. **The Cypress regression test in the patches is not executed** (that would need the full shop running in Docker). Its pass/fail is replayed from the real expressions instead.
+
+## What we did not get to
+
+1. **Native `.rl` is checked, not the main path.** `npm run native` loads the per-shake graph into a real `.rl` file with the official Relate CLI 1.5.0 and runs the gate statement there: 26/26 file verdicts match the WASM run ([results/native.json](results/native.json)). But the main pipeline and the silent-victim search run on WASM in memory; the 41,611-step store was not loaded into a `.rl` file.
+2. **Relate's own MCP server** (`relate serve`) is not used; our MCP server wraps the WASM engine. Relate's own agent skill was installed and checked on the build machine (`relate skill install --agent claude-code`), but our agent flow does not depend on it.
+3. **Session loading in the browser is slow** (20–60 s for 41,611 screen views on the page thread). A Web Worker with OPFS would fix it.
+4. **No real users have been notified**: `notices.csv` is a list of simulated sessions.

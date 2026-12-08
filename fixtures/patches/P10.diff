@@ -1,0 +1,33 @@
+diff --git a/src/frontend/package.json b/src/frontend/package.json
+--- a/src/frontend/package.json
++++ b/src/frontend/package.json
+@@ -41,7 +41,7 @@
+     "@opentelemetry/semantic-conventions": "1.43.0",
+     "@tanstack/react-query": "5.102.8",
+     "cookies-next": "6.1.1",
+-    "currency-symbol-map": "5.1.0",
++    "currency-symbol-map": "5.1.1",
+     "dotenv": "17.4.2",
+     "dotenv-expand": "1000.0.0",
+     "next": "16.3.5",
+diff --git a/src/frontend/cypress/e2e/CartLinePrice.cy.ts b/src/frontend/cypress/e2e/CartLinePrice.cy.ts
+--- /dev/null
++++ b/src/frontend/cypress/e2e/CartLinePrice.cy.ts
+@@ -0,0 +1,17 @@
++// Regression test generated from shake #1: a cart line must equal unit price x quantity.
++import { getElementByField } from '../../utils/Cypress';
++import { CypressFields } from '../../utils/enums/CypressFields';
++
++describe('Cart line price', () => {
++  it('shows unit price x quantity for a price with cents (Starsense Explorer, $349.95)', () => {
++    cy.intercept('POST', '/api/cart*').as('addToCart');
++    cy.visit('/product/66VCHSJNUP');
++    getElementByField(CypressFields.ProductAddToCart).click();
++    cy.wait('@addToCart');
++    cy.location('href').should('match', /\/cart$/);
++    getElementByField(CypressFields.ProductPrice).should('contain', '349.95');
++    getElementByField(CypressFields.ProductPrice).should('not.contain', '350.95');
++  });
++});
++
++export {};

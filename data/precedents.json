@@ -1,0 +1,246 @@
+[
+ {
+  "sha": "586dd1c66a",
+  "date": "2026-09-03",
+  "subject": "fix(frontend): return structured checkout errors for payment failures (#3739)",
+  "files": [
+   "src/frontend/cypress/e2e/CheckoutPaymentFailure.cy.ts",
+   "src/frontend/pages/api/checkout.ts",
+   "src/frontend/utils/Request.ts"
+  ],
+  "added": [
+   "src/frontend/cypress/e2e/CheckoutPaymentFailure.cy.ts"
+  ]
+ },
+ {
+  "sha": "b7999caeaf",
+  "date": "2026-08-11",
+  "subject": "fix(frontend): defer PlatformFlag's client-only platform read past hydration (#3823)",
+  "files": [
+   "src/frontend/components/PlatformFlag/PlatformFlag.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "7c337ba3eb",
+  "date": "2026-07-03",
+  "subject": "fix(frontend): simplify image loader to always return a relative URL (#3582)",
+  "files": [
+   "src/frontend/utils/imageLoader.js"
+  ],
+  "added": []
+ },
+ {
+  "sha": "75c2f79fb3",
+  "date": "2026-06-24",
+  "subject": "fix(frontend): show quantity-adjusted price in cart (#3521)",
+  "files": [
+   "src/frontend/components/CartItems/CartItem.tsx",
+   "src/frontend/components/CartItems/CartItems.styled.ts",
+   "src/frontend/components/CartItems/CartItems.tsx",
+   "src/frontend/providers/Cart.provider.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "3d1a67cba2",
+  "date": "2026-05-22",
+  "subject": "fix: Rename Exchange, User Context,  Recommendation, Notification, and Other (#3393)",
+  "files": [
+   "src/frontend/utils/telemetry/FrontendTracer.ts"
+  ],
+  "added": []
+ },
+ {
+  "sha": "0e6ca51521",
+  "date": "2026-04-30",
+  "subject": "fix(frontend): handle corrupted session data in localStorage (#3313)",
+  "files": [
+   "src/frontend/cypress/e2e/Home.cy.ts",
+   "src/frontend/gateways/Session.gateway.ts"
+  ],
+  "added": []
+ },
+ {
+  "sha": "60d18e40e8",
+  "date": "2026-04-23",
+  "subject": "[frontend] fix: handle undefined product images across multiple components (#3291)",
+  "files": [
+   "src/frontend/components/CartDropdown/CartDropdown.styled.ts",
+   "src/frontend/components/CartDropdown/CartDropdown.tsx",
+   "src/frontend/components/CartItems/CartItem.tsx",
+   "src/frontend/components/CheckoutItem/CheckoutItem.tsx",
+   "src/frontend/components/ProductCard/ProductCard.tsx",
+   "src/frontend/cypress/e2e/ProductDetail.cy.ts",
+   "src/frontend/pages/product/[productId]/index.tsx",
+   "src/frontend/styles/ProductDetail.styled.ts"
+  ],
+  "added": []
+ },
+ {
+  "sha": "5494a24475",
+  "date": "2025-10-28",
+  "subject": "[frontend] fix item calculation and shipping (#2684)",
+  "files": [
+   "src/frontend/pages/cart/checkout/[orderId]/index.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "3e7498db91",
+  "date": "2025-10-23",
+  "subject": "[frontend] Fix navigation and cart math (#2660)",
+  "files": [
+   "src/frontend/components/CartDropdown/CartDropdown.styled.ts",
+   "src/frontend/components/CartDropdown/CartDropdown.tsx",
+   "src/frontend/components/CartItems/CartItems.styled.ts",
+   "src/frontend/components/CartItems/CartItems.tsx",
+   "src/frontend/components/CheckoutItem/CheckoutItem.styled.ts",
+   "src/frontend/components/Layout/Layout.tsx",
+   "src/frontend/components/ProductCard/ProductCard.styled.ts",
+   "src/frontend/components/Recommendations/Recommendations.tsx",
+   "src/frontend/pages/cart/checkout/[orderId]/index.tsx",
+   "src/frontend/pages/cart/index.tsx",
+   "src/frontend/pages/index.tsx",
+   "src/frontend/pages/product/[productId]/index.tsx",
+   "src/frontend/styles/Checkout.styled.ts",
+   "src/frontend/styles/ProductDetail.styled.ts"
+  ],
+  "added": []
+ },
+ {
+  "sha": "65489fd5fa",
+  "date": "2025-06-02",
+  "subject": "[fix] Kafka listener (#2229)",
+  "files": [
+   "src/frontend/protos/demo.ts"
+  ],
+  "added": []
+ },
+ {
+  "sha": "62a2c398d0",
+  "date": "2025-02-12",
+  "subject": "[frontend] fix build warnings (#2025)",
+  "files": [
+   "src/frontend/pages/_document.tsx",
+   "src/frontend/pages/cart/checkout/[orderId]/index.tsx",
+   "src/frontend/pages/cart/index.tsx",
+   "src/frontend/pages/index.tsx",
+   "src/frontend/pages/product/[productId]/index.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "39f5e479bc",
+  "date": "2024-10-14",
+  "subject": "[frontend] fix imageSlowload headers not applied (#1733)",
+  "files": [
+   "src/frontend/components/ProductCard/ProductCard.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "5caa07d178",
+  "date": "2024-06-26",
+  "subject": "fix(frontend): Use port 443 as default to connect to flagd if https is in use (#1609)",
+  "files": [
+   "src/frontend/pages/_app.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "06f020c97f",
+  "date": "2024-03-01",
+  "subject": "[frontend] fix typo in ShippingGateway (#1418)",
+  "files": [
+   "src/frontend/gateways/rpc/Shipping.gateway.ts"
+  ],
+  "added": []
+ },
+ {
+  "sha": "a155ea3c77",
+  "date": "2023-03-29",
+  "subject": "Fix to shipping calculation (#814)",
+  "files": [
+   "src/frontend/components/CartItems/CartItems.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "954d35a815",
+  "date": "2023-03-29",
+  "subject": "[frontend] fix http.status_code on error (#810)",
+  "files": [
+   "src/frontend/utils/telemetry/InstrumentationMiddleware.ts"
+  ],
+  "added": []
+ },
+ {
+  "sha": "aa38fcea7a",
+  "date": "2023-03-20",
+  "subject": "Fix shipping cost update when new item is added to cart  (#799)",
+  "files": [
+   "src/frontend/components/CartItems/CartItems.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "d23431fcb8",
+  "date": "2023-01-30",
+  "subject": "fix metrics import (#721)",
+  "files": [
+   "src/frontend/utils/telemetry/Instrumentation.js",
+   "src/frontend/utils/telemetry/InstrumentationMiddleware.ts"
+  ],
+  "added": []
+ },
+ {
+  "sha": "0417b446e8",
+  "date": "2023-01-04",
+  "subject": "Fix minor FE bugs (#670)",
+  "files": [
+   "src/frontend/components/CartDropdown/CartDropdown.styled.ts",
+   "src/frontend/components/CartDropdown/CartDropdown.tsx",
+   "src/frontend/pages/_document.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "921e9fb40f",
+  "date": "2022-12-13",
+  "subject": "fix(frontend): fixing total sum for the cart page (#633)",
+  "files": [
+   "src/frontend/components/CartItems/CartItems.tsx",
+   "src/frontend/components/ProductPrice/ProductPrice.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "7f013d8d46",
+  "date": "2022-11-26",
+  "subject": "Fix #586: Pass product's `categories` as an input for the Ad service (#600)",
+  "files": [
+   "src/frontend/components/Ad/Ad.tsx",
+   "src/frontend/gateways/Api.gateway.ts",
+   "src/frontend/gateways/rpc/Ad.gateway.ts",
+   "src/frontend/pages/api/data.ts",
+   "src/frontend/pages/cart/checkout/[orderId]/index.tsx",
+   "src/frontend/pages/cart/index.tsx",
+   "src/frontend/pages/product/[productId]/index.tsx",
+   "src/frontend/providers/Ad.provider.tsx"
+  ],
+  "added": []
+ },
+ {
+  "sha": "cf4bbbfebf",
+  "date": "2022-10-23",
+  "subject": "fix currency bug (#522)",
+  "files": [
+   "src/frontend/components/CartItems/CartItems.tsx",
+   "src/frontend/gateways/Api.gateway.ts",
+   "src/frontend/pages/api/shipping.ts",
+   "src/frontend/services/ProductCatalog.service.ts"
+  ],
+  "added": []
+ }
+]

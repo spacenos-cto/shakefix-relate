@@ -1,0 +1,112 @@
+# ShakeFix + Relate: one shake, the graph decides
+
+**A user shakes their phone because a price looks wrong. An AI agent writes the fix. A Relate graph decides what that fix may touch, and finds everyone else who saw the same wrong price and never said a word.**
+
+Tested on a real open-source shop, the [OpenTelemetry Astronomy Shop](https://github.com/open-telemetry/opentelemetry-demo) (tag 3.1.0), with one real one-token bug injected into its cart code:
+
+| | Measured (`npm run proof`, [results/RESULTS.md](results/RESULTS.md)) |
+|---|---|
+| **1 shake found 1,450 silent victims** | out of 1,450 true (0 missed, 0 false alarms after replay), in **318 ms**, one Cypher statement, 4,000 sessions |
+| Without the graph | log search: 805 false alarms (64% precision). "Same as the reporter": missed 1,080 of 1,450 (25% recall) |
+| **Scope gate on 12 agent fixes** | matched all 12 hand labels written beforehand. With no gate, **4 harmful fixes ship** (one passes the new regression test but shows wrong prices on the product page for 7 of 10 products) |
+| **Backtest on 10 real human fixes** from the shop's git history | 3 allowed, 1 held for a human, **6 blocked**: real fixes often reach beyond the path ([MISSES.md](MISSES.md)) |
+| **Fix precedent** | top match among 22 real past fixes is [#3521](https://github.com/open-telemetry/opentelemetry-demo/pull/3521), the commit that wrote the very line that broke |
+
+```powershell
+npm ci; npm run proof
+```
+
+Node 20+ and git. No database server, no API keys, no paid services. About 1 minute. Then `npm run view` shows it all recomputed in your browser by Relate WASM.
+
+---
+
+## The story in 4 lines
+
+1. **Margaret's problem, in a real app.** ShakeFix ([GitLab "Life After Code" winner](#where-this-comes-from)) lets a user report a bug by shaking the phone; agents fix it. Here, a shopper sees `$350.95` on a cart line for a `$349.95` telescope (`Math.floor` became `Math.ceil` in [`CartItem.tsx`](fixtures/bug.diff)).
+2. **The agent proposes; the graph decides.** Every shake gets its own throwaway Relate graph: *screen the user saw → component they pointed at → files → functions → tests*. A fix may only touch that path. Shared files go to a human with the other screens named. Everything else is blocked, with the path shown.
+3. **The silent ones.** One Cypher statement joins the code layer (which function changed, which screens draw it) to the runtime layer (which build each session ran, which screens it saw). It returns every other session that saw the same broken line, so they get a notice instead of quietly leaving.
+4. **Delete when done.** The per-shake graph file is deleted when the case closes ([results](results/RESULTS.md#the-shake)).
+
+---
+
+## 1. Relate and connected context (30)
+
+**Two layers, one graph, joined in Cypher.**
+
+```
+CODE layer (static analysis of the real shop, TypeScript compiler API)
+  (:Screen)-[:ENTRY]->(:File)-[:RENDERS]->(:File)-[:EMITS]->(:Element)
+  (:Symbol)-[:IN]->(:File)   (:Test)-[:VISITS]->(:Screen)   (:Test)-[:CHECKS]->(:Element)
+  (:File)-[:CALLS_API]->(:ApiRoute)-[:HANDLED_BY]->(:File)-[:CALLS_RPC]->(:Service)-[:OWNS]->(:File)
+
+RUNTIME layer (sessions on the shop)
+  (:Build)-[:CHANGED {change}]->(:Symbol)
+  (:Session)-[:RAN]->(:Build)   (:Session)-[:STEP]->(:Step)-[:ON]->(:Screen)
+  (:Step)-[:NEXT]->(:Step)      (:Step)-[:SHOWED {quantity}]->(:Product)
+
+PER-SHAKE graph (thrown away when the case closes)
+  (:Shake)-[:SAW]->(:Screen)  (:Shake)-[:POINTED_AT]->(:Element)
+  (:Shake)-[:IN_SCOPE {alsoOn}]->(:File)  (:Shake)-[:GUARDED_BY]->(:Test)
+  (:Precedent)-[:TOUCHED]->(:File)
+```
+
+**The graph does the thinking.** Every decision is a named statement in [`cypher/shakefix.cypher`](cypher/shakefix.cypher):
+
+| Question | Statement | Relate features it uses |
+|---|---|---|
+| What may the fix touch? | `scope` | quantified paths `-[:RENDERS]->*`, `COLLECT {}` subquery per file for "also drawn on" |
+| Is this patch allowed? | `gate` | one row per touched function, `CASE` rules; no AI in the decision |
+| How is a blocked file connected? | `explain_block` | `ANY SHORTEST` over 6 relationship types |
+| Who else saw it? | `silent_victims` | code → build → session → screen join, `EXISTS {}`, `<-[:RENDERS]-*` |
+| Has this been fixed before? | `precedent` | **vector index + `SEARCH ... SCORE AS` + traversal in one statement** |
+
+**Relate-specific:**
+- **Embedded, in-process, zero setup:** the official `@relate/relate-wasm` 1.5.0 build runs the same engine in Node and in the browser ([`src/db.mjs`](src/db.mjs), [`web/app.mjs`](web/app.mjs)).
+- **Throwaway graph per shake:** a fresh in-memory graph per case, exported as one file (`shakes/shake-1.cypher`) and deleted on close. `npm run native` puts the same graph in a real single-file `.rl` store with the Relate CLI and gets identical verdicts. The archived copy for you: [`results/shake-1.graph.cypher`](results/shake-1.graph.cypher).
+- **Agent access:** an MCP server ([`src/mcp-server.mjs`](src/mcp-server.mjs), registered in [`.mcp.json`](.mcp.json)) gives a coding agent `shake_scope`, `check_patch` and read-only `cypher_read`; the [skill](skills/shakefix-relate/SKILL.md) tells it to ask the graph before proposing.
+- **Browser (WASM):** [`web/`](web/) loads the same loaders, gate code and Cypher file and recomputes the scope, all 12 verdicts, the 1,450 victims and the precedent search in the tab. You can paste your own diff.
+
+## 2. Functionality and completeness (25)
+
+| Command | What it does |
+|---|---|
+| `npm run proof` | Clones the shop (pinned commit), injects the bug, builds both layers, runs the shake, the gate over 12 patches, the real-history backtest, silent victims vs ground truth vs baselines, the precedent search; writes [`results/`](results/) |
+| `npm run view` | `http://localhost:8787/web/`: everything recomputed live on Relate WASM |
+| `npm run gate -- fixtures/patches/P03.diff` | Gate any unified diff from the terminal (exit code 1 on BLOCK) |
+| `npm run mcp` | MCP server for coding agents (`claude mcp add shakefix-relate -- node src/mcp-server.mjs`) |
+| `npm run native` | Same per-shake graph in a real single-file `.rl` store via the official Relate CLI (uses `relate` on PATH, or downloads the v1.5.0 release binary and checks its SHA-256); runs the gate Cypher natively: **26/26 verdicts identical to WASM** ([native.json](results/native.json)); deletes the `.rl` when done |
+| `npm run precedents` | Re-reads the shop's real fix history into `data/precedents.json` |
+
+**Portable core:** the shake logic lives in [`src/core.mjs`](src/core.mjs): plain JSON in (shake payload, diff), plain JSON out (scope, verdict with paths, victim candidates). No filesystem, no server; the host passes a Relate WASM graph factory, the Cypher file as text and the code graph as JSON. The CLI (`npm run gate -- <diff> --json`), the MCP server and `npm run proof` all call it.
+
+Outputs: [RESULTS.md](results/RESULTS.md), [results.json](results/results.json) (every number + every Cypher statement with timing), [notices.csv](results/notices.csv) (the 1,450 people to tell), [shake-1.payload.json](results/shake-1.payload.json), [shake-1.graph.cypher](results/shake-1.graph.cypher).
+
+## 3. Usefulness (20)
+
+- **Who:** a small team shipping a consumer app with AI-written fixes (ShakeFix's users), and the people who use that app.
+- **Pain 1, AI fixes that wander.** An agent told "make the test pass" will patch a shared formatter, weaken a test or "drive-by" refactor. In our run, with no gate, 4 of 12 proposed fixes would ship harm. P03 passes the new test and every cart line, yet would show wrong prices for 7 of 10 products on the product page. Only the graph says why it's risky: `ProductPrice.tsx` is drawn on 3 other screens.
+- **Pain 2, the people who don't complain.** For every user who reports, many just leave. Here one shake surfaced 1,450 people who saw the same wrong price. Each gets a plain notice: "your cart showed $66.85; the right price is $65.85, and checkout always charged the right amount."
+- **Human in charge:** ALLOW ships, HOLD waits for a person (with the reason), BLOCK goes back to the agent. The agent never decides its own scope.
+
+## 4. Documentation and reproducibility (15)
+
+- One command, pinned inputs: shop tag + commit checked at start, seeded session generator, labels committed before the gate runs.
+- [CLAIMS.md](CLAIMS.md): one link per claim. [MISSES.md](MISSES.md): what failed or is weak. [WILL_NOT_DO.md](WILL_NOT_DO.md): limits by design.
+- How each number is made: [`src/proof.mjs`](src/proof.mjs) (pipeline), [`src/oracle.mjs`](src/oracle.mjs) (ground truth: runs the real buggy and original code on every cart view, no graph), [`src/codegraph.mjs`](src/codegraph.mjs), [`src/sessions.mjs`](src/sessions.mjs).
+- **The sessions are simulated**, from the shop's own load generator (same tasks, weights, products, quantities, waits). Exactly how, and two deviations: [`src/sessions.mjs`](src/sessions.mjs) and [MISSES.md](MISSES.md).
+
+## 5. Creativity (10)
+
+- **A bug report becomes a query.** The shake already knows the screen, the element and the component stack; the graph turns that into an allow-list for the fixer and a victim list for support.
+- **Victims by code path and build, not by log lines.** A log search for the cart API over-counts by 805 because every screen's header calls that API; the graph knows which screens actually draw the broken function and which build each session ran (old tabs keep old code).
+- **The graph also checks the AI against history:** the precedent search found the very commit that wrote the broken line.
+
+---
+
+## Where this comes from
+
+ShakeFix (shake → agents fix → Second Opinion → ship → the user is asked "fixed?") was built before this hackathon for GitLab's "Life After Code" contest, where it won *Best Hands-off Agent*. **None of its code is in this repository.** Everything here was written from 8 Dec 2026 for Relate: the code graph, the per-shake scope gate, the silent-victim search, the precedent search, the browser view and the MCP server. ShakeFix's measured shake-to-fix time (24 min 51 s) is quoted, not re-run.
+
+## Credits and licence
+
+Our code: Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). App under test: OpenTelemetry Demo, Apache-2.0, cloned at run time, not redistributed. Engine: [Relate](https://github.com/relatedb/relate) by Neo4j, Apache-2.0.
