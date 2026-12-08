@@ -1,0 +1,45 @@
+{
+  "runs": 25,
+  "machine": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz, 12 threads, Node v24.14.0",
+  "perShake": {
+    "openAndScopeMs": {
+      "median": 61.4,
+      "p95": 76.5
+    },
+    "gatePerPatchMs": {
+      "median": 1.9,
+      "p95": 3.3
+    },
+    "exportToFileMs": {
+      "median": 16.2,
+      "p95": 38
+    },
+    "closeAndDeleteMs": {
+      "median": 1.7,
+      "p95": 3.3
+    },
+    "wholeLifecycleMs": {
+      "median": 84.1,
+      "p95": 119.9
+    },
+    "graph": {
+      "nodes": 428,
+      "relationships": 547,
+      "fileBytes": 74319,
+      "rlFileBytes": 212992
+    }
+  },
+  "victims": {
+    "queryMs": 544,
+    "storeRelationships": 167508,
+    "storeLoadMs": 16394
+  },
+  "engine": {
+    "package": "@relate/relate-wasm 1.5.0",
+    "wasmBytes": 7337548,
+    "servers": 0,
+    "processes": 1,
+    "network": "none"
+  },
+  "nativeParity": "26/26 file verdicts identical (CLI Relate v1.5.0, .rl store)"
+}

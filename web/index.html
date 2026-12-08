@@ -73,6 +73,14 @@
   .skel { color: transparent !important; background: linear-gradient(90deg, var(--line-2), var(--line), var(--line-2)); background-size: 200% 100%; border-radius: 8px; animation: sk 1.2s linear infinite; }
   @keyframes sk { to { background-position: -200% 0; } }
 
+  .whyrel { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: 0; align-items: stretch; background: var(--ink); color: var(--surface); border-radius: 16px; margin: 18px 0 4px; overflow: hidden; }
+  .whyrel .wt { padding: 18px 22px; font: 700 13px var(--mono); letter-spacing: .04em; text-transform: uppercase; display: flex; align-items: center; opacity: .8; border-right: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+  .whyrel .wi { padding: 14px 20px; border-right: 1px solid color-mix(in srgb, currentColor 14%, transparent); display: flex; flex-direction: column; gap: 2px; }
+  .whyrel .wi:last-child { border-right: 0; }
+  .whyrel .wi b { font: 800 24px var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .whyrel .wi span { font-size: 12.5px; opacity: .72; }
+  @media (max-width: 900px) { .whyrel { grid-template-columns: 1fr 1fr; } .whyrel .wt { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent); } }
+
   /* sections */
   section.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); margin: 22px 0; }
   .card-h { display: flex; align-items: baseline; gap: 14px; padding: 20px 24px 0; }
@@ -219,6 +227,14 @@
     <div class="num"><div class="k">Missed vs ground truth</div><div class="v skel" id="n2">0</div><div class="s" id="n2s">oracle replays every session</div></div>
     <div class="num"><div class="k">Victim query</div><div class="v skel" id="n3">000</div><div class="s" id="n3s">one Cypher statement</div></div>
     <div class="num"><div class="k">Gate verdicts = labels</div><div class="v skel" id="n4">00</div><div class="s">labels written before the run</div></div>
+  </div>
+
+  <div class="whyrel" id="whyrel">
+    <div class="wt">Why Relate</div>
+    <div class="wi"><b id="w1">…</b><span>a fresh graph for this shake, built in this tab</span></div>
+    <div class="wi"><b id="w2">…</b><span>to gate one agent patch</span></div>
+    <div class="wi"><b>0</b><span>servers · runs in-process, here and in the agent</span></div>
+    <div class="wi"><b>26/26</b><span>same verdicts on the native CLI and a .rl file</span></div>
   </div>
 
   <section class="card" id="sec-scope">

@@ -3,12 +3,14 @@
 //   claude mcp add shakefix-relate -- node src/mcp-server.mjs      (or see .mcp.json)
 import fs from "node:fs";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 import { setup } from "./setup.mjs";
 import { buildCodeGraph } from "./codegraph.mjs";
 import { Graph } from "./db.mjs";
 import { createCore } from "./core.mjs";
 
 // Node host: reads files, then hands plain JSON to the portable core (src/core.mjs).
+process.chdir(fileURLToPath(new URL("..", import.meta.url))); // repo root, whatever folder the agent started us in
 setup({ quiet: true });
 const core = createCore({ newGraph: () => new Graph(), codegraph: buildCodeGraph(),
   queriesText: fs.readFileSync(new URL("../cypher/shakefix.cypher", import.meta.url), "utf8") });

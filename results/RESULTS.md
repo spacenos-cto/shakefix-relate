@@ -101,6 +101,20 @@ Corpus: 22 real fix commits that touched the demo's frontend. Query: the shake's
 | 0.736 | `3e7498db91` [frontend] Fix navigation and cart math (#2660) | pages/cart/index.tsx, components/CartItems/CartItems.tsx, components/CartItems/CartItems.styled.ts |
 | 0.723 | `60d18e40e8` [frontend] fix: handle undefined product images across multiple components (#3291) | components/CartItems/CartItem.tsx |
 
+## What one throwaway graph costs (`npm run bench`)
+
+Median of 25 runs on Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz, 12 threads, Node v24.14.0.
+
+| Step | Median | p95 |
+|---|---|---|
+| Open a fresh in-process graph + load the code layer + compute scope | 61.4 ms | 76.5 ms |
+| Gate one patch | 1.9 ms | 3.3 ms |
+| Export the graph to one file | 16.2 ms | 38 ms |
+| Close and delete | 1.7 ms | 3.3 ms |
+| **Whole lifecycle** | **84.1 ms** | 119.9 ms |
+
+Graph per shake: 428 nodes, 547 relationships, 74319 bytes as Cypher, 212992 bytes as a native .rl file. Engine: @relate/relate-wasm 1.5.0, 0 servers, 1 process. 26/26 file verdicts identical (CLI Relate v1.5.0, .rl store).
+
 ## Every Cypher statement run (count and time)
 
 | ms | rows | statement (first line) |

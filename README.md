@@ -20,6 +20,25 @@ Node 20+ and git. No database server, no API keys, no paid services. About 20 se
 
 **No install at all:** [open the browser view](https://spacenos-cto.github.io/shakefix-relate/web/) (GitHub Pages; Relate WASM recomputes everything in the tab, sessions load in a Web Worker).
 
+## Why Relate made this possible
+
+A server database can't be created and thrown away for every bug report, run inside a coding agent's process, and ship in a browser tab. Relate can, and here is what it costs (`npm run bench`, [bench.json](results/bench.json), median of 25 runs on the build PC):
+
+| Per bug report | Measured |
+|---|---|
+| **A whole graph per shake**: open a fresh in-process graph, load 428 nodes / 547 relationships of code, compute the scope | **61 ms** |
+| **Gate one agent patch** (one Cypher statement) | **1.9 ms** |
+| Export the shake's graph to one file / close and delete it | 16 ms / 1.7 ms |
+| **The whole lifecycle**, open to delete | **84 ms** |
+| Servers to run / network calls | **0 / 0** (one process; the engine is a 7 MB WASM module) |
+| Same Cypher on the native CLI and a single-file `.rl` store | **26/26** verdicts identical ([native.json](results/native.json)) |
+| Code + users in one query: which sessions drew the broken function | 1,450 found, 0 missed, **under a second** over 167,508 relationships |
+| Vector search + traversal in one statement | finds the real fix (#3521) that wrote the broken line |
+
+- **One graph per bug report** is the unit of work: built when the shake arrives, deleted when the case closes. Nothing shared, nothing to migrate, nothing left behind.
+- **The agent asks the graph itself** over MCP ([`src/mcp-server.mjs`](src/mcp-server.mjs)): the Cypher verdict decides, a person approves anything on HOLD.
+- **Same engine everywhere**: Node, the browser ([live](https://spacenos-cto.github.io/shakefix-relate/web/)), the Relate CLI. The shake logic is one portable module ([`src/core.mjs`](src/core.mjs)): JSON in, verdict and victim list out.
+
 ---
 
 ## The story in 4 lines

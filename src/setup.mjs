@@ -6,7 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const DEMO_DIR = path.resolve(".cache/otel-demo");
+// resolved from this file, so tools work from any working directory (e.g. an MCP server started by an agent)
+export const DEMO_DIR = fileURLToPath(new URL("../.cache/otel-demo", import.meta.url));
 export const DEMO_TAG = "3.1.0";
 export const DEMO_SHA = "dedc0178918e260823323b8d95005a8cb924b007";
 export const BUG_FILE = "src/frontend/components/CartItems/CartItem.tsx";

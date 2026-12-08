@@ -8,14 +8,15 @@
     "node": ">=20"
   },
   "scripts": {
-    "proof": "node src/proof.mjs && node src/report.mjs",
+    "proof": "node src/proof.mjs && node src/bench.mjs && node src/report.mjs",
     "view": "node src/serve.mjs",
     "gate": "node src/cli.mjs",
     "mcp": "node src/mcp-server.mjs",
     "setup": "node src/setup.mjs",
     "patches": "node src/make-patches.mjs",
     "precedents": "node src/precedent.mjs",
-    "native": "node src/native.mjs"
+    "native": "node src/native.mjs",
+    "bench": "node src/bench.mjs"
   },
   "dependencies": {
     "@relate/relate-wasm": "1.5.0",

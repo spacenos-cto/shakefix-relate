@@ -150,9 +150,16 @@ async function main() {
   // per-shake throwaway graph, built by the portable core
   engine("Building this shake's graph…");
   const core = createCore({ newGraph: () => new Graph(), queriesText: qText, codegraph: data.codegraph });
+  core.closeShake(core.openShake({ ...p, shakeId: "warmup" })); // first call pays WASM warm-up; measure the second
+  const tOpen = performance.now();
   const shake = core.openShake(p);
+  const openMs = performance.now() - tOpen;
   $("guards").innerHTML = `Guard tests: ${shake.guardTests.map(t => `<code>${esc(base(t))}</code>`).join(", ")}`;
+  const tGate = performance.now();
   const results = data.patches.map(pt => ({ ...pt, res: core.checkPatch(shake, pt.diff) }));
+  const gateMs = (performance.now() - tGate) / data.patches.length;
+  $("w1").textContent = `${Math.round(openMs)} ms`;
+  $("w2").textContent = `${gateMs < 10 ? gateMs.toFixed(1) : Math.round(gateMs)} ms`;
   const blocked = ["P07", "P05", "P11", "P04"].map(id => results.find(r => r.id === id).res.files.find(f => f.verdict === "BLOCK")).filter(Boolean)
     .map(f => ({ file: f.file, via: f.via ?? [] }));
   drawGraph(shake.scope, blocked);
