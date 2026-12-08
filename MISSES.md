@@ -22,6 +22,11 @@ Written so you don't have to find them.
 4. **The replay checks two files**: `CartItem.tsx` and `ProductPrice.tsx`. A patch that changes the number elsewhere (e.g. P05 in the data provider) is scored as "doesn't fix it" without running that code.
 5. **The Cypress regression test in the patches is not executed** (that would need the full shop running in Docker). Its pass/fail is replayed from the real expressions instead.
 
+## Relate is not the fastest engine here
+
+1. **SQLite answers every question identically and is faster at most of them**: per bug report 32 vs 62 ms (both WASM), the silent-victim query 27 vs 301 ms, loading 0.3 vs 8.4 s. Relate wins only the gate itself (1.8 vs 7.5 ms). Neither side was tuned. [README](README.md#could-an-embedded-sql-database-do-it-yes-and-faster-we-measured-it), [compare-sqlite.json](results/compare-sqlite.json).
+2. **Loading 4,000 sessions into Relate takes about 8 s** with our `UNWIND … MATCH` loader; we did not try a bulk import.
+
 ## The agent run
 
 1. **One run per side, and no BLOCK happened**; the agents were started from the build session, not headless Claude Code with MCP (the CLI was not logged in). Details: [agent-run/AGENT_RUN.md](agent-run/AGENT_RUN.md).

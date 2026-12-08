@@ -16,10 +16,14 @@
     "patches": "node src/make-patches.mjs",
     "precedents": "node src/precedent.mjs",
     "native": "node src/native.mjs",
-    "bench": "node src/bench.mjs"
+    "bench": "node src/bench.mjs",
+    "compare": "node --no-warnings src/compare-sqlite.mjs"
   },
   "dependencies": {
     "@relate/relate-wasm": "1.5.0",
     "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "sql.js": "^1.13.0"
   }
 }

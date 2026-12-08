@@ -115,6 +115,23 @@ Median of 25 runs on Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz, 12 threads, Node
 
 Graph per shake: 428 nodes, 547 relationships, 74319 bytes as Cypher, 212992 bytes as a native .rl file. Engine: @relate/relate-wasm 1.5.0, 0 servers, 1 process. 26/26 file verdicts identical (CLI Relate v1.5.0, .rl store).
 
+## Relate vs SQLite, same questions (`npm run compare`)
+
+Node v24.14.0; Relate 1.5.0 as WASM; SQLite 3.51.2 native (node:sqlite) and 3.49.1 as WASM (sql.js 1.13.0).
+
+Same answers: **yes, every check**: ✓ scope (files + other screens); ✓ guard tests; ✓ gate verdicts on 12 patches (12/12 identical); ✓ blocked-file explanation (5/5 same shortest-path length); ✓ silent-victim candidates (1573 vs 1573).
+
+| ms (median) | Relate (WASM) | SQLite (WASM) | SQLite (native) |
+|---|---|---|---|
+| Per bug report: open, load code layer, scope, gate 3 patches, close | 61.7 | 31.8 | 15.7 |
+| Gate one patch (with the shortest-path explanation) | 1.8 | 7.5 | 4 |
+| Silent-victim query | 301 | 26.6 | 13.5 |
+| Load code layer + 4,000 sessions | 8409 | 288 | 164 |
+
+Query code for the same questions: Cypher 62 lines; SQL 63 lines + 20 lines of schema. Counted as non-blank, non-comment lines. Cypher needs no schema; SQL needs table definitions and runs also_on once per scope file from JavaScript. Shortest path is one clause in Cypher (ANY SHORTEST) and 12 lines of recursive SQL.
+
+Not compared: Fix precedent: Relate does vector search + traversal in one Cypher statement; core SQLite has no vector index (it needs an extension such as sqlite-vec, not in sql.js by default).
+
 ## Every Cypher statement run (count and time)
 
 | ms | rows | statement (first line) |

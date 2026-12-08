@@ -94,6 +94,23 @@ ${(r.precedent.hits ?? []).map(h => `| ${h.score} | \`${h.sha}\` ${h.subject.rep
 
 ${benchMd}
 
+## Relate vs SQLite, same questions (\`npm run compare\`)
+
+${(() => {
+  if (!fs.existsSync("results/compare-sqlite.json")) return "Run `npm run compare`.";
+  const c = JSON.parse(fs.readFileSync("results/compare-sqlite.json", "utf8")), t = c.timingsMs, q = c.queryCodeLines;
+  const row = (name, k) => `| ${name} | ${t[k].relateWasm} | ${t[k].sqliteWasm} | ${t[k].sqliteNative} |`;
+  return [`${c.machine}.`, "",
+    `Same answers: **${c.sameAnswers.all ? "yes, every check" : "NO"}**: ${c.sameAnswers.sqliteWasm.map(x => `${x.same ? "✓" : "✗"} ${x.what}`).join("; ")}.`, "",
+    "| ms (median) | Relate (WASM) | SQLite (WASM) | SQLite (native) |", "|---|---|---|---|",
+    row("Per bug report: open, load code layer, scope, gate 3 patches, close", "perShakeLifecycle"),
+    row("Gate one patch (with the shortest-path explanation)", "gateOnePatch"),
+    row("Silent-victim query", "silentVictimQuery"),
+    row("Load code layer + 4,000 sessions", "storeLoad"), "",
+    `Query code for the same questions: Cypher ${q.cypher} lines; SQL ${q.sql} lines + ${q.sqlSchema} lines of schema. ${q.note}`, "",
+    `Not compared: ${c.notCompared.join(" ")}`].join("\n");
+})()}
+
 ## Every Cypher statement run (count and time)
 
 | ms | rows | statement (first line) |

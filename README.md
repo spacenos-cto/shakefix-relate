@@ -40,6 +40,24 @@ A server database can't be created and thrown away for every bug report, run ins
 - **The agent asks the graph itself** over MCP ([`src/mcp-server.mjs`](src/mcp-server.mjs)): the Cypher verdict decides, a person approves anything on HOLD.
 - **Same engine everywhere**: Node, the browser ([live](https://spacenos-cto.github.io/shakefix-relate/web/)), the Relate CLI. The shake logic is one portable module ([`src/core.mjs`](src/core.mjs)): JSON in, verdict and victim list out.
 
+### Could an embedded SQL database do it? Yes, and faster. We measured it.
+
+We rewrote the same questions in SQLite ([`sql/shakefix.sql`](sql/shakefix.sql), recursive SQL) and ran both on identical data (`npm run compare`, [compare-sqlite.json](results/compare-sqlite.json)). **Every answer matched**: scope, guard tests, all 12 gate verdicts, the blocked-file paths and all 1,573 victim candidates.
+
+| ms, median | Relate (WASM) | SQLite (WASM) | SQLite (native) |
+|---|---|---|---|
+| Per bug report: open, load code, scope, gate 3 patches, close | 62 | **32** | 16 |
+| Gate one patch, with the "why blocked" path | **1.8** | 7.5 | 4.0 |
+| Silent-victim query over 4,000 sessions | 301 | **27** | 14 |
+| Load code + 4,000 sessions | 8,409 | **288** | 164 |
+
+**So Relate is not the fastest engine for this; SQLite is quicker at bulk loads and big scans.** Neither side was tuned (our Relate loader uses one `UNWIND … MATCH` per batch; a bulk import was not tried). Relate's case here is fit, not speed:
+
+- **Paths are the language.** "What may this fix touch" and "why is this blocked" are `-[:RENDERS]->*` and `ANY SHORTEST` in Cypher. In SQL the shortest-path explanation alone is 12 lines of recursive CTE, and the first version we wrote had a cycle-check bug that cut a real path.
+- **No schema.** The Cypher needs none; the SQL needs 20 lines of table definitions before the first question.
+- **Vectors and paths in one statement.** The fix-precedent search (vector index + traversal) has no core-SQLite equivalent without an extension.
+- **Built for agents.** An agent skill, MCP access and the same Cypher on disk (`.rl`) and in the browser.
+
 ---
 
 ## The story in 4 lines

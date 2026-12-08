@@ -1,0 +1,87 @@
+{
+  "machine": "Node v24.14.0; Relate 1.5.0 as WASM; SQLite 3.51.2 native (node:sqlite) and 3.49.1 as WASM (sql.js 1.13.0)",
+  "sameAnswers": {
+    "sqliteNative": [
+      {
+        "what": "scope (files + other screens)",
+        "same": true
+      },
+      {
+        "what": "guard tests",
+        "same": true
+      },
+      {
+        "what": "gate verdicts on 12 patches (12/12 identical)",
+        "same": true
+      },
+      {
+        "what": "blocked-file explanation (5/5 same shortest-path length)",
+        "same": true
+      },
+      {
+        "what": "silent-victim candidates (1573 vs 1573)",
+        "same": true
+      }
+    ],
+    "sqliteWasm": [
+      {
+        "what": "scope (files + other screens)",
+        "same": true
+      },
+      {
+        "what": "guard tests",
+        "same": true
+      },
+      {
+        "what": "gate verdicts on 12 patches (12/12 identical)",
+        "same": true
+      },
+      {
+        "what": "blocked-file explanation (5/5 same shortest-path length)",
+        "same": true
+      },
+      {
+        "what": "silent-victim candidates (1573 vs 1573)",
+        "same": true
+      }
+    ],
+    "all": true
+  },
+  "timingsMs": {
+    "perShakeLifecycle": {
+      "relateWasm": 61.7,
+      "sqliteWasm": 31.8,
+      "sqliteNative": 15.7
+    },
+    "gateOnePatch": {
+      "relateWasm": 1.8,
+      "sqliteWasm": 7.5,
+      "sqliteNative": 4
+    },
+    "silentVictimQuery": {
+      "relateWasm": 301,
+      "sqliteWasm": 26.6,
+      "sqliteNative": 13.5
+    },
+    "storeLoad": {
+      "relateWasm": 8409,
+      "sqliteWasm": 288,
+      "sqliteNative": 164
+    }
+  },
+  "timingNotes": {
+    "perShakeLifecycle": "open in-memory DB + load code layer + scope + gate 3 patches + close, median of 25",
+    "gateOnePatch": "includes the shortest-path explanation for blocked files",
+    "silentVictimQuery": "median of 7; 4,000 sessions, 41,611 steps",
+    "storeLoad": "code layer + all sessions, once"
+  },
+  "queryCodeLines": {
+    "cypher": 62,
+    "sql": 63,
+    "sqlSchema": 20,
+    "note": "Counted as non-blank, non-comment lines. Cypher needs no schema; SQL needs table definitions and runs also_on once per scope file from JavaScript. Shortest path is one clause in Cypher (ANY SHORTEST) and 12 lines of recursive SQL."
+  },
+  "notCompared": [
+    "Fix precedent: Relate does vector search + traversal in one Cypher statement; core SQLite has no vector index (it needs an extension such as sqlite-vec, not in sql.js by default)."
+  ]
+}
