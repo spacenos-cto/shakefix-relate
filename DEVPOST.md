@@ -1,10 +1,16 @@
 # Devpost submission text (paste into the form)
 
-## Name
-ShakeFix + Relate: one shake, the graph decides
+## Project name
+ShakeFix + Relate
 
-## Tagline (≤ 200 chars)
-A user shakes their phone at a wrong price. An AI writes the fix; a Relate graph decides what it may touch and finds everyone else who saw it and never said a word.
+## Tagline
+One shake. The graph decides.
+
+## Elevator pitch (Devpost limit 200 characters; this is 175)
+A user shakes their phone at a wrong price. A throwaway Relate graph decides what the AI fix may touch, then finds everyone who saw it and said nothing: 1,450 found, 0 missed.
+
+## Image gallery (upload in this order; the first is the cover)
+Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG): 01-1450-silent-victims, 02-phone-shake-wrong-price, 03-one-token-bug, 04-scope-graph, 05-gate-holds-p03, 06-harmful-fixes-4-vs-0, 07-found-vs-truth, 08-victim-notice, 09-fix-precedent-3521, 10-end-card.
 
 ## About the project
 
@@ -31,7 +37,7 @@ Real human fixes often reach beyond the path the user saw (data providers, multi
 Running the silent-victim store natively in `.rl` files, Relate's own MCP server, and wiring the gate into ShakeFix's GitLab flow.
 
 ## Built with
-relate, cypher, webassembly, node.js, typescript, javascript, mcp, opentelemetry
+relate, neo4j, cypher, webassembly, javascript, node.js, typescript, opentelemetry, mcp, github-pages
 
 ## Relate features used
 - `@relate/relate-wasm` 1.5.0: the same embedded engine in Node and in the browser, in-process, no server
@@ -48,6 +54,7 @@ relate, cypher, webassembly, node.js, typescript, javascript, mcp, opentelemetry
 
 ## AI tools used
 - Claude Code: coding assistant during development; it also wrote the 12 candidate patches the gate is tested on (disclosed in MISSES.md)
+- ElevenLabs (voice "Ryan", eleven_v4): the demo video's voiceover
 - No AI model runs inside the product: every verdict and every victim comes from Cypher; embeddings are local character trigrams
 
 ## Prior work disclosure
