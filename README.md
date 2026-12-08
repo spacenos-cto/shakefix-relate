@@ -18,6 +18,8 @@ npm ci; npm run proof
 
 Node 20+ and git. No database server, no API keys, no paid services. About 1 minute. Then `npm run view` shows it all recomputed in your browser by Relate WASM.
 
+**No install at all:** [open the browser view](https://spacenos-cto.github.io/shakefix-relate/web/) (GitHub Pages; Relate WASM recomputes everything in the tab, about a minute).
+
 ---
 
 ## The story in 4 lines

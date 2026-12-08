@@ -54,6 +54,6 @@ relate, cypher, webassembly, node.js, typescript, javascript, mcp, opentelemetry
 ShakeFix's base (shake SDK, GitLab agents, Second Opinion) was built before 11 Nov 2026 for GitLab's "Life After Code" hackathon. **None of that code is in this repository.** Everything here (code graph, per-shake scope gate, silent-victim search, precedent search, browser view, MCP server) is new work started on 8 Dec 2026. ShakeFix's measured shake-to-fix time (24 min 51 s) is quoted from that project, not re-run.
 
 ## Links
-- Repo: https://github.com/<you>/shakefix-relate (topic: `relate`)
+- Repo: https://github.com/spacenos-cto/shakefix-relate (topic: `relate`)
 - Video: <YouTube link>
-- Try in browser: https://<you>.github.io/shakefix-relate/web/
+- Try in browser: https://spacenos-cto.github.io/shakefix-relate/web/
