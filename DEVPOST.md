@@ -10,7 +10,22 @@ One shake. The graph decides.
 A user shakes their phone at a wrong price. A throwaway Relate graph decides what the AI fix may touch, then finds everyone who saw it and said nothing: 1,450 found, 0 missed.
 
 ## Image gallery (upload in this order; the first is the cover)
-Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG): 01-1450-silent-victims, 02-phone-shake-wrong-price, 03-one-token-bug, 04-scope-graph, 05-gate-holds-p03, 06-harmful-fixes-4-vs-0, 07-found-vs-truth, 08-victim-notice, 09-fix-precedent-3521, 10-end-card.
+Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG). File → caption:
+
+| File | Caption |
+|---|---|
+| 01-1450-silent-victims | One shake. 1,450 silent victims found. Zero missed. |
+| 02-phone-shake-wrong-price | Her cart says $350.95. The price is $349.95. She shakes. |
+| 03-one-token-bug | One token of real code: floor became ceiling. |
+| 04-scope-graph | The shake becomes a graph: the only path a fix may touch. |
+| 05-gate-holds-p03 | Passes its own test, breaks 3 other screens. Held for a human. |
+| 06-harmful-fixes-4-vs-0 | No gate: 4 harmful fixes ship. With the graph: 0. |
+| 07-real-agent-hold-vs-allow | A real agent, same ticket. Alone: HOLD. With the graph: ALLOW, first check. |
+| 08-why-relate-78ms | Why Relate: a whole graph per bug report in 78 ms. No server. |
+| 09-found-vs-truth | Log search: 805 false alarms. The graph: 0 false, 0 missed. |
+| 10-victim-notice | Every silent victim gets told: what they saw and the right price. |
+| 11-fix-precedent-3521 | It even finds the real commit that wrote the broken line. |
+| 12-end-card | ShakeFix + Relate. One shake. The graph decides. |
 
 ## About the project
 
