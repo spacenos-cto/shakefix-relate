@@ -75,6 +75,7 @@ for (const c of CANDIDATES) {
 for (const r of rows) console.log(`  ${r.id}  native ${r.native.join(",").padEnd(18)} wasm ${r.wasm.join(",").padEnd(18)} ${r.match ? "same" : "DIFFERENT"}`);
 console.log(`Native CLI vs WASM: ${same}/${total} file verdicts identical across ${rows.length} patches.`);
 fs.writeFileSync("results/native.json", JSON.stringify({ relate: run(["-version"]).split("\n")[0], rlBytes: fs.statSync(rl).size, nodes, rels, same, total, rows }, null, 2) + "\n");
-fs.rmSync(rl); // the case is closed: the .rl file goes too
-console.log(`Case closed: ${path.relative(".", rl)} deleted. Results in results/native.json`);
+fs.copyFileSync(rl, "results/shake-1.rl"); // archived copy for judges: open with `relate -d results/shake-1.rl`
+fs.rmSync(rl); // the case is closed: the working .rl file goes too
+console.log(`Case closed: ${path.relative(".", rl)} deleted. Archived store: results/shake-1.rl. Results in results/native.json`);
 process.exit(same === total ? 0 : 1);

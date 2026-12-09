@@ -1,6 +1,12 @@
 # ShakeFix + Relate: one shake, the graph decides
 
-**A user shakes their phone because a price looks wrong. An AI agent writes the fix. A Relate graph decides what that fix may touch, and finds everyone else who saw the same wrong price and never said a word.**
+One shake on a phone becomes a throwaway Relate graph that decides what an AI-written fix may touch, and finds everyone else who saw the bug.
+
+## Use case
+
+A user shakes their phone because a price (or a dose) looks wrong. An AI agent writes the fix in minutes, and nobody checks whether that fix also rewired three other screens. Nobody looks for the hundreds of other users who saw the same wrong number and said nothing.
+
+The relationships that matter: **which screen the user saw → which files and functions draw it → which other screens share those files → which tests guard them → which sessions ran which build and saw that screen.** That chain answers three questions: what may the fix touch, who else saw the bug, and has this been fixed before.
 
 Tested on a real open-source shop, the [OpenTelemetry Astronomy Shop](https://github.com/open-telemetry/opentelemetry-demo) (tag 3.1.0), with one real one-token bug injected into its cart code:
 
@@ -13,24 +19,40 @@ Tested on a real open-source shop, the [OpenTelemetry Astronomy Shop](https://gi
 | **A real agent, with vs without the graph** | same ticket, both fixed the bug. Alone: an extra unrequested change and no test → **HOLD**. With the graph: read its scope, declined the shared file, added a test → **ALLOW on the first check** ([agent-run](agent-run/AGENT_RUN.md)) |
 | **Fix precedent** | top match among 22 real past fixes is [#3521](https://github.com/open-telemetry/opentelemetry-demo/pull/3521), the commit that wrote the very line that broke |
 
-```powershell
-npm ci; npm run proof
-```
-
-Node 20+ and git. No database server, no API keys, no paid services. About 20 seconds. Then `npm run view` shows it all recomputed in your browser by Relate WASM.
-
-**No install at all:** [the live site](https://spacenos-cto.github.io/shakefix-relate/web/) (story, judge tour, live dashboard), [run it on your repo](https://spacenos-cto.github.io/shakefix-relate/web/use.html), the [triage queue](https://spacenos-cto.github.io/shakefix-relate/web/triage.html) and the [Case #1 walkthrough](https://spacenos-cto.github.io/shakefix-relate/web/case.html). Relate WASM recomputes everything in the tab, and sessions load in a Web Worker.
-
 ## How it uses Relate
 
-| | |
-|---|---|
-| **Relate mode** | **In memory.** One fresh in-memory Relate graph per bug report (`@relate/relate-wasm` 1.5.0, in-process, no server) |
-| **Why this mode** | A shake is a short-lived case: build the graph, answer scope / gate / victims / precedent, export, delete. 78 ms end to end, nothing to provision or clean up |
-| **Persistent store in this repo** | [`results/shake-1.graph.cypher`](results/shake-1.graph.cypher): the saved graph for Case #1 (428 nodes, 547 relationships) |
-| **Same graph on disk** | `npm run native` loads it into a single-file `.rl` store with the official Relate CLI and runs the gate Cypher there: 26/26 verdicts identical |
-| **All the Cypher** | [`cypher/shakefix.cypher`](cypher/shakefix.cypher): every decision is one statement |
-| **See the graph** | `npm run view` (local) or the [live site](https://spacenos-cto.github.io/shakefix-relate/web/case.html), which rebuilds it in your browser with Relate WASM |
+- **Mode: in memory.** Every bug report (a "shake") gets its own fresh in-memory Relate graph, using `@relate/relate-wasm` 1.5.0 in-process, with no server. The same code runs in Node, in the browser, in CI and inside the coding agent (MCP).
+- **Why this mode:** a shake is a short-lived case: build the graph, answer scope / gate / victims / precedent, export it, delete it. 78 ms end to end, nothing to provision, nothing left behind. When the case closes, the graph is saved to a single-file `.rl` store so it can be inspected later.
+- **What the graph models:** two layers joined in Cypher.
+  - **Code:** `(:Screen)-[:ENTRY]->(:File)-[:RENDERS]->(:File)-[:EMITS]->(:Element)`, `(:Symbol)-[:IN]->(:File)`, `(:Test)-[:VISITS]->(:Screen)`, `(:File)-[:CALLS_API]->(:ApiRoute)`
+  - **Users:** `(:Session)-[:RAN]->(:Build)-[:CHANGED]->(:Symbol)`, `(:Session)-[:STEP]->(:Step)-[:ON]->(:Screen)`
+  - **The case:** `(:Shake)-[:SAW]->(:Screen)`, `(:Shake)-[:IN_SCOPE]->(:File)`, `(:Shake)-[:GUARDED_BY]->(:Test)`
+  - Every decision is one statement in [`cypher/shakefix.cypher`](cypher/shakefix.cypher) (quantified paths, `ANY SHORTEST`, `COLLECT {}`, vector search plus traversal). Full model in [section 1](#1-relate-and-connected-context-30).
+
+## Setup and run
+
+Prerequisites: Node 20+ and git. No database server, no API keys, no paid services.
+
+```powershell
+git clone https://github.com/spacenos-cto/shakefix-relate; cd shakefix-relate
+npm ci
+npm run proof     # first result in about 30 s: scope, 12 gate verdicts, 1,450 silent victims, precedent
+npm run view      # http://localhost:8787/web/ : the same graphs recomputed in your browser by Relate WASM
+npm run native    # optional: same graph in a single-file .rl store on the official Relate CLI (downloads v1.5.0, checks SHA-256)
+```
+
+**No install at all:** [the live site](https://spacenos-cto.github.io/shakefix-relate/web/) (story, judge tour, live dashboard), [run it on your repo](https://spacenos-cto.github.io/shakefix-relate/web/use.html), the [triage queue](https://spacenos-cto.github.io/shakefix-relate/web/triage.html) and the [Case #1 walkthrough](https://spacenos-cto.github.io/shakefix-relate/web/case.html).
+
+## Where the data lives
+
+- **Persistent Relate store:** [`results/shake-1.rl`](results/shake-1.rl): the single-file Relate store for Case #1 (428 nodes, 547 relationships). Inspect it with the Relate CLI:
+  ```powershell
+  relate -d results/shake-1.rl --read-only -c "MATCH (s:Shake)-[:IN_SCOPE]->(f:File) RETURN f.path"
+  ```
+  No `relate` on your PATH? `npm run native` downloads the official v1.5.0 binary to `.cache/bin/`.
+- **The same graph as Cypher text:** [`results/shake-1.graph.cypher`](results/shake-1.graph.cypher) (readable in any editor; `npm run native` rebuilds the `.rl` from it).
+- **Inputs:** the shop is cloned at run time (tag 3.1.0) and read into the code graph; past fixes in [`data/precedents.json`](data/precedents.json); the bug and the 12 agent patches in [`fixtures/`](fixtures/).
+- **Results:** [`results/`](results/) (`results.json`, `RESULTS.md`, `native.json`).
 
 ## Use it on your own repo (2 minutes): [docs/USE.md](docs/USE.md)
 
