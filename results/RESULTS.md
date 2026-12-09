@@ -107,11 +107,11 @@ Median of 25 runs on Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz, 12 threads, Node
 
 | Step | Median | p95 |
 |---|---|---|
-| Open a fresh in-process graph + load the code layer + compute scope | 53.1 ms | 77.6 ms |
-| Gate one patch | 1.5 ms | 2.1 ms |
-| Export the graph to one file | 14.8 ms | 17.7 ms |
-| Close and delete | 1.4 ms | 2 ms |
-| **Whole lifecycle** | **74.4 ms** | 103.4 ms |
+| Open a fresh in-process graph + load the code layer + compute scope | 55.6 ms | 82.8 ms |
+| Gate one patch | 1.6 ms | 3.6 ms |
+| Export the graph to one file | 15.9 ms | 24.6 ms |
+| Close and delete | 1.6 ms | 2.7 ms |
+| **Whole lifecycle** | **78.2 ms** | 117.7 ms |
 
 Graph per shake: 428 nodes, 547 relationships, 74319 bytes as Cypher, 212992 bytes as a native .rl file. Engine: @relate/relate-wasm 1.5.0, 0 servers, 1 process. 26/26 file verdicts identical (CLI Relate v1.5.0, .rl store).
 
