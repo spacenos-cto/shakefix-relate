@@ -21,6 +21,17 @@ Node 20+ and git. No database server, no API keys, no paid services. About 20 se
 
 **No install at all:** [the live site](https://spacenos-cto.github.io/shakefix-relate/web/) (story, judge tour, live dashboard), [run it on your repo](https://spacenos-cto.github.io/shakefix-relate/web/use.html), the [triage queue](https://spacenos-cto.github.io/shakefix-relate/web/triage.html) and the [Case #1 walkthrough](https://spacenos-cto.github.io/shakefix-relate/web/case.html). Relate WASM recomputes everything in the tab, and sessions load in a Web Worker.
 
+## How it uses Relate
+
+| | |
+|---|---|
+| **Relate mode** | **In memory.** One fresh in-memory Relate graph per bug report (`@relate/relate-wasm` 1.5.0, in-process, no server) |
+| **Why this mode** | A shake is a short-lived case: build the graph, answer scope / gate / victims / precedent, export, delete. 78 ms end to end, nothing to provision or clean up |
+| **Persistent store in this repo** | [`results/shake-1.graph.cypher`](results/shake-1.graph.cypher): the saved graph for Case #1 (428 nodes, 547 relationships) |
+| **Same graph on disk** | `npm run native` loads it into a single-file `.rl` store with the official Relate CLI and runs the gate Cypher there: 26/26 verdicts identical |
+| **All the Cypher** | [`cypher/shakefix.cypher`](cypher/shakefix.cypher): every decision is one statement |
+| **See the graph** | `npm run view` (local) or the [live site](https://spacenos-cto.github.io/shakefix-relate/web/case.html), which rebuilds it in your browser with Relate WASM |
+
 ## Use it on your own repo (2 minutes): [docs/USE.md](docs/USE.md)
 
 This isn't only a demo. The same Relate graph runs on any Next.js or React TypeScript app.
