@@ -4,7 +4,7 @@ author: spacenos-cto
 branding: { icon: shield, color: blue }
 inputs:
   base:
-    description: Git ref to compare against (default: the PR's base commit). Check out with fetch-depth 0.
+    description: "Git ref to compare against (default: the PR's base commit). Check out with fetch-depth 0."
     required: false
   shake:
     description: 'The bug this PR fixes, if not in the PR description: "<route> <Component or file> [element]", e.g. "/cart CartItem".'
