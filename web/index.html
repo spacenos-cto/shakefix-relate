@@ -135,15 +135,40 @@
   @media (max-width: 1050px) { .hero, .prod, .dgrid { grid-template-columns: 1fr; } .story, .uses, .three { grid-template-columns: 1fr 1fr; } .kpis { grid-template-columns: repeat(3, 1fr); } .relate { grid-template-columns: repeat(3, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); } h1 { font-size: 42px; } }
   @media (max-width: 620px) { .wrap { padding: 0 16px; } .tabs { display: none; } .engine span { display: none; } .story, .uses, .three, .relate { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr 1fr; } .stage { transform: scale(.85); transform-origin: left top; } }
 </style>
+<link rel="stylesheet" href="site.css">
+<style>
+  .tour { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .tour a { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; color: var(--ink); box-shadow: var(--shadow); transition: transform .12s ease, border-color .12s ease; }
+  .tour a:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+  .tour .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+  .tour .t { font-weight: 800; font-size: 15.5px; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; }
+  .tour .d { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .tour .k { font: 700 11px var(--mono); color: var(--accent); letter-spacing: .04em; }
+  .tour-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .tour-h b { font-size: 15px; } .tour-h span { color: var(--muted); font-size: 13px; }
+  .beat .no { display: flex; align-items: center; gap: 8px; }
+  .beat .no .i { color: var(--accent); }
+  .teaser { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+  .teaser .l { padding: 28px; } .teaser .l h2 { margin-bottom: 10px; }
+  .teaser .term2 { background: #0d1321; color: #cfd8e6; padding: 24px 26px; font: 13px/1.7 var(--mono); white-space: pre; overflow-x: auto; }
+  .teaser .term2 .p { color: #6d97ff; } .teaser .term2 .c { color: #7d8aa0; } .teaser .term2 .ok { color: #4cc38a; } .teaser .term2 .x { color: #ff7a66; } .teaser .term2 .w { color: #f0b44c; }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 22px; }
+  .mode { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface-2); }
+  .mode .t { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; } .mode .t .i { color: var(--accent); }
+  .mode .d { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  footer .wrap { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 1050px) { .tour { grid-template-columns: 1fr 1fr; } .teaser { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { .tour, .modes { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</div>
-    <nav class="tabs"><a class="on" href="./">Home</a><a href="triage.html">Triage</a><a href="case.html">Case #1</a><a href="#use">Use it</a></nav>
+    <a class="brand" href="./" style="text-decoration:none"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</a>
+    <nav class="tabs"><a class="on" href="./"><svg class="i"><use href="icons.svg#home"/></svg>Home</a><a href="triage.html"><svg class="i"><use href="icons.svg#list"/></svg>Triage</a><a href="case.html"><svg class="i"><use href="icons.svg#case"/></svg>Case #1</a><a href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>Run on your repo</a></nav>
     <div class="spacer"></div>
     <div class="engine"><span class="dot" id="dot"></span><span id="engine">Starting Relate WASM…</span></div>
-    <a class="gh" href="https://github.com/spacenos-cto/shakefix-relate">GitHub</a>
+    <a class="ghbtn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg><span>GitHub</span></a>
   </div>
 </header>
 
@@ -151,14 +176,14 @@
   <!-- 1. the story -->
   <div class="hero">
     <div>
-      <div class="eyebrow">Open source · runs on Relate, the embedded graph database</div>
+      <div class="eyebrow" style="display:flex;align-items:center;gap:8px"><svg class="i sm"><use href="icons.svg#graph"/></svg>Open source · runs on Relate, the embedded graph database</div>
       <h1>One shake.<br>The graph decides.</h1>
       <p class="lede">Margaret is 78. Her pharmacy app says her thyroid pill is <b>50 mg</b>. The bottle says <b>50 mcg</b>, a thousand times less. She won't file a bug report. She shakes her phone.</p>
       <p class="lede" style="font-size:16px;color:var(--muted)">ShakeFix turns that shake into an AI fix. Relate adds the part that was missing: a graph that knows what she saw, what code drew it, what a fix may touch, and <b style="color:var(--ink)">who else saw the same wrong number and said nothing</b>.</p>
       <div class="cta">
-        <a class="btn p" href="#dashboard">See the live dashboard</a>
-        <a class="btn" href="#use">Run it on your repo</a>
-        <a class="btn" href="case.html">Walk through Case #1</a>
+        <a class="btn p" href="#dashboard"><svg class="i"><use href="icons.svg#dashboard"/></svg>See the live dashboard<svg class="i arrow"><use href="icons.svg#arrow"/></svg></a>
+        <a class="btn" href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>Run it on your repo</a>
+        <a class="btn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg>GitHub</a>
       </div>
     </div>
     <div class="stage" aria-label="Illustration: a phone showing 50 mg next to a bottle labelled 50 mcg">
@@ -173,12 +198,22 @@
     </div>
   </div>
 
-  <section>
+  <section style="margin-top:44px">
+    <div class="tour-h"><b>Judging? A 3-minute tour</b><span>everything below is computed live by Relate, in your browser</span></div>
+    <div class="tour">
+      <a href="#story"><div class="ico"><svg class="i lg"><use href="icons.svg#phone"/></svg></div><div><div class="k">1 · 30 S</div><div class="t">The story</div><div class="d">One shake, four steps, the numbers</div></div></a>
+      <a href="#dashboard"><div class="ico"><svg class="i lg"><use href="icons.svg#dashboard"/></svg></div><div><div class="k">2 · 60 S</div><div class="t">Live dashboard</div><div class="d">11 cases, 11 Relate graphs, gated now</div></div></a>
+      <a href="case.html"><div class="ico"><svg class="i lg"><use href="icons.svg#case"/></svg></div><div><div class="k">3 · 60 S</div><div class="t">Case #1 up close</div><div class="d">Scope graph, the gate, 1,450 victims</div></div></a>
+      <a href="use.html"><div class="ico"><svg class="i lg"><use href="icons.svg#terminal"/></svg></div><div><div class="k">4 · 30 S</div><div class="t">Run it on your repo</div><div class="d">CLI, GitHub Action, MCP for agents</div></div></a>
+    </div>
+  </section>
+
+  <section id="story">
     <div class="story">
-      <div class="beat"><div class="no">01 · SHAKE</div><h3>She shakes. That's the bug report.</h3><p>Screen, element, build and session come with it. No form, no words needed.</p></div>
-      <div class="beat"><div class="no">02 · GRAPH</div><h3>A throwaway graph, just for this shake</h3><p>Screen → component → files → functions → tests, built by Relate in milliseconds, deleted when the case closes.</p><div class="big" id="b2">78 ms</div></div>
-      <div class="beat"><div class="no">03 · GATE</div><h3>The AI proposes. The graph decides.</h3><p>Ship it, wait for a person, or send it back. One Cypher statement per fix, with the path that justifies it.</p><div class="big"><span id="b3">0</span> <span style="font-size:15px;color:var(--muted);font-weight:600">harmful fixes shipped (4 without it)</span></div></div>
-      <div class="beat"><div class="no">04 · VICTIMS</div><h3>Everyone else who saw it gets told</h3><p>Code layer joined to sessions: who drew the broken function, in the broken build.</p><div class="big"><span id="b4">1,450</span> <span style="font-size:15px;color:var(--muted);font-weight:600">found, 0 missed</span></div></div>
+      <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#phone"/></svg>01 · SHAKE</div><h3>She shakes. That's the bug report.</h3><p>Screen, element, build and session come with it. No form, no words needed.</p></div>
+      <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#graph"/></svg>02 · GRAPH</div><h3>A throwaway graph, just for this shake</h3><p>Screen → component → files → functions → tests, built by Relate in milliseconds, deleted when the case closes.</p><div class="big" id="b2">78 ms</div></div>
+      <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#shield"/></svg>03 · GATE</div><h3>The AI proposes. The graph decides.</h3><p>Ship it, wait for a person, or send it back. One Cypher statement per fix, with the path that justifies it.</p><div class="big"><span id="b3">0</span> <span style="font-size:15px;color:var(--muted);font-weight:600">harmful fixes shipped</span><div style="font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0">4 would ship with no gate</div></div></div>
+      <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#users"/></svg>04 · VICTIMS</div><h3>Everyone else who saw it gets told</h3><p>Code layer joined to sessions: who drew the broken function, in the broken build.</p><div class="big"><span id="b4">1,450</span> <span style="font-size:15px;color:var(--muted);font-weight:600">found, 0 missed</span></div></div>
     </div>
     <p class="fine">We can't publish patient data or real health-app code, so we proved the machinery on the most-used open-source demo app, the OpenTelemetry Astronomy Shop, with the same kind of one-token bug (a cart line shows $350.95 for a $349.95 telescope). Sessions are simulated from the shop's own load model; ground truth replays the real code on every one.</p>
   </section>
@@ -189,7 +224,7 @@
     <h2>Every shake is a case. Every case gets its own graph.</h2>
     <p class="sub2">Our measured case plus the 10 real fixes from the shop's git history, each replayed as a shake. Every verdict below comes from a fresh Relate graph opened and gated in your browser, not from a saved file.</p>
     <div class="dash">
-      <div class="dash-h"><div><b>Triage</b> <span class="s" id="dsub">opening graphs…</span></div><a href="triage.html" style="font-weight:600;font-size:14px">Open the full queue →</a></div>
+      <div class="dash-h"><div><b>Triage</b> <span class="s" id="dsub">opening graphs…</span></div><a class="ghbtn" href="triage.html"><svg class="i"><use href="icons.svg#list"/></svg><span>Open the full queue</span><svg class="i sm"><use href="icons.svg#arrow"/></svg></a></div>
       <div class="kpis">
         <div class="kpi"><div class="k">Open cases</div><div class="v skel" id="k0">00</div><div class="s">one graph each</div></div>
         <div class="kpi allow"><div class="k"><span class="pill ALLOW">ALLOW</span></div><div class="v skel" id="k1">0</div><div class="s">ready to ship</div></div>
@@ -225,48 +260,30 @@
 
   <!-- 4. the product -->
   <section id="use">
-    <div class="eyebrow">Use it on your own repo today</div>
-    <h2>A scope gate for AI-written fixes. Your app, your CI, your agent.</h2>
-    <p class="sub2">Point it at any Next.js or React TypeScript app. It builds a Relate graph of your screens, components, functions and tests in well under a second, then answers one question at a time. No server, no account, no AI model, nothing leaves your machine. On the Astronomy Shop the generic scanner reproduces every published answer of our hand-tuned graph: <b id="parity">43/43</b>.</p>
-    <div class="prod">
-<div class="term"><span class="c"># 1. what the graph sees in your app</span>
+    <div class="teaser">
+      <div class="l">
+        <div class="eyebrow" style="display:flex;align-items:center;gap:8px"><svg class="i sm"><use href="icons.svg#terminal"/></svg>Not just a demo</div>
+        <h2>Run it on your own repo today</h2>
+        <p class="sub2" style="margin:0">The same Relate graph runs on any Next.js or React TypeScript app. It reproduces all 43 of our hand-tuned shop answers, and we tested it on a second real app it was never tuned for.</p>
+        <div class="modes">
+          <div class="mode"><div class="t"><svg class="i"><use href="icons.svg#terminal"/></svg>Terminal</div><div class="d">scan · scope · gate · check</div></div>
+          <div class="mode"><div class="t"><svg class="i"><use href="icons.svg#pr"/></svg>GitHub Action</div><div class="d">a verdict on every PR</div></div>
+          <div class="mode"><div class="t"><svg class="i"><use href="icons.svg#bot"/></svg>MCP</div><div class="d">your coding agent checks itself</div></div>
+        </div>
+        <div class="cta"><a class="btn p" href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>See how it works<svg class="i arrow"><use href="icons.svg#arrow"/></svg></a><a class="btn" href="https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md"><svg class="i"><use href="icons.svg#book"/></svg>2-minute guide</a></div>
+      </div>
+<div class="term2"><span class="c"># from your repo's root folder</span>
 <span class="p">$</span> npx github:spacenos-cto/shakefix-relate scan
-ShakeFix scanned src/frontend in 206 ms → Relate graph:
-  89 File, 593 Symbol, 4 Screen, 22 Element, 4 Test …
-Shared components (a fix here reaches &gt;1 screen): 14
-  components/ProductPrice/ProductPrice.tsx   4 screens
+ShakeFix scanned src/frontend in 206 ms
+Shared components: 14 → HOLD for a person
 
-<span class="c"># 2. a bug on /cart in CartItem: what may a fix touch?</span>
-<span class="p">$</span> npx github:spacenos-cto/shakefix-relate scope \
-    --screen /cart --component CartItem
-  <span class="ok">ALLOW</span>  components/CartItems/CartItem.tsx
-  <span class="ok">ALLOW</span>  pages/cart/index.tsx  …  everything else: <span class="x">BLOCK</span></div>
-<div class="term"><span class="c"># 3. gate the agent's fix before it ships</span>
 <span class="p">$</span> npx github:spacenos-cto/shakefix-relate gate \
-    --screen /cart --component CartItem --base origin/main
-VERDICT: <span class="x">BLOCK</span>
-  <span class="x">BLOCK</span>  providers/Cart.provider.tsx  [CartProvider]
-         not on the path from the screen the user saw
-  <span class="ok">ALLOW</span>  cypress/e2e/CartLinePrice.cy.ts  new regression test
-
-<span class="c"># 4. blast radius of any branch, no bug report needed</span>
-<span class="p">$</span> npx github:spacenos-cto/shakefix-relate check --base origin/main
-This change reaches 4 screens
-  components/ProductPrice/ProductPrice.tsx
-      → /, /product/[productId], /cart, /cart/checkout/…
-Tests covering them: Home, ProductDetail, Checkout</div>
-    </div>
-    <div class="uses">
-      <div class="use"><div class="h">In CI: GitHub Action</div><p>Every PR gets a blast-radius comment. Add <code>ShakeFix: /cart CartItem</code> to the description and it gates the fix: BLOCK fails the check, HOLD waits for the <code>shakefix-approved</code> label.</p>
-<pre>- uses: actions/checkout@v4
-  with: { fetch-depth: 0 }
-- uses: spacenos-cto/shakefix-relate@main</pre></div>
-      <div class="use"><div class="h">In your coding agent: MCP</div><p>Claude Code, Cursor or any MCP client asks for its scope first and checks its own patch, so it stays on the bug.</p>
-<pre>claude mcp add shakefix -- npx   github:spacenos-cto/shakefix-relate mcp</pre></div>
-      <div class="use"><div class="h">Your rules: shakefix.json</div><p>List the paths that always need a person, whatever the graph says. Dosing, payments, auth, privacy.</p>
-<pre>{ "protected": ["src/**/dosing/**",
-                "src/**/payments/**"],
-  "ignore": ["storybook"] }</pre></div>
+    --screen /cart --component CartItem \
+    --element ProductPrice --base origin/main
+VERDICT: <span class="w">HOLD</span>
+  <span class="w">HOLD</span>   ProductPrice.tsx
+         also drawn on /, /product, /checkout
+  <span class="ok">ALLOW</span>  CartLinePrice.cy.ts  new test</div>
     </div>
   </section>
 
@@ -284,7 +301,7 @@ Tests covering them: Home, ProductDetail, Checkout</div>
     </div>
   </section>
 </main>
-<footer><div class="wrap">ShakeFix + Relate · Apache-2.0 · <a href="https://github.com/spacenos-cto/shakefix-relate">github.com/spacenos-cto/shakefix-relate</a> · Every number on this page is reproduced by <code>npm run proof</code>. The 10 real cases are real fixes from the OpenTelemetry Astronomy Shop's history; sessions are simulated; Margaret is an illustration. Built on <a href="https://github.com/relatedb/relate">Relate</a>.</div></footer>
+<footer><div class="wrap"><a class="ghbtn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg><span>spacenos-cto/shakefix-relate</span></a><span>ShakeFix + Relate · Apache-2.0 · Every number on this page is reproduced by <code>npm run proof</code>. The 10 real cases are real fixes from the OpenTelemetry Astronomy Shop's history; sessions are simulated; Margaret is an illustration. Built on <a href="https://github.com/relatedb/relate">Relate</a>.</span></div></footer>
 <script type="module" src="home.mjs"></script>
 </body>
 </html>

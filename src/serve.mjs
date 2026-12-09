@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 const root = path.resolve(".");
 const port = Number(process.env.PORT ?? 8787);
-const types = { ".html": "text/html", ".mjs": "text/javascript", ".js": "text/javascript", ".json": "application/json", ".cypher": "text/plain", ".diff": "text/plain", ".md": "text/plain", ".css": "text/css" };
+const types = { ".html": "text/html", ".mjs": "text/javascript", ".js": "text/javascript", ".json": "application/json", ".cypher": "text/plain", ".diff": "text/plain", ".md": "text/plain", ".css": "text/css", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png" };
 http.createServer((req, res) => {
   const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (url === "/") { res.writeHead(302, { Location: "/web/" }); return res.end(); }

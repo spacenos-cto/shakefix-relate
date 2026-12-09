@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230d1321%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2718%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27 font-weight=%27700%27%3ES%3C/text%3E%3C/svg%3E">
+<title>Run ShakeFix on your repo · scope gate for AI-written fixes</title>
+<meta name="description" content="Run ShakeFix on your own Next.js or React app: scan, scope, gate and blast radius from the terminal, a GitHub Action on every PR, or MCP inside your coding agent. Powered by Relate. No server, no account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f5f7; --surface: #ffffff; --surface-2: #f8f9fb; --ink: #0d1321; --ink-2: #2b3445; --muted: #667085; --faint: #98a2b3;
+    --line: #e4e7ec; --line-2: #eef0f3; --accent: #1652f0; --accent-soft: #e9efff;
+    --allow: #13795b; --allow-bg: #e6f4ee; --hold: #a15c00; --hold-bg: #fff3dc; --block: #c4321f; --block-bg: #fdeceb;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 24px rgba(16,24,40,.06);
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0e1116; --surface: #161a21; --surface-2: #1b2029; --ink: #eef1f6; --ink-2: #c9d0db; --muted: #9aa4b2; --faint: #6b7686;
+    --line: #2a313c; --line-2: #222832; --accent: #6d97ff; --accent-soft: #1d2a4a;
+    --allow: #4cc38a; --allow-bg: #15302a; --hold: #f0b44c; --hold-bg: #3a2c12; --block: #ff7a66; --block-bg: #3d1d1a; --shadow: none; } }
+  :root[data-theme="dark"] { --bg: #0e1116; --surface: #161a21; --surface-2: #1b2029; --ink: #eef1f6; --ink-2: #c9d0db; --muted: #9aa4b2; --faint: #6b7686;
+    --line: #2a313c; --line-2: #222832; --accent: #6d97ff; --accent-soft: #1d2a4a;
+    --allow: #4cc38a; --allow-bg: #15302a; --hold: #f0b44c; --hold-bg: #3a2c12; --block: #ff7a66; --block-bg: #3d1d1a; --shadow: none; }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+  code, .mono { font-family: var(--mono); font-size: .88em; }
+  a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+  header.top { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  header.top .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 17px; color: var(--ink); }
+  .brand:hover { text-decoration: none; }
+  .brand .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 14px; }
+  .brand .plus { color: var(--faint); font-weight: 500; }
+  .tabs { display: flex; gap: 4px; margin-left: 10px; }
+  .tabs a { font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 8px; }
+  .tabs a.on { color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); }
+  .tabs a:hover { text-decoration: none; color: var(--ink); }
+  .spacer { flex: 1; }
+
+  section { margin: 60px 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h1 { font-size: 52px; line-height: 1.05; letter-spacing: -.035em; margin: 0 0 16px; font-weight: 800; max-width: 900px; }
+  h2 { font-size: 30px; letter-spacing: -.025em; margin: 0 0 8px; font-weight: 800; }
+  .lede { color: var(--ink-2); font-size: 18px; margin: 0 0 24px; max-width: 760px; }
+  .sub2 { color: var(--muted); max-width: 820px; margin: 0 0 22px; }
+  .hero { margin-top: 48px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .big { max-width: 760px; }
+  .big pre { background: #0d1321; color: #e6ecf5; border-radius: 14px; padding: 18px 120px 18px 22px; font: 600 17px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .big pre .p { color: #6d97ff; }
+  .big .copy { top: 13px; right: 12px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .badge { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .badge .i { width: 15px; height: 15px; color: var(--accent); }
+
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .step .h { display: flex; align-items: center; gap: 12px; }
+  .ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+  .step h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+  .step .n { font: 700 12px var(--mono); color: var(--muted); }
+  .step p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+  .cmd pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 90px 11px 13px; font: 13px/1.55 var(--mono); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .out { background: #0d1321; color: #cfd8e6; border-radius: 12px; padding: 14px 16px; font: 12.5px/1.65 var(--mono); overflow-x: auto; white-space: pre; flex: 1; }
+  .out .c { color: #7d8aa0; } .out .ok { color: #4cc38a; } .out .w { color: #f0b44c; } .out .x { color: #ff7a66; }
+
+  .where { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .w { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .w .h { display: flex; align-items: center; gap: 12px; } .w h3 { margin: 0; font-size: 18px; }
+  .w p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+  .w ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; } .w li { margin: 3px 0; }
+  .w .cmd pre { font-size: 12.5px; }
+
+  /* PR comment mock */
+  .pr { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; max-width: 980px; }
+  .pr-h { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+  .pr-h .av { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center; font: 800 12px var(--sans); }
+  .pr-h b { color: var(--ink); }
+  .pr-b { padding: 16px 20px 18px; }
+  .pr-b h4 { margin: 0 0 6px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+  .pr-b p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+  .checks { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; color: var(--ink-2); }
+  .checks .st { color: var(--hold); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+  td code { word-break: break-all; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font: 700 11.5px var(--sans); letter-spacing: .03em; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .ALLOW { color: var(--allow); background: var(--allow-bg); } .HOLD { color: var(--hold); background: var(--hold-bg); } .BLOCK { color: var(--block); background: var(--block-bg); }
+
+  .proof { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .card .pad { padding: 18px 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 17px; display: flex; gap: 10px; align-items: center; }
+  .stat { font: 800 44px/1.05 var(--sans); letter-spacing: -.03em; color: var(--allow); margin: 8px 0 2px; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .tally { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
+  .scen { list-style: none; padding: 0; margin: 10px 0 0; }
+  .scen li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line-2); font-size: 14px; }
+  .limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .lim { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .lim .h { display: flex; gap: 8px; align-items: center; font-weight: 700; margin-bottom: 4px; } .lim .h .i { color: var(--hold); }
+  .lim p { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .endcta { background: var(--ink); color: var(--surface); border-radius: 20px; padding: 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .endcta h2 { margin: 0; color: var(--surface); } .endcta p { margin: 4px 0 0; opacity: .75; }
+  .endcta .btn { background: var(--surface); color: var(--ink); border-color: var(--surface); }
+  .endcta .btn.ghost { background: transparent; color: var(--surface); border-color: rgba(255,255,255,.35); }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 50px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 1000px) { .steps, .where, .proof { grid-template-columns: 1fr; } .limits { grid-template-columns: 1fr 1fr; } h1 { font-size: 40px; } }
+  @media (max-width: 620px) { .wrap { padding: 0 16px; } .tabs { display: none; } .limits { grid-template-columns: 1fr; } .big pre { font-size: 14px; } }
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</a>
+    <nav class="tabs"><a href="./"><svg class="i"><use href="icons.svg#home"/></svg>Home</a><a href="triage.html"><svg class="i"><use href="icons.svg#list"/></svg>Triage</a><a href="case.html"><svg class="i"><use href="icons.svg#case"/></svg>Case #1</a><a class="on" href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>Run on your repo</a></nav>
+    <div class="spacer"></div>
+    <a class="ghbtn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg><span>GitHub</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow"><svg class="i sm"><use href="icons.svg#terminal"/></svg>Run it on your repo · open source · Apache-2.0</div>
+    <h1>Gate your AI's fixes on your own app. Starting today.</h1>
+    <p class="lede">Point ShakeFix at any Next.js or React TypeScript app. It builds a Relate graph of your screens, components, functions and tests in well under a second, answers one question, and throws the graph away. No server, no account, no AI model, nothing leaves your machine.</p>
+    <div class="code big"><pre><span class="p">$</span> npx github:spacenos-cto/shakefix-relate scan</pre></div>
+    <div class="cta">
+      <a class="btn p" href="https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md"><svg class="i"><use href="icons.svg#book"/></svg>The 2-minute guide<svg class="i arrow"><use href="icons.svg#arrow"/></svg></a>
+      <a class="btn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg>Source on GitHub</a>
+      <a class="btn" href="#proof"><svg class="i"><use href="icons.svg#flask"/></svg>How we know it works</a>
+    </div>
+    <div class="badges">
+      <span class="badge"><svg class="i"><use href="icons.svg#check"/></svg>Next.js pages/ and app/ router</span>
+      <span class="badge"><svg class="i"><use href="icons.svg#check"/></svg>tsconfig aliases, layouts, monorepos</span>
+      <span class="badge"><svg class="i"><use href="icons.svg#zap"/></svg>scan in ~0.2 s</span>
+      <span class="badge"><svg class="i"><use href="icons.svg#lock"/></svg>runs locally, no keys</span>
+      <span class="badge"><svg class="i"><use href="icons.svg#graph"/></svg>Relate WASM, in-process</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="eyebrow"><svg class="i sm"><use href="icons.svg#terminal"/></svg>Four commands</div>
+    <h2>From "what is in my app" to "may this fix ship"</h2>
+    <p class="sub2">Real output from the OpenTelemetry Astronomy Shop. Run them from your repo's root folder.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="h"><div class="ico"><svg class="i lg"><use href="icons.svg#graph"/></svg></div><div><div class="n">01 · scan</div><h3>See what the graph sees</h3></div></div>
+        <p>Your screens, which tests visit each one, and the shared components where one fix reaches several screens.</p>
+        <div class="code cmd"><pre>npx github:spacenos-cto/shakefix-relate scan</pre></div>
+<div class="out">ShakeFix scanned src/frontend in 206 ms → Relate graph:
+  89 File, 593 Symbol, 4 Screen, 22 Element, 4 Test, 855 rels
+<span class="c">Shared components (a fix here → HOLD for a person): 14</span>
+  components/ProductPrice/ProductPrice.tsx   4 screens
+  components/Header/Header.tsx               4 screens</div>
+      </div>
+      <div class="step">
+        <div class="h"><div class="ico"><svg class="i lg"><use href="icons.svg#shield"/></svg></div><div><div class="n">02 · scope</div><h3>Before a fix: what may it touch?</h3></div></div>
+        <p>Name the screen where the bug shows and the component that draws it. Everything off that path is BLOCK.</p>
+        <div class="code cmd"><pre>npx github:spacenos-cto/shakefix-relate scope --screen /cart --component CartItem</pre></div>
+<div class="out">A fix for a bug on /cart in CartItem.tsx may touch:
+  <span class="ok">ALLOW</span>  components/CartItems/CartItem.tsx
+  <span class="ok">ALLOW</span>  components/CartItems/CartItems.tsx
+  <span class="ok">ALLOW</span>  pages/cart/index.tsx
+Guard tests (must stay green): Checkout.cy.ts, ProductDetail.cy.ts
+Everything else: <span class="x">BLOCK</span></div>
+      </div>
+      <div class="step">
+        <div class="h"><div class="ico"><svg class="i lg"><use href="icons.svg#check"/></svg></div><div><div class="n">03 · gate</div><h3>After a fix: may it ship?</h3></div></div>
+        <p>Judges your branch, uncommitted and new files included. Exit code 0 ALLOW, 2 HOLD, 1 BLOCK, so any CI can use it.</p>
+        <div class="code cmd"><pre>npx github:spacenos-cto/shakefix-relate gate --screen /cart --component CartItem --base origin/main</pre></div>
+<div class="out">VERDICT: <span class="x">BLOCK</span>
+  <span class="x">BLOCK</span>  providers/Cart.provider.tsx  [CartProvider]
+         not on the path from the screen the user saw
+         nearest link: index.tsx -> Cart.provider.tsx
+  <span class="ok">ALLOW</span>  cypress/e2e/CartLinePrice.cy.ts  new regression test</div>
+      </div>
+      <div class="step">
+        <div class="h"><div class="ico"><svg class="i lg"><use href="icons.svg#users"/></svg></div><div><div class="n">04 · check</div><h3>Any branch: what does it reach?</h3></div></div>
+        <p>No bug report needed. Which screens a change reaches and which tests cover them, for reviewers.</p>
+        <div class="code cmd"><pre>npx github:spacenos-cto/shakefix-relate check --base origin/main</pre></div>
+<div class="out">This change reaches 4 screens
+  components/ProductPrice/ProductPrice.tsx
+      → /, /product/[productId], /cart, /cart/checkout/…
+Tests covering them: Home, ProductDetail, Checkout</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow"><svg class="i sm"><use href="icons.svg#pr"/></svg>On every pull request</div>
+    <h2>The verdict lands where the review happens</h2>
+    <p class="sub2">The GitHub Action posts one comment per PR and keeps it updated. Add <code>ShakeFix: /cart CartItem</code> to the description and the PR is gated. Below is the real comment for a PR that says <code>ShakeFix: /cart CartItem ProductPrice</code> and edits a price component other screens use too.</p>
+    <div class="pr">
+      <div class="pr-h"><div class="av">S</div><b>shakefix</b> commented · <span class="pill HOLD">HOLD</span></div>
+      <div class="pr-b">
+        <h4>ShakeFix gate: <span class="pill HOLD">HOLD</span></h4>
+        <p>Fix for a bug on <code>/cart</code> in <code>src/frontend/components/CartItems/CartItem.tsx</code>.</p>
+        <table>
+          <tr><th></th><th>File</th><th>Function</th><th>Why</th></tr>
+          <tr><td><span class="pill HOLD">HOLD</span></td><td><code>components/ProductPrice/ProductPrice.tsx</code></td><td><code>ProductPrice</code></td><td>on the path, but also drawn on /product/[productId], /cart/checkout/[orderId], /</td></tr>
+          <tr><td><span class="pill ALLOW">ALLOW</span></td><td><code>cypress/e2e/CartLinePrice.cy.ts</code></td><td><code>(new file)</code></td><td>new regression test</td></tr>
+        </table>
+        <div class="checks"><svg class="i st"><use href="icons.svg#alert"/></svg><b>ShakeFix gate</b> waiting for a person: add the <code>shakefix-approved</code> label to approve</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow"><svg class="i sm"><use href="icons.svg#zap"/></svg>Set it up</div>
+    <h2>Terminal, CI, your coding agent, your rules</h2>
+    <div class="where">
+      <div class="w">
+        <div class="h"><div class="ico"><svg class="i lg"><use href="icons.svg#pr"/></svg></div><h3>GitHub Action</h3></div>
+        <p>Save as <code>.github/workflows/shakefix.yml</code>. BLOCK fails the check; HOLD fails until a person adds the label; ALLOW passes; PRs that name no bug get a report only.</p>
+        <div class="code cmd"><pre>name: ShakeFix
+on:
+  pull_request:
+    types: [opened, synchronize, edited, labeled, unlabeled]
+permissions: { contents: read, pull-requests: write }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: spacenos-cto/shakefix-relate@main</pre></div>
+      </div>
+      <div class="w">
+        <div class="h"><div class="ico"><svg class="i lg"><use href="icons.svg#bot"/></svg></div><h3>Inside your coding agent (MCP)</h3></div>
+        <p>Claude Code, Cursor or any MCP client lists your screens, asks for its scope before writing, and checks its own patch before proposing it.</p>
+        <div class="code cmd"><pre>claude mcp add shakefix -- npx github:spacenos-cto/shakefix-relate mcp</pre></div>
+        <div class="code cmd"><pre>{ "mcpServers": { "shakefix": {
+    "command": "npx",
+    "args": ["github:spacenos-cto/shakefix-relate", "mcp"] } } }</pre></div>
+        <ul><li>Tools: <code>list_screens</code>, <code>shake_scope</code>, <code>check_patch</code>, <code>blast_radius</code>, <code>cypher_read</code> (read-only), <code>close_shake</code></li></ul>
+      </div>
+      <div class="w">
+        <div class="h"><div class="ico"><svg class="i lg"><use href="icons.svg#lock"/></svg></div><h3>Your rules: shakefix.json</h3></div>
+        <p>Paths that always wait for a person, whatever the graph says: doses, money, privacy, auth.</p>
+        <div class="code cmd"><pre>{
+  "protected": ["src/**/dosing/**", "src/**/payments/**", "src/lib/auth/**"],
+  "ignore": ["storybook", "generated"]
+}</pre></div>
+      </div>
+      <div class="w">
+        <div class="h"><div class="ico"><svg class="i lg"><use href="icons.svg#graph"/></svg></div><h3>Why a graph, and why Relate</h3></div>
+        <p>"What may this fix touch" is a path question: <code>(screen)-[:RENDERS]->*(component)</code>. "Why is it blocked" is <code>ANY SHORTEST</code>. Relate runs that Cypher in-process, so a fresh graph per question costs milliseconds: in the CLI, in CI, inside the agent and in this browser tab.</p>
+        <ul><li>78 ms: a whole per-bug-report graph, open to delete</li><li>1.6 ms to judge one patch</li><li>0 servers, 0 network calls</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="eyebrow"><svg class="i sm"><use href="icons.svg#flask"/></svg>How we know it works</div>
+    <h2>Tested on real code, misses included</h2>
+    <p class="sub2">Loaded live from the result files in the repo (<code>npm run parity</code>, <code>npm run backtest:commerce</code>).</p>
+    <div class="proof">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card"><div class="pad">
+          <h3><svg class="i"><use href="icons.svg#check"/></svg>Same answers as the hand-tuned demo</h3>
+          <div class="stat" id="parity">…</div>
+          <div class="muted">answers identical on the Astronomy Shop: scope, guard tests, 12 gate verdicts, 10-fix backtest, every victim count, triage, precedent</div>
+        </div></div>
+        <div class="card"><div class="pad">
+          <h3><svg class="i"><use href="icons.svg#pr"/></svg>The Action, tested on a git copy of the shop</h3>
+          <ul class="scen">
+            <li><span>Correct fix + new test</span> <span class="pill ALLOW">passes</span></li>
+            <li><span>Correct fix, no test</span> <span class="pill HOLD">held</span></li>
+            <li><span>Edits a shared price file</span> <span class="pill HOLD">held</span></li>
+            <li><span>Edits an off-path provider</span> <span class="pill BLOCK">fails</span></li>
+            <li><span>Held, then the <code>shakefix-approved</code> label</span> <span class="pill ALLOW">passes</span></li>
+            <li><span>PR names no bug</span> <span class="pill ALLOW">report only</span></li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="pad">
+          <h3><svg class="i"><use href="icons.svg#github"/></svg>A second real app it was never tuned for: vercel/commerce</h3>
+          <div class="muted" id="cm-method">…</div>
+          <div class="tally" id="cm-tally"></div>
+        </div>
+        <table id="cm"></table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow"><svg class="i sm"><use href="icons.svg#alert"/></svg>What it does not do yet</div>
+    <h2>Limits, stated up front</h2>
+    <div class="limits">
+      <div class="lim"><div class="h"><svg class="i"><use href="icons.svg#alert"/></svg>React / Next.js only</div><p>TypeScript and JavaScript apps. Vue, Svelte and backend-only repos are not scanned yet.</p></div>
+      <div class="lim"><div class="h"><svg class="i"><use href="icons.svg#alert"/></svg>Static imports only</div><p>String-based <code>dynamic()</code> imports and runtime component registries are not followed.</p></div>
+      <div class="lim"><div class="h"><svg class="i"><use href="icons.svg#alert"/></svg>Children of the named component</div><p>A fix inside a child of the component you named is BLOCK unless you name it. 1 of 10 real commerce fixes hit this.</p></div>
+      <div class="lim"><div class="h"><svg class="i"><use href="icons.svg#alert"/></svg>No tests, everything waits</div><p>"No reproduction, no fix": a repo without tests sends every fix to a person until tests exist.</p></div>
+      <div class="lim"><div class="h"><svg class="i"><use href="icons.svg#alert"/></svg>Victims need session data</div><p>The scanner covers code. Finding silent victims also needs which screens each session saw, per build.</p></div>
+      <div class="lim"><div class="h"><svg class="i"><use href="icons.svg#alert"/></svg>Not on npm yet</div><p>Runs from GitHub with <code>npx github:…</code> (about 20 s the first time, for the install).</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="endcta">
+      <div><h2>Try it on your repo now.</h2><p>One command, from your repo's root folder. Nothing to sign up for.</p></div>
+      <div class="cta" style="margin:0">
+        <a class="btn" href="https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md"><svg class="i"><use href="icons.svg#book"/></svg>Guide</a>
+        <a class="btn ghost" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg>View on GitHub</a>
+        <a class="btn ghost" href="./#dashboard"><svg class="i"><use href="icons.svg#dashboard"/></svg>Back to the dashboard</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">ShakeFix + Relate · Apache-2.0 · <a href="https://github.com/spacenos-cto/shakefix-relate">github.com/spacenos-cto/shakefix-relate</a> · Built on <a href="https://github.com/relatedb/relate">Relate</a>. Shop output is real CLI output; commerce results are loaded from <code>results/second-app.json</code>.</div></footer>
+<script type="module" src="use.mjs"></script>
+</body>
+</html>

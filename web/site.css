@@ -1,0 +1,26 @@
+/* Shared by every page: header, nav, icon buttons, copyable code. Colours come from each page's :root variables. */
+.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+.i.sm { width: 15px; height: 15px; vertical-align: -2px; }
+.i.lg { width: 22px; height: 22px; }
+header.top .tabs a { display: inline-flex; align-items: center; gap: 7px; }
+header.top .tabs a .i { width: 16px; height: 16px; opacity: .8; }
+.ghbtn { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--line); border-radius: 9px; padding: 6px 12px; color: var(--ink); background: var(--surface); white-space: nowrap; }
+.ghbtn:hover { text-decoration: none; border-color: var(--ink); }
+.ghbtn .i { width: 17px; height: 17px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14.5px; padding: 11px 18px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: transform .12s ease, border-color .12s ease; }
+.btn.p { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--ink); }
+.btn .arrow { transition: transform .15s ease; } .btn:hover .arrow { transform: translateX(3px); }
+.code { position: relative; }
+.code pre { margin: 0; }
+.copy { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--sans); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 4px 9px; cursor: pointer; }
+.copy:hover { color: var(--ink); border-color: var(--ink); }
+.copy.done { color: var(--allow); border-color: var(--allow); }
+.dark .copy { background: #1b2230; border-color: #2e3a4f; color: #9aa7bd; } .dark .copy:hover { color: #fff; border-color: #6d97ff; }
+@media (max-width: 760px) { .ghbtn span { display: none; } }
+@media (max-width: 1420px) { header.top .crumb { display: none; } }
+@media (max-width: 1180px) { header.top .engine span:last-child { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+header.top .tabs a { white-space: nowrap; }
+header.top .engine { min-width: 0; max-width: 360px; white-space: nowrap; overflow: hidden; }
+header.top .engine span:last-child { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1280px) { header.top .engine { display: none; } }

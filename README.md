@@ -19,7 +19,7 @@ npm ci; npm run proof
 
 Node 20+ and git. No database server, no API keys, no paid services. About 20 seconds. Then `npm run view` shows it all recomputed in your browser by Relate WASM.
 
-**No install at all:** [the live site](https://spacenos-cto.github.io/shakefix-relate/web/) (story + live dashboard), the [triage queue](https://spacenos-cto.github.io/shakefix-relate/web/triage.html) and the [Case #1 walkthrough](https://spacenos-cto.github.io/shakefix-relate/web/case.html). Relate WASM recomputes everything in the tab, and sessions load in a Web Worker.
+**No install at all:** [the live site](https://spacenos-cto.github.io/shakefix-relate/web/) (story, judge tour, live dashboard), [run it on your repo](https://spacenos-cto.github.io/shakefix-relate/web/use.html), the [triage queue](https://spacenos-cto.github.io/shakefix-relate/web/triage.html) and the [Case #1 walkthrough](https://spacenos-cto.github.io/shakefix-relate/web/case.html). Relate WASM recomputes everything in the tab, and sessions load in a Web Worker.
 
 ## Use it on your own repo (2 minutes): [docs/USE.md](docs/USE.md)
 

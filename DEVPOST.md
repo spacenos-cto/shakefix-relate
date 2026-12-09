@@ -10,7 +10,7 @@ One shake. The graph decides.
 A user shakes their phone at a wrong price. A throwaway Relate graph decides what the AI fix may touch, then finds everyone who saw it and said nothing: 1,450 found, 0 missed.
 
 ## Image gallery (upload in this order; the first is the cover)
-Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; 16 images). File → caption:
+Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; 17 images). File → caption:
 
 | File | Caption |
 |---|---|
@@ -23,7 +23,8 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; 16 image
 | 06a-home-story | The live site opens with the story: one shake, the graph decides. |
 | 06a2-home-dashboard | Live dashboard: 11 cases, each its own Relate graph, computed in your browser in under a second. |
 | 06b-triage-queue | Triage: 11 cases, each its own Relate graph. Ship, wait for a person, or back to the agent. |
-| 06c-use-on-your-repo | Not just a demo: scan, scope and gate your own repo from the terminal, CI or your coding agent. |
+| 06c-use-on-your-repo | Not just a demo: run it on your own repo. Copy one command; terminal, GitHub Action or MCP. |
+| 06d-tested-on-real-code | Tested on real code: 43/43 parity, and 10 real fixes on vercel/commerce, misses included. |
 | 07-real-agent-hold-vs-allow | A real agent, same ticket. Alone: HOLD. With the graph: ALLOW, first check. |
 | 08-why-relate-78ms | Why Relate: a whole graph per bug report in 78 ms. No server. |
 | 09-found-vs-truth | Log search: 805 false alarms. The graph: 0 false, 0 missed. |
@@ -104,5 +105,6 @@ ShakeFix's base (shake SDK, GitLab agents, Second Opinion) was built before 11 N
 ## Links
 - Repo: https://github.com/spacenos-cto/shakefix-relate (topic: `relate`)
 - Video: <YouTube link>
-- Try in browser: https://spacenos-cto.github.io/shakefix-relate/web/ (story + live dashboard; Triage and Case #1 in the top bar)
+- Try in browser: https://spacenos-cto.github.io/shakefix-relate/web/ (story, 3-minute judge tour, live dashboard)
+- Run it on your repo: https://spacenos-cto.github.io/shakefix-relate/web/use.html
 - Use it on your repo: https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md

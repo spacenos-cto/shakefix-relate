@@ -81,14 +81,16 @@
   @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } .detail { position: static; } .sum { grid-template-columns: 1fr 1fr; } .hide-s { display: none; } }
   @media (max-width: 560px) { .wrap { padding: 0 16px; } .tabs { display: none; } .engine span { display: none; } }
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</div>
-    <nav class="tabs"><a href="./">Home</a><a class="on" href="triage.html">Triage</a><a href="case.html">Case #1</a></nav>
+    <a class="brand" href="./" style="text-decoration:none"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</a>
+    <nav class="tabs"><a href="./"><svg class="i"><use href="icons.svg#home"/></svg>Home</a><a class="on" href="triage.html"><svg class="i"><use href="icons.svg#list"/></svg>Triage</a><a href="case.html"><svg class="i"><use href="icons.svg#case"/></svg>Case #1</a><a href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>Run on your repo</a></nav>
     <div class="spacer"></div>
     <div class="engine"><span class="dot" id="dot"></span><span id="engine">Starting Relate WASM…</span></div>
+    <a class="ghbtn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg><span>GitHub</span></a>
   </div>
 </header>
 <main class="wrap">
