@@ -6,8 +6,8 @@ ShakeFix + Relate
 ## Tagline
 One shake. The graph decides.
 
-## Elevator pitch (Devpost limit 200 characters; this is 177)
-AI fixes your bug in minutes, then quietly breaks three other screens. Our throwaway Relate graph says what a fix may touch, and finds everyone who saw the bug: 1,450, 0 missed.
+## Elevator pitch (Devpost limit 200 characters; this is 179)
+AI fixes your bug, then quietly breaks 3 other screens. Blast-radius tools stop at the code; our Relate graph also follows the bug to the people who saw it: 1,450 found, 0 missed.
 
 ## Image gallery (upload in this order; the first is the cover)
 Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; upload these 15; skip 06a-home-story and 12-end-card). File → caption:
@@ -31,6 +31,15 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; upload t
 | 11-fix-precedent-3521 | It even finds the commit that wrote the broken line. |
 
 ## About the project
+
+**Blast-radius tools stop at the code. ShakeFix follows the bug to the people.** One Relate graph joins the code to every user session and build, so the same graph that gates an AI's fix also finds the 1,450 users who saw the bug and never complained (0 missed).
+
+**Try it in one minute** (no keys, no server; the Relate store is committed at `results/shake-1.rl`):
+```
+git clone https://github.com/spacenos-cto/shakefix-relate; cd shakefix-relate; npm ci
+npm run inspect
+```
+It opens the store with the official Relate CLI and shows the 7 files a fix may touch, and the one that also draws 3 other screens.
 
 ### Inspiration
 Margaret is 78. Her pharmacy app says her thyroid pill is **50 mg**. The bottle says **50 mcg**, a thousand times less. She won't file a bug report. She'll just shake her phone and quietly stop trusting the app. *(Margaret is an illustration. The error type is very real.)*

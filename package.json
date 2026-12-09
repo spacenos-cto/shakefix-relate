@@ -16,6 +16,7 @@
     "patches": "node src/make-patches.mjs",
     "precedents": "node src/precedent.mjs",
     "native": "node src/native.mjs",
+    "inspect": "node src/inspect.mjs",
     "bench": "node src/bench.mjs",
     "compare": "node --no-warnings src/compare-sqlite.mjs",
     "parity": "node src/parity.mjs",

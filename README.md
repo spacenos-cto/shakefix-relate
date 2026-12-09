@@ -2,6 +2,24 @@
 
 One shake on a phone becomes a throwaway Relate graph that decides what an AI-written fix may touch, and finds everyone else who saw the bug.
 
+**Blast-radius tools stop at the code. ShakeFix follows the bug to the people:** one graph joins the code to every user session and build, so the same query that gates the fix also finds the **1,450 users who saw the wrong price and never complained (0 missed)**.
+
+**Try it in one minute** (Node 20+, git; no keys, no server). The Relate store is committed at [`results/shake-1.rl`](results/shake-1.rl):
+
+```powershell
+git clone https://github.com/spacenos-cto/shakefix-relate; cd shakefix-relate; npm ci
+npm run inspect   # opens results/shake-1.rl with the official Relate CLI (downloaded and SHA-256 checked) and asks the scope question
+```
+
+```
+rows[7]{file,alsoDrawnOn}:
+  src/frontend/components/ProductPrice/ProductPrice.tsx,["/product/[productId]","/cart/checkout/[orderId]","/"]
+  src/frontend/components/Cart/CartDetail.tsx,[]
+  ...
+```
+
+That first row is the whole idea: the fix may touch 7 files, but one of them also draws 3 other screens, so a patch there waits for a person. Ask the store anything: `npm run inspect -- "MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n"`.
+
 ## Use case
 
 A user shakes their phone because a price (or a dose) looks wrong. An AI agent writes the fix in minutes, and nobody checks whether that fix also rewired three other screens. Nobody looks for the hundreds of other users who saw the same wrong number and said nothing.
@@ -38,7 +56,8 @@ git clone https://github.com/spacenos-cto/shakefix-relate; cd shakefix-relate
 npm ci
 npm run proof     # first result in about 30 s: scope, 12 gate verdicts, 1,450 silent victims, precedent
 npm run view      # http://localhost:8787/web/ : the same graphs recomputed in your browser by Relate WASM
-npm run native    # optional: same graph in a single-file .rl store on the official Relate CLI (downloads v1.5.0, checks SHA-256)
+npm run inspect   # query the committed store results/shake-1.rl with the Relate CLI
+npm run native    # optional: rebuild the same graph in a single-file .rl store on the official Relate CLI (downloads v1.5.0, checks SHA-256)
 ```
 
 **No install at all:** [the live site](https://spacenos-cto.github.io/shakefix-relate/web/) (story, judge tour, live dashboard), [run it on your repo](https://spacenos-cto.github.io/shakefix-relate/web/use.html), the [triage queue](https://spacenos-cto.github.io/shakefix-relate/web/triage.html) and the [Case #1 walkthrough](https://spacenos-cto.github.io/shakefix-relate/web/case.html).
@@ -49,7 +68,7 @@ npm run native    # optional: same graph in a single-file .rl store on the offic
   ```powershell
   relate -d results/shake-1.rl --read-only -c "MATCH (s:Shake)-[:IN_SCOPE]->(f:File) RETURN f.path"
   ```
-  No `relate` on your PATH? `npm run native` downloads the official v1.5.0 binary to `.cache/bin/`.
+  Or just `npm run inspect`. No `relate` on your PATH? `npm run inspect` / `npm run native` download the official v1.5.0 binary to `.cache/bin/`.
 - **The same graph as Cypher text:** [`results/shake-1.graph.cypher`](results/shake-1.graph.cypher) (readable in any editor; `npm run native` rebuilds the `.rl` from it).
 - **Inputs:** the shop is cloned at run time (tag 3.1.0) and read into the code graph; past fixes in [`data/precedents.json`](data/precedents.json); the bug and the 12 agent patches in [`fixtures/`](fixtures/).
 - **Results:** [`results/`](results/) (`results.json`, `RESULTS.md`, `native.json`).
