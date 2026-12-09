@@ -10,7 +10,7 @@ One shake. The graph decides.
 AI fixes your bug in minutes, then quietly breaks three other screens. Our throwaway Relate graph says what a fix may touch, and finds everyone who saw the bug: 1,450, 0 missed.
 
 ## Image gallery (upload in this order; the first is the cover)
-Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; 17 images). File → caption:
+Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; upload these 15; skip 06a-home-story and 12-end-card). File → caption:
 
 | File | Caption |
 |---|---|
@@ -20,7 +20,6 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; 17 image
 | 04-scope-graph | Her shake becomes a graph: the only path a fix may touch. |
 | 05-gate-holds-p03 | Passes its own test, breaks 3 other screens. Held for a human. |
 | 06-harmful-fixes-4-vs-0 | No gate: 4 harmful fixes ship. With the graph: 0. |
-| 06a-home-story | The site: the scope gate for AI-written fixes. |
 | 06a2-home-dashboard | Live dashboard: 11 cases, 11 Relate graphs, computed in your browser. |
 | 06b-triage-queue | Triage: ship it, wait for a person, or back to the agent. |
 | 06c-use-on-your-repo | Not a demo: one command on your own repo. |
@@ -30,7 +29,6 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; 17 image
 | 09-found-vs-truth | Log search: 805 false alarms. The graph: 0. |
 | 10-victim-notice | Everyone who saw it gets told. |
 | 11-fix-precedent-3521 | It even finds the commit that wrote the broken line. |
-| 12-end-card | ShakeFix + Relate. One shake. The graph decides. |
 
 ## About the project
 
