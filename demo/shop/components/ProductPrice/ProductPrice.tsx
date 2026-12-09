@@ -19,7 +19,7 @@ const ProductPrice = ({ price: { units, currencyCode, nanos } }: IProps) => {
     [currencyCode, selectedCurrency]
   );
 
-  const total = units + nanos / 1000000000;
+  const total = Math.floor(units) - (nanos > 0 && units > 0 ? 1 : 0) + nanos / 1000000000;
 
   return (
     <span data-cy={CypressFields.ProductPrice}>
