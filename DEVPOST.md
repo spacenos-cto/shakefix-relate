@@ -20,6 +20,7 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG). File â†
 | 04-scope-graph | The shake becomes a graph: the only path a fix may touch. |
 | 05-gate-holds-p03 | Passes its own test, breaks 3 other screens. Held for a human. |
 | 06-harmful-fixes-4-vs-0 | No gate: 4 harmful fixes ship. With the graph: 0. |
+| 06b-triage-queue | Triage: 11 cases, each its own Relate graph. Ship, wait for a person, or back to the agent. |
 | 07-real-agent-hold-vs-allow | A real agent, same ticket. Alone: HOLD. With the graph: ALLOW, first check. |
 | 08-why-relate-78ms | Why Relate: a whole graph per bug report in 78 ms. No server. |
 | 09-found-vs-truth | Log search: 805 false alarms. The graph: 0 false, 0 missed. |
@@ -42,6 +43,7 @@ Tested on the real OpenTelemetry Astronomy Shop (tag 3.1.0) with one real one-to
 - **Silent victims.** One Cypher statement joins the code layer (which function changed, which screens draw it) with the runtime layer (each session's build and screens). 1 shake found **1,450 silent victims of 1,450 (0 missed, 0 false alarms after replay) in under a second**. Without the graph: log search had 805 false alarms; "same as the reporter" missed 1,080. In the full ShakeFix, this list feeds the existing call-back step from our GitLab entry, so a person approves and each silent victim is told.
 - **Fix precedent.** Vector search + traversal in one statement over 22 real past fixes; the top hit is the real commit (#3521) that wrote the line that broke.
 - **A real agent, with and without the graph.** Two fresh Claude agents got the same ticket. Both fixed the bug. Alone, the agent also changed code nobody asked for and wrote no test: HOLD. With the graph, it asked for its scope first, left the shared price file alone ("the gate would HOLD it for a human"), added a regression test, and got ALLOW on the first check.
+- **A triage queue.** Every shake is a case with its own graph. The queue (https://spacenos-cto.github.io/shakefix-relate/web/triage.html) opens 11 of them, our measured case plus the 10 real past fixes, and gates them in the browser in about a second: 4 ready to ship, 1 waiting for a person, 6 back to the agent, each with the reason and how many sessions saw that component.
 - **We publish misses:** on 10 real human fixes from the shop's history the gate allowed 3, held 1, blocked 6. The agent run is one run each, and no BLOCK happened in it.
 
 ### Why Relate

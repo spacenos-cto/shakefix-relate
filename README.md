@@ -19,7 +19,7 @@ npm ci; npm run proof
 
 Node 20+ and git. No database server, no API keys, no paid services. About 20 seconds. Then `npm run view` shows it all recomputed in your browser by Relate WASM.
 
-**No install at all:** [open the browser view](https://spacenos-cto.github.io/shakefix-relate/web/) (GitHub Pages; Relate WASM recomputes everything in the tab, sessions load in a Web Worker).
+**No install at all:** [open the browser view](https://spacenos-cto.github.io/shakefix-relate/web/) or the [triage queue](https://spacenos-cto.github.io/shakefix-relate/web/triage.html) (GitHub Pages; Relate WASM recomputes everything in the tab, sessions load in a Web Worker).
 
 ## Why Relate made this possible
 
@@ -111,6 +111,7 @@ PER-SHAKE graph (thrown away when the case closes)
 | Command | What it does |
 |---|---|
 | `npm run proof` | Clones the shop (pinned commit), injects the bug, builds both layers, runs the shake, the gate over 12 patches, the real-history backtest, silent victims vs ground truth vs baselines, the precedent search; writes [`results/`](results/) |
+| Triage queue ([live](https://spacenos-cto.github.io/shakefix-relate/web/triage.html)) | 11 cases (case #1 + the 10 real past fixes), each opened as its own Relate graph and gated in the tab in about a second: ready to ship / waiting for a person / back to the agent, with the reason and the exposure (sessions that drew that component) |
 | `npm run view` | `http://localhost:8787/web/`: everything recomputed live on Relate WASM |
 | `npm run gate -- fixtures/patches/P03.diff` | Gate any unified diff from the terminal (exit code 1 on BLOCK) |
 | `npm run mcp` | MCP server for coding agents (`claude mcp add shakefix-relate -- node src/mcp-server.mjs`) |
