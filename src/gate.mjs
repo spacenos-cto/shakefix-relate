@@ -1,6 +1,9 @@
 // Scope gate: turn an agent's unified diff into "touches" (file + function), then let Cypher decide.
 // No AI in here: parsing is mechanical, the verdict is the `gate` query in cypher/shakefix.cypher.
 
+// Any test file, in any repo: *.test.ts, *.spec.tsx, *.cy.ts, or anything under cypress/, e2e/, __tests__/, test(s)/
+export const isTestFile = f => /\.(test|spec|cy)\.[cm]?[jt]sx?$/.test(f) || /(^|\/)(cypress|e2e|__tests__|tests?)\//.test(f);
+
 // Parse a unified diff -> [{ file, newFile, deletedFile, lines: [old-file line numbers touched] }]
 export function parseDiff(diff) {
   const files = [];
@@ -30,7 +33,7 @@ export function parseDiff(diff) {
 export function toTouches(g, parsed) {
   const touches = [];
   for (const f of parsed) {
-    if (f.newFile) { touches.push({ file: f.file, symbol: null, newFile: true }); continue; }
+    if (f.newFile) { touches.push({ file: f.file, symbol: null, newFile: true, isTest: isTestFile(f.file) }); continue; }
     const syms = g.run("MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end", { file: f.file });
     const seen = new Set();
     for (const line of f.lines) {
@@ -47,7 +50,7 @@ export function toTouches(g, parsed) {
 
 export function overall(rows) {
   if (rows.some(r => r.verdict === "BLOCK")) return "BLOCK";
-  const hasNewTest = rows.some(r => r.verdict === "ALLOW" && r.fn === "(new file)" && r.file.includes("/cypress/e2e/"));
+  const hasNewTest = rows.some(r => r.verdict === "ALLOW" && r.fn === "(new file)" && isTestFile(r.file));
   if (rows.some(r => r.verdict === "HOLD")) return "HOLD";
   if (!hasNewTest) return "HOLD"; // "no reproduction, no fix": a fix must bring its regression test
   return "ALLOW";

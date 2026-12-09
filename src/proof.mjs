@@ -8,6 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { setup, DEMO_SHA, DEMO_TAG, BUG_FILE } from "./setup.mjs";
 import { buildCodeGraph } from "./codegraph.mjs";
+import { scanApp } from "./scan.mjs";
+import { DEMO_DIR } from "./setup.mjs";
 import { simulateSessions, loadCatalog, TIMELINE } from "./sessions.mjs";
 import { loadCodeGraph, loadSessions } from "./load.mjs";
 import { Graph, loadQueries } from "./db.mjs";
@@ -32,7 +34,10 @@ const t0 = Date.now();
 // ---------- 1. app under test ----------
 setup({ quiet: true });
 log(`1. Astronomy Shop ${DEMO_TAG} @ ${DEMO_SHA.slice(0, 7)}; bug injected in ${BUG_FILE}`);
-const cg = buildCodeGraph();
+// SHAKEFIX_SCANNER=1: use the generic any-repo scanner instead of the hand-tuned shop builder; outputs go to results/scanner/
+const SCAN = process.env.SHAKEFIX_SCANNER === "1";
+const cg = SCAN ? scanApp({ repoRoot: DEMO_DIR }).codegraph : buildCodeGraph();
+if (SCAN) { fs.mkdirSync("results/scanner", { recursive: true }); const w = fs.writeFileSync; const to = p => /^(results|web)[\/]/.test(String(p)) ? path.join("results/scanner", path.basename(String(p))) : p; fs.writeFileSync = (p, d, ...r) => w(to(p), d, ...r); const c = fs.copyFileSync; fs.copyFileSync = (a, b) => c(a, to(b)); }
 const catalog = loadCatalog();
 const { sessions, model } = simulateSessions({ count: COUNT, seed: SEED });
 const oracle = loadOracle();

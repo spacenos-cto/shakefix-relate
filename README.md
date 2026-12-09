@@ -19,7 +19,40 @@ npm ci; npm run proof
 
 Node 20+ and git. No database server, no API keys, no paid services. About 20 seconds. Then `npm run view` shows it all recomputed in your browser by Relate WASM.
 
-**No install at all:** [open the browser view](https://spacenos-cto.github.io/shakefix-relate/web/) or the [triage queue](https://spacenos-cto.github.io/shakefix-relate/web/triage.html) (GitHub Pages; Relate WASM recomputes everything in the tab, sessions load in a Web Worker).
+**No install at all:** [the live site](https://spacenos-cto.github.io/shakefix-relate/web/) (story + live dashboard), the [triage queue](https://spacenos-cto.github.io/shakefix-relate/web/triage.html) and the [Case #1 walkthrough](https://spacenos-cto.github.io/shakefix-relate/web/case.html). Relate WASM recomputes everything in the tab, and sessions load in a Web Worker.
+
+## Use it on your own repo (2 minutes): [docs/USE.md](docs/USE.md)
+
+This isn't only a demo. The same Relate graph runs on any Next.js or React TypeScript app.
+
+```powershell
+npx github:spacenos-cto/shakefix-relate scan                                   # screens, shared components, tests
+npx github:spacenos-cto/shakefix-relate scope --screen /cart --component CartItem
+npx github:spacenos-cto/shakefix-relate gate  --screen /cart --component CartItem --base origin/main
+npx github:spacenos-cto/shakefix-relate check --base origin/main               # blast radius of any branch
+```
+
+| Where | How | What happens |
+|---|---|---|
+| **Terminal** | `bin/shakefix.mjs` (`scan`, `check`, `scope`, `gate`) | ALLOW / HOLD / BLOCK per file and function, with the reason. Exit code 0 / 2 / 1 |
+| **CI** | GitHub Action ([action.yml](action.yml)) | Every PR gets a blast-radius comment. A PR with `ShakeFix: /cart CartItem` in its description is gated: BLOCK fails the check, HOLD waits for the `shakefix-approved` label |
+| **Coding agent** | MCP: `claude mcp add shakefix -- npx github:spacenos-cto/shakefix-relate mcp` | The agent lists screens, asks for its scope, and checks its own patch |
+| **Your rules** | `shakefix.json` `{ "protected": ["src/**/dosing/**"] }` | Protected paths always wait for a person |
+
+How we know the generic version is right:
+
+- **Parity on the shop.** The generic scanner ([src/scan.mjs](src/scan.mjs)) reproduces **43/43** answers of the hand-tuned shop graph: scope, guards, all 12 gate verdicts, the 10-fix backtest, every victim count, triage and precedent (`npm run parity`, [scanner-parity.json](results/scanner-parity.json)).
+- **A second real app, never tuned for.** On [vercel/commerce](https://github.com/vercel/commerce), with 10 real fixes from its history, each gated on the app as it was at the commit's parent (`npm run backtest:commerce`, [second-app.json](results/second-app.json)):
+  - 9 HOLD, 1 BLOCK, about 1 s each.
+  - 5 of the 9 HOLDs are in scope and held only because commerce has no tests.
+  - 4 are shared footer/navbar code, held with the other screens named.
+  - The BLOCK is a miss: the fix changed a child component ([MISSES.md](MISSES.md)).
+- **The Action, tested locally** on a git copy of the shop:
+  - The good fix passes.
+  - A no-test fix and a shared-file fix are held.
+  - An off-path fix is blocked.
+  - The approval label releases a hold.
+  - A PR with no `ShakeFix:` line gets a report only.
 
 ## Why Relate made this possible
 

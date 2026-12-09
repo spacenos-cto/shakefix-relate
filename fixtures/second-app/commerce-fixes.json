@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/vercel/commerce",
+  "head": "f7521d5",
+  "method": "Screen and component labelled by hand from each commit SUBJECT only, before running the gate. The gate runs on the app as it was at the commit's parent, against the real diff of the human fix. No element given.",
+  "cases": [
+    { "sha": "a5de917", "subject": "fix: disabled button classes when selectedVariantId is defined are not being set (#1333)", "screen": "/product/[handle]", "component": "cart/add-to-cart.tsx" },
+    { "sha": "7ae036b", "subject": "Fixes add to cart for products with a single variant (#1127)", "screen": "/product/[handle]", "component": "cart/add-to-cart.tsx" },
+    { "sha": "84224f8", "subject": "Fix bug with disabled state", "screen": "/product/[handle]", "component": "cart/add-to-cart.tsx" },
+    { "sha": "cf413a5", "subject": "Update gallery.tsx (#1403)", "screen": "/product/[handle]", "component": "product/gallery.tsx" },
+    { "sha": "3f1a4f6", "subject": "Fixes product detail spacing (#1158)", "screen": "/product/[handle]", "component": "product/product-description.tsx" },
+    { "sha": "4993fca", "subject": "Fixes squished footer (#1184)", "screen": "/", "component": "layout/footer.tsx" },
+    { "sha": "1449489", "subject": "Fixes copyright spacing on medium screens (#1122)", "screen": "/", "component": "layout/footer.tsx" },
+    { "sha": "74b5a25", "subject": "Fixes footer deploy button on mobile (#1161)", "screen": "/", "component": "layout/footer.tsx" },
+    { "sha": "fa4c0fb", "subject": "Fixes cart icon inconsistent size (#1110)", "screen": "/", "component": "cart/open-cart.tsx" },
+    { "sha": "a11b6ad", "subject": "Fixes long product card titles (#1149)", "screen": "/search", "component": "grid/tile.tsx" }
+  ]
+}

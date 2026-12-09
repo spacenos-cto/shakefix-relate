@@ -13,9 +13,11 @@ RETURN f.path AS file, sym.id AS symbol;
 // Every file on a render path from the screen the user saw to the component they pointed at,
 // plus the file that draws the element itself, plus style files those files use.
 // For each file: which OTHER screens also draw it (that decides ALLOW vs HOLD).
+// The path may start at the screen's own file or at a layout / app shell that wraps it (Next.js app router, _app).
 MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)
 MATCH (owner:File {path: $ownerFile})
-MATCH p = (entry)-[:RENDERS]->*(owner)
+MATCH (start:File) WHERE start = entry OR EXISTS { (start)-[:WRAPS]->(entry) }
+MATCH p = (start)-[:RENDERS]->*(owner)
 UNWIND nodes(p) AS f
 WITH DISTINCT sc, f
 WITH sc, collect(f) AS chain
@@ -28,8 +30,8 @@ UNWIND files + styles AS f
 WITH DISTINCT sc, f
 RETURN f.path AS file, f.kind AS kind,
        CASE WHEN f.kind = 'style'
-         THEN COLLECT { MATCH (f)<-[:USES]-(:File)<-[:RENDERS]-*(:File)<-[:ENTRY]-(o:Screen) WHERE o <> sc RETURN DISTINCT o.route }
-         ELSE COLLECT { MATCH (f)<-[:RENDERS]-*(:File)<-[:ENTRY]-(o:Screen) WHERE o <> sc RETURN DISTINCT o.route }
+         THEN COLLECT { MATCH (f)<-[:USES]-(:File)<-[:RENDERS]-*(:File)-[:WRAPS]->{0,1}(:File)<-[:ENTRY]-(o:Screen) WHERE o <> sc RETURN DISTINCT o.route }
+         ELSE COLLECT { MATCH (f)<-[:RENDERS]-*(:File)-[:WRAPS]->{0,1}(:File)<-[:ENTRY]-(o:Screen) WHERE o <> sc RETURN DISTINCT o.route }
        END AS alsoOn
 ORDER BY file;
 
@@ -70,7 +72,7 @@ OPTIONAL MATCH (sym:Symbol {id: t.symbol})
 WITH t, r, g, sym,
      CASE
        WHEN g IS NOT NULL THEN 'BLOCK'
-       WHEN t.newFile AND t.file CONTAINS '/cypress/e2e/' THEN 'ALLOW'
+       WHEN t.newFile AND (t.file CONTAINS '/cypress/e2e/' OR coalesce(t.isTest, false)) THEN 'ALLOW'
        WHEN r IS NULL THEN 'BLOCK'
        WHEN size(r.alsoOn) > 0 THEN 'HOLD'
        ELSE 'ALLOW'
@@ -145,3 +147,12 @@ ORDER BY score DESC;
 // An exposure count, not a victim count: it says how far a bug in this file could reach.
 MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:STEP]-(s:Session)
 RETURN count(DISTINCT s) AS sessions, collect(DISTINCT sc.route) AS screens;
+
+// name: blast_radius
+// For any changed file (no shake needed): which screens draw or use it, directly or through the app shell,
+// and which existing tests cover those screens. Powers `shakefix check` and the GitHub Action's PR report.
+UNWIND $files AS path
+OPTIONAL MATCH (f:File {path: path})
+RETURN path AS file, f.kind AS kind,
+       COLLECT { MATCH (f)<-[:RENDERS|USES]-*(:File)-[:WRAPS]->{0,1}(:File)<-[:ENTRY]-(s:Screen) RETURN DISTINCT s.route } AS screens,
+       COLLECT { MATCH (f)<-[:RENDERS|USES]-*(:File)-[:WRAPS]->{0,1}(:File)<-[:ENTRY]-(:Screen)<-[:VISITS]-(t:Test) RETURN DISTINCT t.file } AS tests;

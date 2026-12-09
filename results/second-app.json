@@ -1,0 +1,189 @@
+{
+  "generatedBy": "npm run backtest:commerce",
+  "repo": "https://github.com/vercel/commerce",
+  "method": "Screen and component labelled by hand from each commit SUBJECT only, before running the gate. The gate runs on the app as it was at the commit's parent, against the real diff of the human fix. No element given.",
+  "tally": {
+    "ALLOW": 0,
+    "HOLD": 9,
+    "BLOCK": 1,
+    "NOT OPENED": 0
+  },
+  "cases": [
+    {
+      "sha": "a5de917",
+      "subject": "fix: disabled button classes when selectedVariantId is defined are not being set (#1333)",
+      "screen": "/product/[handle]",
+      "component": "cart/add-to-cart.tsx",
+      "verdict": "HOLD",
+      "note": "no new regression test in the patch",
+      "ms": 1082,
+      "files": [
+        {
+          "file": "components/cart/add-to-cart.tsx",
+          "fn": "SubmitButton",
+          "verdict": "ALLOW",
+          "why": "on the path, drawn only on this screen"
+        }
+      ]
+    },
+    {
+      "sha": "7ae036b",
+      "subject": "Fixes add to cart for products with a single variant (#1127)",
+      "screen": "/product/[handle]",
+      "component": "cart/add-to-cart.tsx",
+      "verdict": "HOLD",
+      "note": "no new regression test in the patch",
+      "ms": 1092,
+      "files": [
+        {
+          "file": "components/cart/add-to-cart.tsx",
+          "fn": "(file level)",
+          "verdict": "ALLOW",
+          "why": "on the path, drawn only on this screen"
+        },
+        {
+          "file": "components/cart/add-to-cart.tsx",
+          "fn": "AddToCart",
+          "verdict": "ALLOW",
+          "why": "on the path, drawn only on this screen"
+        }
+      ]
+    },
+    {
+      "sha": "84224f8",
+      "subject": "Fix bug with disabled state",
+      "screen": "/product/[handle]",
+      "component": "cart/add-to-cart.tsx",
+      "verdict": "HOLD",
+      "note": "no new regression test in the patch",
+      "ms": 1807,
+      "files": [
+        {
+          "file": "components/cart/add-to-cart.tsx",
+          "fn": "SubmitButton",
+          "verdict": "ALLOW",
+          "why": "on the path, drawn only on this screen"
+        }
+      ]
+    },
+    {
+      "sha": "cf413a5",
+      "subject": "Update gallery.tsx (#1403)",
+      "screen": "/product/[handle]",
+      "component": "product/gallery.tsx",
+      "verdict": "HOLD",
+      "note": "no new regression test in the patch",
+      "ms": 1177,
+      "files": [
+        {
+          "file": "components/product/gallery.tsx",
+          "fn": "Gallery",
+          "verdict": "ALLOW",
+          "why": "on the path, drawn only on this screen"
+        }
+      ]
+    },
+    {
+      "sha": "3f1a4f6",
+      "subject": "Fixes product detail spacing (#1158)",
+      "screen": "/product/[handle]",
+      "component": "product/product-description.tsx",
+      "verdict": "HOLD",
+      "note": "no new regression test in the patch",
+      "ms": 889,
+      "files": [
+        {
+          "file": "app/product/[handle]/page.tsx",
+          "fn": "ProductPage",
+          "verdict": "ALLOW",
+          "why": "on the path, drawn only on this screen"
+        }
+      ]
+    },
+    {
+      "sha": "4993fca",
+      "subject": "Fixes squished footer (#1184)",
+      "screen": "/",
+      "component": "layout/footer.tsx",
+      "verdict": "HOLD",
+      "note": null,
+      "ms": 1038,
+      "files": [
+        {
+          "file": "components/layout/footer.tsx",
+          "fn": "Footer",
+          "verdict": "HOLD",
+          "why": "on the path, but also drawn on /[page], /search/[collection], /search, /product/[handle]"
+        }
+      ]
+    },
+    {
+      "sha": "1449489",
+      "subject": "Fixes copyright spacing on medium screens (#1122)",
+      "screen": "/",
+      "component": "layout/footer.tsx",
+      "verdict": "HOLD",
+      "note": null,
+      "ms": 1083,
+      "files": [
+        {
+          "file": "components/layout/footer.tsx",
+          "fn": "Footer",
+          "verdict": "HOLD",
+          "why": "on the path, but also drawn on /[page], /search/[collection], /search, /product/[handle]"
+        }
+      ]
+    },
+    {
+      "sha": "74b5a25",
+      "subject": "Fixes footer deploy button on mobile (#1161)",
+      "screen": "/",
+      "component": "layout/footer.tsx",
+      "verdict": "HOLD",
+      "note": null,
+      "ms": 1852,
+      "files": [
+        {
+          "file": "components/layout/footer.tsx",
+          "fn": "Footer",
+          "verdict": "HOLD",
+          "why": "on the path, but also drawn on /[page], /search/[collection], /search, /product/[handle]"
+        }
+      ]
+    },
+    {
+      "sha": "fa4c0fb",
+      "subject": "Fixes cart icon inconsistent size (#1110)",
+      "screen": "/",
+      "component": "cart/open-cart.tsx",
+      "verdict": "HOLD",
+      "note": null,
+      "ms": 1480,
+      "files": [
+        {
+          "file": "components/layout/navbar/index.tsx",
+          "fn": "Navbar",
+          "verdict": "HOLD",
+          "why": "on the path, but also drawn on /[page], /search/[collection], /search, /product/[handle]"
+        }
+      ]
+    },
+    {
+      "sha": "a11b6ad",
+      "subject": "Fixes long product card titles (#1149)",
+      "screen": "/search",
+      "component": "grid/tile.tsx",
+      "verdict": "BLOCK",
+      "note": null,
+      "ms": 1934,
+      "files": [
+        {
+          "file": "components/label.tsx",
+          "fn": "Label",
+          "verdict": "BLOCK",
+          "why": "not on the path from the screen the user saw"
+        }
+      ]
+    }
+  ]
+}

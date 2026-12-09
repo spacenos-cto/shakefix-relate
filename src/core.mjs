@@ -13,7 +13,7 @@
 //   core.findSilentVictims(storeGraph, {...})        -> { candidates[] }  (storeGraph holds the runtime layer)
 //   core.closeShake(shake)                           -> drops the throwaway graph
 import { loadCodeGraph } from "./load.mjs";
-import { checkPatch as gate } from "./gate.mjs";
+import { checkPatch as gate, isTestFile } from "./gate.mjs";
 
 export function parseQueries(text) {
   const out = {};
@@ -33,10 +33,12 @@ export function createCore({ newGraph, queriesText, codegraph }) {
   const Q = parseQueries(queriesText);
 
   function openShake(payload) {
+    payload = { ...payload, element: payload.element ?? "(not given)" };
     for (const k of ["shakeId", "route", "element"]) if (payload?.[k] == null) throw new Error(`shake payload needs "${k}"`);
     if (!payload.componentStack && !payload.ownerFile) throw new Error('shake payload needs "componentStack" or "ownerFile"');
     const g = newGraph(); // one throwaway graph per shake
     loadCodeGraph(g, codegraph);
+    g.run("MERGE (:Element {cy: $cy})", { cy: payload.element }); // element is optional: the shake still anchors to its screen
     const [owner] = payload.ownerFile ? [{ file: payload.ownerFile }] : g.run(Q.owner_file, { owner: payload.componentStack[0] });
     if (!owner) throw new Error(`No component named ${payload.componentStack[0]} in the code graph`);
     const scope = g.run(Q.scope, { route: payload.route, ownerFile: owner.file, element: payload.element });
@@ -52,7 +54,7 @@ export function createCore({ newGraph, queriesText, codegraph }) {
 
   // Gate a change described as files (e.g. a real commit's file list) instead of a unified diff.
   function checkFiles(shake, files) {
-    const touches = files.map(f => ({ file: f.file, symbol: null, newFile: !!f.newFile }));
+    const touches = files.map(f => ({ file: f.file, symbol: null, newFile: !!f.newFile, isTest: !!f.newFile && isTestFile(f.file) }));
     const rows = shake.graph.run(Q.gate, { shakeId: shake.shakeId, touches });
     for (const r of rows) if (r.verdict === "BLOCK" && !r.why.startsWith("edits")) {
       const [e] = shake.graph.run(Q.explain_block, { route: shake.payload.route, file: r.file });

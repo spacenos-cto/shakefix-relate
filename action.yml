@@ -1,0 +1,40 @@
+name: ShakeFix scope gate
+description: Gate AI-written fixes with a throwaway Relate graph of your app. Blast-radius report on every PR; ALLOW / HOLD / BLOCK when the PR names the bug it fixes.
+author: spacenos-cto
+branding: { icon: shield, color: blue }
+inputs:
+  base:
+    description: Git ref to compare against (default: the PR's base commit). Check out with fetch-depth 0.
+    required: false
+  shake:
+    description: 'The bug this PR fixes, if not in the PR description: "<route> <Component or file> [element]", e.g. "/cart CartItem".'
+    required: false
+  approved-label:
+    description: Label a person adds to approve a HOLD.
+    default: shakefix-approved
+  comment:
+    description: Post/update one PR comment with the report.
+    default: "true"
+  github-token:
+    description: Token for the PR comment (needs pull-requests write).
+    default: ${{ github.token }}
+outputs:
+  exit:
+    description: 0 if the gate passed, 1 if it failed.
+    value: ${{ steps.gate.outputs.exit }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: { node-version: 22 }
+    - shell: bash
+      run: npm ci --omit=dev --no-audit --no-fund --prefix "${{ github.action_path }}"
+    - id: gate
+      shell: bash
+      env:
+        INPUT_BASE: ${{ inputs.base }}
+        INPUT_SHAKE: ${{ inputs.shake }}
+        INPUT_APPROVED_LABEL: ${{ inputs.approved-label }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: node "${{ github.action_path }}/src/action.mjs" --repo "${{ github.workspace }}"

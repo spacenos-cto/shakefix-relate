@@ -1,7 +1,7 @@
 {
   "name": "shakefix-relate",
-  "version": "1.0.0",
-  "description": "ShakeFix + Relate: one shake, the graph decides what an AI fix may touch and finds the silent victims.",
+  "version": "1.1.0",
+  "description": "A scope gate for AI-written fixes on any Next.js/React repo, powered by Relate: one shake, the graph decides what a fix may touch and finds the silent victims.",
   "type": "module",
   "license": "Apache-2.0",
   "engines": {
@@ -17,7 +17,10 @@
     "precedents": "node src/precedent.mjs",
     "native": "node src/native.mjs",
     "bench": "node src/bench.mjs",
-    "compare": "node --no-warnings src/compare-sqlite.mjs"
+    "compare": "node --no-warnings src/compare-sqlite.mjs",
+    "parity": "node src/parity.mjs",
+    "backtest:commerce": "node src/backtest-app.mjs",
+    "shakefix": "node bin/shakefix.mjs"
   },
   "dependencies": {
     "@relate/relate-wasm": "1.5.0",
@@ -25,5 +28,23 @@
   },
   "devDependencies": {
     "sql.js": "^1.13.0"
+  },
+  "bin": {
+    "shakefix": "bin/shakefix.mjs"
+  },
+  "keywords": [
+    "relate",
+    "graph",
+    "cypher",
+    "ai-agents",
+    "code-review",
+    "nextjs",
+    "react",
+    "mcp",
+    "github-action"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spacenos-cto/shakefix-relate"
   }
 }

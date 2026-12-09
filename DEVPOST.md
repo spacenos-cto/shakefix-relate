@@ -10,7 +10,7 @@ One shake. The graph decides.
 A user shakes their phone at a wrong price. A throwaway Relate graph decides what the AI fix may touch, then finds everyone who saw it and said nothing: 1,450 found, 0 missed.
 
 ## Image gallery (upload in this order; the first is the cover)
-Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG). File → caption:
+Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; 16 images). File → caption:
 
 | File | Caption |
 |---|---|
@@ -20,7 +20,10 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG). File �
 | 04-scope-graph | The shake becomes a graph: the only path a fix may touch. |
 | 05-gate-holds-p03 | Passes its own test, breaks 3 other screens. Held for a human. |
 | 06-harmful-fixes-4-vs-0 | No gate: 4 harmful fixes ship. With the graph: 0. |
+| 06a-home-story | The live site opens with the story: one shake, the graph decides. |
+| 06a2-home-dashboard | Live dashboard: 11 cases, each its own Relate graph, computed in your browser in under a second. |
 | 06b-triage-queue | Triage: 11 cases, each its own Relate graph. Ship, wait for a person, or back to the agent. |
+| 06c-use-on-your-repo | Not just a demo: scan, scope and gate your own repo from the terminal, CI or your coding agent. |
 | 07-real-agent-hold-vs-allow | A real agent, same ticket. Alone: HOLD. With the graph: ALLOW, first check. |
 | 08-why-relate-78ms | Why Relate: a whole graph per bug report in 78 ms. No server. |
 | 09-found-vs-truth | Log search: 805 false alarms. The graph: 0 false, 0 missed. |
@@ -44,7 +47,8 @@ Tested on the real OpenTelemetry Astronomy Shop (tag 3.1.0) with one real one-to
 - **Fix precedent.** Vector search + traversal in one statement over 22 real past fixes; the top hit is the real commit (#3521) that wrote the line that broke.
 - **A real agent, with and without the graph.** Two fresh Claude agents got the same ticket. Both fixed the bug. Alone, the agent also changed code nobody asked for and wrote no test: HOLD. With the graph, it asked for its scope first, left the shared price file alone ("the gate would HOLD it for a human"), added a regression test, and got ALLOW on the first check.
 - **A triage queue.** Every shake is a case with its own graph. The queue (https://spacenos-cto.github.io/shakefix-relate/web/triage.html) opens 11 of them, our measured case plus the 10 real past fixes, and gates them in the browser in about a second: 4 ready to ship, 1 waiting for a person, 6 back to the agent, each with the reason and how many sessions saw that component.
-- **We publish misses:** on 10 real human fixes from the shop's history the gate allowed 3, held 1, blocked 6. The agent run is one run each, and no BLOCK happened in it.
+- **A product you can use on your own repo today.** The same Relate graph runs on any Next.js or React TypeScript app. `npx github:spacenos-cto/shakefix-relate scan` shows your screens and shared components. `scope` and `gate` judge a fix (exit codes for CI). `check` shows the blast radius of any branch. A GitHub Action comments on every PR and gates PRs that name their bug (`ShakeFix: /cart CartItem`): BLOCK fails, HOLD waits for a `shakefix-approved` label. An MCP server lets Claude Code or Cursor ask for its scope and check its own patch. A `shakefix.json` lists paths that always need a person (dosing, payments, auth). The generic scanner reproduces 43 of 43 answers of our hand-tuned shop graph. On a second real app it was never tuned for (vercel/commerce, 10 real fixes) it ran in about a second per fix. Guide: https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md
+- **We publish misses:** on 10 real human fixes from the shop's history the gate allowed 3, held 1, blocked 6. The agent run is one run each, and no BLOCK happened in it. On vercel/commerce the gate blocked 1 of 10 real fixes that a person would allow (it changed a child of the component we named), and it held 5 more only because that repo has no tests.
 
 ### Why Relate
 A server database can't be created and thrown away for every bug report, run inside a coding agent's process, and ship in a browser tab. Measured: a whole graph per bug report (open, load 428 nodes of code, scope, gate, export, delete) takes **78 ms**; judging one patch takes **1.6 ms**; **0 servers**; the same Cypher on the native CLI and a single-file `.rl` store gives **26/26** identical verdicts. We also rewrote the same questions in SQLite: every answer matched, and SQLite was faster at bulk loads and big scans (Relate won only the gate itself). Relate's case is fit, not speed: paths and shortest-path explanations are one clause in Cypher instead of recursive SQL, no schema, vectors and paths in one statement, and agent access over MCP. All numbers are in the repo.
@@ -67,10 +71,10 @@ Making "who else was hurt" exact rather than "everyone who called the cart API":
 Real human fixes often reach beyond the path the user saw (data providers, multi-screen refactors). A strict gate needs a fast human HOLD path, not just BLOCK.
 
 ### What's next
-Running the silent-victim store natively in `.rl` files, Relate's own MCP server, and wiring the gate into ShakeFix's GitLab flow.
+Widening scope to the named component's own children, scanning Vue and Svelte, an npm release, running the silent-victim store natively in `.rl` files, and wiring the Action's verdicts into ShakeFix's call-back flow so silent victims are told automatically once a fix ships.
 
 ## Built with
-relate, neo4j, cypher, webassembly, javascript, node.js, typescript, opentelemetry, mcp, github-pages
+relate, neo4j, cypher, webassembly, javascript, node.js, typescript, next.js, react, opentelemetry, mcp, github-actions, github-pages
 
 ## Relate features used
 - `@relate/relate-wasm` 1.5.0: the same embedded engine in Node and in the browser, in-process, no server
@@ -82,6 +86,7 @@ relate, neo4j, cypher, webassembly, javascript, node.js, typescript, opentelemet
 
 ## Third-party tools and data
 - OpenTelemetry Demo "Astronomy Shop" (Apache-2.0): the app under test, cloned at run time, not redistributed; its git history for real past fixes
+- vercel/commerce (MIT): second app for the backtest, cloned at run time, not redistributed
 - TypeScript compiler API (Apache-2.0) for static analysis
 - SQLite (Node's built-in `node:sqlite`) and sql.js (SQLite as WASM): only for the side-by-side comparison
 - The Relate CLI release binary: only for the native `.rl` check
@@ -94,9 +99,10 @@ relate, neo4j, cypher, webassembly, javascript, node.js, typescript, opentelemet
 - No AI model runs inside the product: every verdict and every victim comes from Cypher; embeddings are local character trigrams
 
 ## Prior work disclosure
-ShakeFix's base (shake SDK, GitLab agents, Second Opinion) was built before 11 Nov 2026 for GitLab's "Life After Code" hackathon. **None of that code is in this repository.** Everything here (code graph, per-shake scope gate, silent-victim search, precedent search, browser view, MCP server) is new work started on 8 Dec 2026. ShakeFix's measured shake-to-fix time (24 min 51 s) is quoted from that project, not re-run.
+ShakeFix's base (shake SDK, GitLab agents, Second Opinion) was built before 11 Nov 2026 for GitLab's "Life After Code" hackathon. **None of that code is in this repository.** Everything here (code graph, generic scanner, per-shake scope gate, silent-victim search, precedent search, browser view, triage, CLI, GitHub Action, MCP server) is new work started on 8 Dec 2026. ShakeFix's measured shake-to-fix time (24 min 51 s) is quoted from that project, not re-run.
 
 ## Links
 - Repo: https://github.com/spacenos-cto/shakefix-relate (topic: `relate`)
 - Video: <YouTube link>
-- Try in browser: https://spacenos-cto.github.io/shakefix-relate/web/
+- Try in browser: https://spacenos-cto.github.io/shakefix-relate/web/ (story + live dashboard; Triage and Case #1 in the top bar)
+- Use it on your repo: https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md

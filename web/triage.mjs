@@ -61,7 +61,7 @@ async function main() {
   };
   const renderDetail = () => {
     const c = cases.find(x => x.id === selected) ?? cases[0];
-    const link = c.kind === "measured" ? `<a href="./">Open the full case page →</a>` : `<a href="https://github.com/open-telemetry/opentelemetry-demo/pull/${c.pr}" target="_blank" rel="noopener">The real fix: PR #${c.pr} →</a>`;
+    const link = c.kind === "measured" ? `<a href="case.html">Open the full case page →</a>` : `<a href="https://github.com/open-telemetry/opentelemetry-demo/pull/${c.pr}" target="_blank" rel="noopener">The real fix: PR #${c.pr} →</a>`;
     $("detail").innerHTML = `<div class="cid">${c.kind === "measured" ? "Case #1 · measured run" : `Real fix · ${esc(c.sha)}`}</div>
       <h3>${esc(c.title)}</h3>
       <div>${pill(c.res.verdict)} <span class="next">${esc(NEXT[c.res.verdict](c))}</span></div>

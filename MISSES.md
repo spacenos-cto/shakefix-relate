@@ -12,6 +12,13 @@ Written so you don't have to find them.
 6. **"1,450 of 1,450, 0 missed" is partly by construction.** The graph's only possible misses would be sessions that drew `CartItem` on a screen the code graph doesn't know about; in this app `CartItem` is drawn on one screen. Real telemetry would add misses we can't see here: sampled-out traces, sessions without an id, users on cached builds without build tags.
 7. **The precedent embedding is crude**: hashed character trigrams, no semantic model, so it would miss a fix described in different words. It found #3521 because both texts say "price" and "cart". Ranks 2–5 are close in score.
 
+## The product on a repo it was never tuned for (vercel/commerce)
+- **Children of the named component are off the path.** Real fix a11b6ad ("long product card titles") changed `label.tsx`, a child of the card component we named, so the gate said BLOCK. A person would call that fix in scope. Naming the element or the child avoids it; the gate does not yet widen scope to the owner's own children.
+- **No tests, so everything HOLDs.** Commerce has no tests, so 5 fixes that were on the path, on one screen, still HOLD on "no regression test". That is the rule working as designed, but on a repo like this it sends every fix to a person.
+- **Labels are ours.** The screen and component for each commit were chosen by hand from the commit subject, before running the gate (fixtures/second-app/commerce-fixes.json). Someone else might label them differently.
+- **Static imports only.** The scanner follows `import` statements and tsconfig aliases. `next/dynamic` by string, lazy registries and Vue/Svelte are not covered.
+- **The first version broke on real apps.** It didn't read tsconfig `"@/*"` paths (a regex comment-stripper ate them), and it missed App Router layouts. Both were found on taxonomy/commerce and fixed; shop parity stayed 43/43.
+
 ## What is simulated
 
 1. **Sessions are simulated**, not recorded from real people. They follow the shop's own load generator (`locustfile.py`, parsed at run time), with two deviations:
