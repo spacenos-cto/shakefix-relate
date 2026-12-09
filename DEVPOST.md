@@ -119,7 +119,7 @@ ShakeFix's base (shake SDK, GitLab agents, Second Opinion) was built before 11 N
 - Try it (no install): https://spacenos-cto.github.io/shakefix-relate/web/
 - Run it on your repo: https://spacenos-cto.github.io/shakefix-relate/web/use.html
 - Repo (topic `relate`): https://github.com/spacenos-cto/shakefix-relate
-- Video: <YouTube link>
+- Video: https://youtu.be/4AQUQqbiqfU
 
 ## YouTube (upload `Hackathons/Relate_Neo4j/video/ShakeFix-Relate_demo_FINAL_product_2026-12-09.mp4`, 1:59, unlisted or public)
 **Title:** ShakeFix + Relate: one shake, the graph decides (Relate Hackathon)
