@@ -33,6 +33,7 @@ Tested on a real open-source shop, the [OpenTelemetry Astronomy Shop](https://gi
 | **1 shake found 1,450 silent victims** | out of 1,450 true (0 missed, 0 false alarms after replay), in **under a second** (356 ms in the committed run), one Cypher statement, 4,000 sessions |
 | Without the graph | log search: 805 false alarms (64% precision). "Same as the reporter": missed 1,080 of 1,450 (25% recall) |
 | **Scope gate on 12 agent fixes** | matched all 12 hand labels written beforehand. With no gate, **4 harmful fixes ship** (one passes the new regression test but shows wrong prices on the product page for 7 of 10 products) |
+| **Graph vs `git grep` on 11 real fixes** | "Which screens does this change reach?" One-hop grep **missed 11 of 32 affected screens** and missed the screen the user saw the bug on in **6 of 11** cases. The graph: **0 missed, 0 false alarms** (`npm run baseline`, [below](#graph-vs-plain-text-search-on-11-real-fixes)) |
 | **Backtest on 10 real human fixes** from the shop's git history | 3 allowed, 1 held for a human, **6 blocked**: real fixes often reach beyond the path ([MISSES.md](MISSES.md)) |
 | **A real agent, with vs without the graph** | same ticket, both fixed the bug. Alone: an extra unrequested change and no test → **HOLD**. With the graph: read its scope, declined the shared file, added a test → **ALLOW on the first check** ([agent-run](agent-run/AGENT_RUN.md)) |
 | **Fix precedent** | top match among 22 real past fixes is [#3521](https://github.com/open-telemetry/opentelemetry-demo/pull/3521), the commit that wrote the very line that broke |
@@ -105,6 +106,25 @@ How we know the generic version is right:
   - An off-path fix is blocked.
   - The approval label releases a hold.
   - A PR with no `ShakeFix:` line gets a report only.
+
+### Graph vs plain text search on 11 real fixes
+
+The question every reviewer asks: **which screens does this change reach?** We asked it for the 11 triage cases (Case #1 + 10 real fixes from the shop's git history), three ways (`npm run baseline`, [baseline.json](results/baseline.json), [src/baseline.mjs](src/baseline.mjs)):
+
+- **grep (no graph):** what a developer or agent does by hand. One hop of `git grep`: files that import the changed file, plus files that mention any name it exports. Page files among the hits are screens; a hit on `_app`/`_document` counts as every screen.
+- **graph:** the product's own `blast_radius` Cypher statement (what `shakefix check` and the Action run).
+- **truth (built without either):** for each page, the files Next.js bundles into it, from the TypeScript compiler's own module resolver (runtime imports only, plus `_app` and `_document`, which wrap every page). We also check the screen where the user **saw** the bug (hand-labelled before the gate ran).
+
+| 11 cases, 32 affected screens | Found | Missed | False alarms | Reached the screen the user saw |
+|---|---|---|---|---|
+| **One-hop grep** | 21 | **11** | 0 | **5 of 11** |
+| Grep repeated until nothing new (about 150 searches per case) | 32 | 0 | **12** | 11 of 11 |
+| **Relate graph** (one query, 1–15 ms) | **32** | **0** | **0** | **11 of 11** |
+
+- **Where grep ties:** 5 of 11 cases (#3521, #2660, #2684, #3291, #670). These fixes edit the page file itself, or a file the page imports directly, or `_app`/`_document`.
+- **Where grep loses:** a cart-line fix (Case #1, #814, #799) lives 3 imports below the cart page, so one hop finds no screen at all. #633 finds the product and order pages but not the cart page where the bug was. #3739's `Request.ts` reaches every screen only through the cart provider in `_app`.
+- **Grepping harder doesn't fix it:** repeated grep finds everything, but common names (`Layout`, `Header`) pull in the whole app (94 files), so it flags every screen every time.
+- **Read the limits** in [MISSES.md](MISSES.md#graph-vs-grep-what-the-baseline-does-not-prove). The shop has only 4 screens, and 7 of the 11 fixes really do reach all 4. The truth and the graph both follow imports, so the graph's 0/0 is partly by construction.
 
 ## Why Relate made this possible
 

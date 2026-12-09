@@ -21,6 +21,7 @@
     "compare": "node --no-warnings src/compare-sqlite.mjs",
     "parity": "node src/parity.mjs",
     "backtest:commerce": "node src/backtest-app.mjs",
+    "baseline": "node src/baseline.mjs",
     "shakefix": "node bin/shakefix.mjs"
   },
   "dependencies": {

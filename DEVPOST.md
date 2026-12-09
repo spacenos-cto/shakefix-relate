@@ -55,6 +55,8 @@ Every shake gets its own tiny Relate graph: the screen she saw, the code that dr
 - **Who else saw it?** One Cypher query joins the code to every session's screens and build: **1,450 silent victims found, 0 missed, under a second.** Log search raised 805 false alarms. "People like the reporter" missed 1,080.
 - **Has this been fixed before?** Vector search plus traversal in one statement finds the real commit that wrote the broken line.
 
+**Measured against plain text search:** on 11 real fixes, one-hop `git grep` missed 11 of 32 affected screens (and the screen the user saw in 6 of 11); the Relate graph missed 0, with 0 false alarms (`npm run baseline`).
+
 **And you can use it on your own repo today.** One command scans any Next.js or React app. A GitHub Action puts a verdict on every pull request (BLOCK fails the check, HOLD waits for a person's label). An MCP server lets your coding agent ask for its scope and check its own patch. A `shakefix.json` lists the code that always needs a human: doses, payments, auth.
 
 ### How we built it

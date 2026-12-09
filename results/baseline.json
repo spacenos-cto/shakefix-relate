@@ -1,0 +1,1527 @@
+{
+  "generatedBy": "npm run baseline",
+  "app": {
+    "repo": "open-telemetry/opentelemetry-demo",
+    "tag": "3.1.0",
+    "folder": "src/frontend",
+    "screens": [
+      "/",
+      "/cart",
+      "/cart/checkout/[orderId]",
+      "/product/[productId]"
+    ]
+  },
+  "definitions": {
+    "grep": "One hop of plain text search with git grep in src/frontend (*.ts, *.tsx): files whose import path ends in the changed file's name, plus files that mention any name the changed file exports (-w). Page files among the hits (and the changed files themselves) are the screens; a hit on pages/_app or pages/_document counts as every screen.",
+    "grepImportsOnly": "Same, import-path search only (no exported-name search).",
+    "grepRepeated": "Not one hop: keep running both searches on every new hit until nothing new turns up (what a patient developer or agent would do). Reported with the number of git grep searches it took.",
+    "graph": "ShakeFix's blast_radius Cypher statement on the Relate graph built by the generic scanner (src/scan.mjs), as run by `shakefix check` and the GitHub Action.",
+    "truth": "For each page, the files Next.js bundles into it: the closure of its runtime imports (type-only imports skipped), resolved by the TypeScript compiler's module resolver from tsconfig, plus pages/_app and pages/_document (they wrap every page). A screen is affected when its bundle contains a file the real fix changed. Built without the scanner or the graph.",
+    "bugScreen": "The screen where a user saw the bug, labelled by hand from the commit subject before the gate ran (fixtures/real-fixes.json).",
+    "scope": "Files the fix changed that exist at tag 3.1.0 (new test files and files not in today's tree are left out, as in the existing backtest)."
+  },
+  "scanMs": 166,
+  "totals": {
+    "grep": {
+      "truthScreens": 32,
+      "found": 21,
+      "correct": 21,
+      "missed": 11,
+      "falseAlarms": 0,
+      "casesWithAMiss": 6,
+      "casesExact": 5,
+      "bugScreenReached": 5
+    },
+    "grepImportsOnly": {
+      "truthScreens": 32,
+      "found": 18,
+      "correct": 18,
+      "missed": 14,
+      "falseAlarms": 0,
+      "casesWithAMiss": 7,
+      "casesExact": 4,
+      "bugScreenReached": 5
+    },
+    "grepRepeated": {
+      "truthScreens": 32,
+      "found": 44,
+      "correct": 32,
+      "missed": 0,
+      "falseAlarms": 12,
+      "casesWithAMiss": 0,
+      "casesExact": 7,
+      "bugScreenReached": 11,
+      "searches": 1667
+    },
+    "graph": {
+      "truthScreens": 32,
+      "found": 32,
+      "correct": 32,
+      "missed": 0,
+      "falseAlarms": 0,
+      "casesWithAMiss": 0,
+      "casesExact": 11,
+      "bugScreenReached": 11
+    }
+  },
+  "cases": [
+    {
+      "id": "case-1",
+      "title": "Cart line for Starsense Explorer Refractor Telescope x1 says $350.95; it should be $349.95",
+      "pr": null,
+      "sha": null,
+      "bugScreen": "/cart",
+      "changedFiles": [
+        "components/CartItems/CartItem.tsx"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/cart"
+      ],
+      "grep": {
+        "found": 0,
+        "hits": 0,
+        "missed": [
+          "/cart"
+        ],
+        "falseAlarms": [],
+        "screens": [],
+        "reachedBugScreen": false,
+        "wrapperHit": false,
+        "hitFiles": [
+          "components/CartItems/CartItem.tsx",
+          "components/CartItems/CartItems.styled.ts",
+          "components/CartItems/CartItems.tsx",
+          "gateways/Api.gateway.ts",
+          "gateways/http/Shipping.gateway.ts",
+          "gateways/rpc/Cart.gateway.ts",
+          "pages/api/shipping.ts",
+          "protos/demo.ts",
+          "providers/Cart.provider.tsx"
+        ],
+        "searched": [
+          {
+            "file": "components/CartItems/CartItem.tsx",
+            "importPath": "CartItem",
+            "names": [
+              "CartItem"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 0,
+        "hits": 0,
+        "missed": [
+          "/cart"
+        ],
+        "falseAlarms": [],
+        "screens": [],
+        "reachedBugScreen": false
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [
+          "/",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 151,
+        "filesHit": 94
+      },
+      "graph": {
+        "found": 1,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/cart"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 15
+      }
+    },
+    {
+      "id": "pr-633",
+      "title": "cart total is wrong",
+      "pr": 633,
+      "sha": "921e9fb40f",
+      "bugScreen": "/cart",
+      "changedFiles": [
+        "components/CartItems/CartItems.tsx",
+        "components/ProductPrice/ProductPrice.tsx"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/",
+        "/cart",
+        "/cart/checkout/[orderId]",
+        "/product/[productId]"
+      ],
+      "grep": {
+        "found": 2,
+        "hits": 2,
+        "missed": [
+          "/",
+          "/cart"
+        ],
+        "falseAlarms": [],
+        "screens": [
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": false,
+        "wrapperHit": false,
+        "hitFiles": [
+          "components/Cart/CartDetail.tsx",
+          "components/CartDropdown/CartDropdown.tsx",
+          "components/CartItems/CartItem.tsx",
+          "components/CartItems/CartItems.styled.ts",
+          "components/CartItems/CartItems.tsx",
+          "components/CartItems/index.ts",
+          "components/CheckoutItem/CheckoutItem.tsx",
+          "components/ProductCard/ProductCard.styled.ts",
+          "components/ProductCard/ProductCard.tsx",
+          "components/ProductPrice/ProductPrice.tsx",
+          "components/ProductPrice/index.ts",
+          "pages/cart/checkout/[orderId]/index.tsx",
+          "pages/product/[productId]/index.tsx",
+          "styles/ProductDetail.styled.ts",
+          "utils/enums/CypressFields.ts"
+        ],
+        "searched": [
+          {
+            "file": "components/CartItems/CartItems.tsx",
+            "importPath": "CartItems",
+            "names": [
+              "CartItems"
+            ]
+          },
+          {
+            "file": "components/ProductPrice/ProductPrice.tsx",
+            "importPath": "ProductPrice",
+            "names": [
+              "ProductPrice"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 2,
+        "hits": 2,
+        "missed": [
+          "/",
+          "/cart"
+        ],
+        "falseAlarms": [],
+        "screens": [
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": false
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 151,
+        "filesHit": 94
+      },
+      "graph": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 4
+      }
+    },
+    {
+      "id": "pr-3521",
+      "title": "cart line ignores quantity",
+      "pr": 3521,
+      "sha": "75c2f79fb3",
+      "bugScreen": "/cart",
+      "changedFiles": [
+        "components/CartItems/CartItem.tsx",
+        "components/CartItems/CartItems.styled.ts",
+        "components/CartItems/CartItems.tsx",
+        "providers/Cart.provider.tsx"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/",
+        "/cart",
+        "/cart/checkout/[orderId]",
+        "/product/[productId]"
+      ],
+      "grep": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "wrapperHit": true,
+        "hitFiles": [
+          "components/Cart/CartDetail.tsx",
+          "components/CartIcon/CartIcon.tsx",
+          "components/CartItems/CartItem.tsx",
+          "components/CartItems/CartItems.styled.ts",
+          "components/CartItems/CartItems.tsx",
+          "components/CartItems/index.ts",
+          "gateways/Api.gateway.ts",
+          "gateways/http/Shipping.gateway.ts",
+          "gateways/rpc/Cart.gateway.ts",
+          "pages/_app.tsx",
+          "pages/api/shipping.ts",
+          "pages/cart/index.tsx",
+          "pages/product/[productId]/index.tsx",
+          "protos/demo.ts",
+          "providers/Ad.provider.tsx",
+          "providers/Cart.provider.tsx",
+          "providers/Currency.provider.tsx",
+          "styles/Checkout.styled.ts",
+          "utils/telemetry/SessionIdProcessor.ts"
+        ],
+        "searched": [
+          {
+            "file": "components/CartItems/CartItem.tsx",
+            "importPath": "CartItem",
+            "names": [
+              "CartItem"
+            ]
+          },
+          {
+            "file": "components/CartItems/CartItems.styled.ts",
+            "importPath": "CartItems.styled",
+            "names": [
+              "CartItems",
+              "CardItemsHeader",
+              "CartItemImage",
+              "CartItem",
+              "CartItemDetails",
+              "NameContainer",
+              "PriceContainer",
+              "DataRow",
+              "TotalText"
+            ]
+          },
+          {
+            "file": "components/CartItems/CartItems.tsx",
+            "importPath": "CartItems",
+            "names": [
+              "CartItems"
+            ]
+          },
+          {
+            "file": "providers/Cart.provider.tsx",
+            "importPath": "Cart.provider",
+            "names": [
+              "Context",
+              "useCart",
+              "CartProvider"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 151,
+        "filesHit": 94
+      },
+      "graph": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 3
+      }
+    },
+    {
+      "id": "pr-2660",
+      "title": "cart math is wrong",
+      "pr": 2660,
+      "sha": "3e7498db91",
+      "bugScreen": "/cart",
+      "changedFiles": [
+        "components/CartDropdown/CartDropdown.styled.ts",
+        "components/CartDropdown/CartDropdown.tsx",
+        "components/CartItems/CartItems.styled.ts",
+        "components/CartItems/CartItems.tsx",
+        "components/CheckoutItem/CheckoutItem.styled.ts",
+        "components/Layout/Layout.tsx",
+        "components/ProductCard/ProductCard.styled.ts",
+        "components/Recommendations/Recommendations.tsx",
+        "pages/cart/checkout/[orderId]/index.tsx",
+        "pages/cart/index.tsx",
+        "pages/index.tsx",
+        "pages/product/[productId]/index.tsx",
+        "styles/Checkout.styled.ts",
+        "styles/ProductDetail.styled.ts"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/",
+        "/cart",
+        "/cart/checkout/[orderId]",
+        "/product/[productId]"
+      ],
+      "grep": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "wrapperHit": true,
+        "hitFiles": [
+          "components/Ad/Ad.styled.ts",
+          "components/Ad/Ad.tsx",
+          "components/Banner/Banner.styled.ts",
+          "components/Banner/Banner.tsx",
+          "components/Cart/CartDetail.tsx",
+          "components/Cart/EmptyCart.tsx",
+          "components/CartDropdown/CartDropdown.styled.ts",
+          "components/CartDropdown/CartDropdown.tsx",
+          "components/CartDropdown/index.ts",
+          "components/CartIcon/CartIcon.styled.ts",
+          "components/CartIcon/CartIcon.tsx",
+          "components/CartItems/CartItem.tsx",
+          "components/CartItems/CartItems.styled.ts",
+          "components/CartItems/CartItems.tsx",
+          "components/CartItems/index.ts",
+          "components/CheckoutForm/CheckoutForm.styled.ts",
+          "components/CheckoutForm/CheckoutForm.tsx",
+          "components/CheckoutItem/CheckoutItem.styled.ts",
+          "components/CheckoutItem/CheckoutItem.tsx",
+          "components/CheckoutItem/index.ts",
+          "components/CurrencySwitcher/CurrencySwitcher.styled.ts",
+          "components/CurrencySwitcher/CurrencySwitcher.tsx",
+          "components/Header/Header.styled.ts",
+          "components/Header/Header.tsx",
+          "components/Header/index.ts",
+          "components/Layout/Layout.tsx",
+          "components/Layout/index.ts",
+          "components/ProductCard/ProductCard.styled.ts",
+          "components/ProductCard/ProductCard.tsx",
+          "components/ProductCard/index.ts",
+          "components/ProductList/ProductList.tsx",
+          "components/ProductPrice/ProductPrice.tsx",
+          "components/ProductPrice/index.ts",
+          "components/Recommendations/Recommendations.styled.ts",
+          "components/Recommendations/Recommendations.tsx",
+          "components/Recommendations/index.ts",
+          "cypress/e2e/Checkout.cy.ts",
+          "cypress/e2e/CheckoutPaymentFailure.cy.ts",
+          "cypress/e2e/Home.cy.ts",
+          "cypress/e2e/ProductDetail.cy.ts",
+          "gateways/Api.gateway.ts",
+          "gateways/http/Shipping.gateway.ts",
+          "gateways/rpc/Cart.gateway.ts",
+          "pages/404.tsx",
+          "pages/500.tsx",
+          "pages/_app.tsx",
+          "pages/api/cart.ts",
+          "pages/api/checkout.ts",
+          "pages/api/recommendations.ts",
+          "pages/api/shipping.ts",
+          "pages/cart/checkout/[orderId]/index.tsx",
+          "pages/cart/index.tsx",
+          "pages/index.tsx",
+          "pages/product/[productId]/index.tsx",
+          "protos/demo.ts",
+          "providers/Cart.provider.tsx",
+          "styles/Cart.styled.ts",
+          "styles/Checkout.styled.ts",
+          "styles/Error.styled.ts",
+          "styles/Home.styled.ts",
+          "styles/ProductDetail.styled.ts",
+          "types/Cart.ts",
+          "utils/enums/CypressFields.ts"
+        ],
+        "searched": [
+          {
+            "file": "components/CartDropdown/CartDropdown.styled.ts",
+            "importPath": "CartDropdown.styled",
+            "names": [
+              "CartDropdown",
+              "Title",
+              "ItemList",
+              "Item",
+              "ItemImage",
+              "ItemName",
+              "ItemDetails",
+              "ItemQuantity",
+              "CartButton",
+              "ContentWrapper",
+              "Header",
+              "EmptyCart"
+            ]
+          },
+          {
+            "file": "components/CartDropdown/CartDropdown.tsx",
+            "importPath": "CartDropdown",
+            "names": [
+              "CartDropdown"
+            ]
+          },
+          {
+            "file": "components/CartItems/CartItems.styled.ts",
+            "importPath": "CartItems.styled",
+            "names": [
+              "CartItems",
+              "CardItemsHeader",
+              "CartItemImage",
+              "CartItem",
+              "CartItemDetails",
+              "NameContainer",
+              "PriceContainer",
+              "DataRow",
+              "TotalText"
+            ]
+          },
+          {
+            "file": "components/CartItems/CartItems.tsx",
+            "importPath": "CartItems",
+            "names": [
+              "CartItems"
+            ]
+          },
+          {
+            "file": "components/CheckoutItem/CheckoutItem.styled.ts",
+            "importPath": "CheckoutItem.styled",
+            "names": [
+              "CheckoutItem",
+              "ItemDetails",
+              "Details",
+              "ItemName",
+              "ShippingData",
+              "Status",
+              "ItemImage",
+              "SeeMore"
+            ]
+          },
+          {
+            "file": "components/Layout/Layout.tsx",
+            "importPath": "Layout",
+            "names": [
+              "Layout"
+            ]
+          },
+          {
+            "file": "components/ProductCard/ProductCard.styled.ts",
+            "importPath": "ProductCard.styled",
+            "names": [
+              "Link",
+              "Image",
+              "ProductCard",
+              "ProductName",
+              "ProductPrice"
+            ]
+          },
+          {
+            "file": "components/Recommendations/Recommendations.tsx",
+            "importPath": "Recommendations",
+            "names": [
+              "Recommendations"
+            ]
+          },
+          {
+            "file": "pages/cart/checkout/[orderId]/index.tsx",
+            "importPath": "[orderId]",
+            "names": [
+              "Checkout"
+            ]
+          },
+          {
+            "file": "pages/cart/index.tsx",
+            "importPath": "cart",
+            "names": [
+              "Cart"
+            ]
+          },
+          {
+            "file": "pages/index.tsx",
+            "importPath": "pages",
+            "names": [
+              "Home"
+            ]
+          },
+          {
+            "file": "pages/product/[productId]/index.tsx",
+            "importPath": "[productId]",
+            "names": [
+              "ProductDetail"
+            ]
+          },
+          {
+            "file": "styles/Checkout.styled.ts",
+            "importPath": "Checkout.styled",
+            "names": [
+              "Checkout",
+              "Container",
+              "LeftColumn",
+              "SectionTitle",
+              "RightColumn",
+              "ItemsSection",
+              "Title",
+              "Subtitle",
+              "OrderInfo",
+              "InfoLabel",
+              "InfoValue",
+              "AddressText",
+              "ItemList",
+              "OrderItem",
+              "ItemImage",
+              "ItemDetails",
+              "ItemName",
+              "ItemQuantity",
+              "ItemPrice",
+              "OrderSummary",
+              "SummaryRow",
+              "TotalRow",
+              "TotalLabel",
+              "TotalAmount",
+              "ButtonContainer",
+              "DataRow"
+            ]
+          },
+          {
+            "file": "styles/ProductDetail.styled.ts",
+            "importPath": "ProductDetail.styled",
+            "names": [
+              "ProductDetail",
+              "Container",
+              "Image",
+              "Details",
+              "AddToCart",
+              "Name",
+              "Text",
+              "Description",
+              "ProductPrice"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 151,
+        "filesHit": 94
+      },
+      "graph": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 8
+      }
+    },
+    {
+      "id": "pr-814",
+      "title": "shipping amount is wrong",
+      "pr": 814,
+      "sha": "a155ea3c77",
+      "bugScreen": "/cart",
+      "changedFiles": [
+        "components/CartItems/CartItems.tsx"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/cart"
+      ],
+      "grep": {
+        "found": 0,
+        "hits": 0,
+        "missed": [
+          "/cart"
+        ],
+        "falseAlarms": [],
+        "screens": [],
+        "reachedBugScreen": false,
+        "wrapperHit": false,
+        "hitFiles": [
+          "components/Cart/CartDetail.tsx",
+          "components/CartItems/CartItem.tsx",
+          "components/CartItems/CartItems.styled.ts",
+          "components/CartItems/CartItems.tsx",
+          "components/CartItems/index.ts"
+        ],
+        "searched": [
+          {
+            "file": "components/CartItems/CartItems.tsx",
+            "importPath": "CartItems",
+            "names": [
+              "CartItems"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 0,
+        "hits": 0,
+        "missed": [
+          "/cart"
+        ],
+        "falseAlarms": [],
+        "screens": [],
+        "reachedBugScreen": false
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [
+          "/",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 151,
+        "filesHit": 94
+      },
+      "graph": {
+        "found": 1,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/cart"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 2
+      }
+    },
+    {
+      "id": "pr-799",
+      "title": "shipping does not update after adding an item",
+      "pr": 799,
+      "sha": "aa38fcea7a",
+      "bugScreen": "/cart",
+      "changedFiles": [
+        "components/CartItems/CartItems.tsx"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/cart"
+      ],
+      "grep": {
+        "found": 0,
+        "hits": 0,
+        "missed": [
+          "/cart"
+        ],
+        "falseAlarms": [],
+        "screens": [],
+        "reachedBugScreen": false,
+        "wrapperHit": false,
+        "hitFiles": [
+          "components/Cart/CartDetail.tsx",
+          "components/CartItems/CartItem.tsx",
+          "components/CartItems/CartItems.styled.ts",
+          "components/CartItems/CartItems.tsx",
+          "components/CartItems/index.ts"
+        ],
+        "searched": [
+          {
+            "file": "components/CartItems/CartItems.tsx",
+            "importPath": "CartItems",
+            "names": [
+              "CartItems"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 0,
+        "hits": 0,
+        "missed": [
+          "/cart"
+        ],
+        "falseAlarms": [],
+        "screens": [],
+        "reachedBugScreen": false
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [
+          "/",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 151,
+        "filesHit": 94
+      },
+      "graph": {
+        "found": 1,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/cart"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 2
+      }
+    },
+    {
+      "id": "pr-522",
+      "title": "cart shows the wrong currency",
+      "pr": 522,
+      "sha": "cf4bbbfebf",
+      "bugScreen": "/cart",
+      "changedFiles": [
+        "components/CartItems/CartItems.tsx",
+        "gateways/Api.gateway.ts",
+        "pages/api/shipping.ts",
+        "services/ProductCatalog.service.ts"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/",
+        "/cart",
+        "/cart/checkout/[orderId]",
+        "/product/[productId]"
+      ],
+      "grep": {
+        "found": 2,
+        "hits": 2,
+        "missed": [
+          "/cart",
+          "/cart/checkout/[orderId]"
+        ],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": false,
+        "wrapperHit": false,
+        "hitFiles": [
+          "components/Cart/CartDetail.tsx",
+          "components/CartItems/CartItem.tsx",
+          "components/CartItems/CartItems.styled.ts",
+          "components/CartItems/CartItems.tsx",
+          "components/CartItems/index.ts",
+          "gateways/Api.gateway.ts",
+          "pages/api/cart.ts",
+          "pages/api/checkout.ts",
+          "pages/api/products/[productId]/index.ts",
+          "pages/api/products/index.ts",
+          "pages/api/recommendations.ts",
+          "pages/api/shipping.ts",
+          "pages/index.tsx",
+          "pages/product/[productId]/index.tsx",
+          "providers/Ad.provider.tsx",
+          "providers/Cart.provider.tsx",
+          "providers/Currency.provider.tsx",
+          "services/ProductCatalog.service.ts"
+        ],
+        "searched": [
+          {
+            "file": "components/CartItems/CartItems.tsx",
+            "importPath": "CartItems",
+            "names": [
+              "CartItems"
+            ]
+          },
+          {
+            "file": "gateways/Api.gateway.ts",
+            "importPath": "Api.gateway",
+            "names": [
+              "ApiGateway"
+            ]
+          },
+          {
+            "file": "pages/api/shipping.ts",
+            "importPath": "shipping",
+            "names": []
+          },
+          {
+            "file": "services/ProductCatalog.service.ts",
+            "importPath": "ProductCatalog.service",
+            "names": []
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 2,
+        "hits": 2,
+        "missed": [
+          "/cart",
+          "/cart/checkout/[orderId]"
+        ],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": false
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 151,
+        "filesHit": 94
+      },
+      "graph": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 6
+      }
+    },
+    {
+      "id": "pr-2684",
+      "title": "order page item total is wrong",
+      "pr": 2684,
+      "sha": "5494a24475",
+      "bugScreen": "/cart/checkout/[orderId]",
+      "changedFiles": [
+        "pages/cart/checkout/[orderId]/index.tsx"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/cart/checkout/[orderId]"
+      ],
+      "grep": {
+        "found": 1,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/cart/checkout/[orderId]"
+        ],
+        "reachedBugScreen": true,
+        "wrapperHit": false,
+        "hitFiles": [
+          "cypress/e2e/Checkout.cy.ts",
+          "cypress/e2e/CheckoutPaymentFailure.cy.ts",
+          "pages/api/checkout.ts",
+          "pages/cart/checkout/[orderId]/index.tsx",
+          "styles/Checkout.styled.ts"
+        ],
+        "searched": [
+          {
+            "file": "pages/cart/checkout/[orderId]/index.tsx",
+            "importPath": "[orderId]",
+            "names": [
+              "Checkout"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 1,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/cart/checkout/[orderId]"
+        ],
+        "reachedBugScreen": true
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [
+          "/",
+          "/cart",
+          "/product/[productId]"
+        ],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 151,
+        "filesHit": 94
+      },
+      "graph": {
+        "found": 1,
+        "hits": 1,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/cart/checkout/[orderId]"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 1
+      }
+    },
+    {
+      "id": "pr-3291",
+      "title": "broken product image",
+      "pr": 3291,
+      "sha": "60d18e40e8",
+      "bugScreen": "/product/[productId]",
+      "changedFiles": [
+        "components/CartDropdown/CartDropdown.styled.ts",
+        "components/CartDropdown/CartDropdown.tsx",
+        "components/CartItems/CartItem.tsx",
+        "components/CheckoutItem/CheckoutItem.tsx",
+        "components/ProductCard/ProductCard.tsx",
+        "cypress/e2e/ProductDetail.cy.ts",
+        "pages/product/[productId]/index.tsx",
+        "styles/ProductDetail.styled.ts"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/",
+        "/cart",
+        "/cart/checkout/[orderId]",
+        "/product/[productId]"
+      ],
+      "grep": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "wrapperHit": false,
+        "hitFiles": [
+          "components/Banner/Banner.styled.ts",
+          "components/Banner/Banner.tsx",
+          "components/Cart/CartDetail.tsx",
+          "components/Cart/EmptyCart.tsx",
+          "components/CartDropdown/CartDropdown.styled.ts",
+          "components/CartDropdown/CartDropdown.tsx",
+          "components/CartDropdown/index.ts",
+          "components/CartIcon/CartIcon.styled.ts",
+          "components/CartIcon/CartIcon.tsx",
+          "components/CartItems/CartItem.tsx",
+          "components/CartItems/CartItems.styled.ts",
+          "components/CartItems/CartItems.tsx",
+          "components/CheckoutForm/CheckoutForm.styled.ts",
+          "components/CheckoutForm/CheckoutForm.tsx",
+          "components/CheckoutItem/CheckoutItem.styled.ts",
+          "components/CheckoutItem/CheckoutItem.tsx",
+          "components/CheckoutItem/index.ts",
+          "components/CurrencySwitcher/CurrencySwitcher.styled.ts",
+          "components/CurrencySwitcher/CurrencySwitcher.tsx",
+          "components/Header/Header.styled.ts",
+          "components/Header/Header.tsx",
+          "components/Header/index.ts",
+          "components/Layout/Layout.tsx",
+          "components/ProductCard/ProductCard.styled.ts",
+          "components/ProductCard/ProductCard.tsx",
+          "components/ProductCard/index.ts",
+          "components/ProductList/ProductList.tsx",
+          "components/ProductPrice/ProductPrice.tsx",
+          "components/ProductPrice/index.ts",
+          "components/Recommendations/Recommendations.styled.ts",
+          "components/Recommendations/Recommendations.tsx",
+          "cypress/e2e/Checkout.cy.ts",
+          "cypress/e2e/Home.cy.ts",
+          "cypress/e2e/ProductDetail.cy.ts",
+          "gateways/Api.gateway.ts",
+          "gateways/http/Shipping.gateway.ts",
+          "gateways/rpc/Cart.gateway.ts",
+          "pages/404.tsx",
+          "pages/500.tsx",
+          "pages/api/shipping.ts",
+          "pages/cart/checkout/[orderId]/index.tsx",
+          "pages/cart/index.tsx",
+          "pages/index.tsx",
+          "pages/product/[productId]/index.tsx",
+          "protos/demo.ts",
+          "providers/Cart.provider.tsx",
+          "styles/Cart.styled.ts",
+          "styles/Checkout.styled.ts",
+          "styles/Error.styled.ts",
+          "styles/Home.styled.ts",
+          "styles/ProductDetail.styled.ts",
+          "utils/enums/CypressFields.ts"
+        ],
+        "searched": [
+          {
+            "file": "components/CartDropdown/CartDropdown.styled.ts",
+            "importPath": "CartDropdown.styled",
+            "names": [
+              "CartDropdown",
+              "Title",
+              "ItemList",
+              "Item",
+              "ItemImage",
+              "ItemName",
+              "ItemDetails",
+              "ItemQuantity",
+              "CartButton",
+              "ContentWrapper",
+              "Header",
+              "EmptyCart"
+            ]
+          },
+          {
+            "file": "components/CartDropdown/CartDropdown.tsx",
+            "importPath": "CartDropdown",
+            "names": [
+              "CartDropdown"
+            ]
+          },
+          {
+            "file": "components/CartItems/CartItem.tsx",
+            "importPath": "CartItem",
+            "names": [
+              "CartItem"
+            ]
+          },
+          {
+            "file": "components/CheckoutItem/CheckoutItem.tsx",
+            "importPath": "CheckoutItem",
+            "names": [
+              "CheckoutItem"
+            ]
+          },
+          {
+            "file": "components/ProductCard/ProductCard.tsx",
+            "importPath": "ProductCard",
+            "names": [
+              "ProductCard"
+            ]
+          },
+          {
+            "file": "cypress/e2e/ProductDetail.cy.ts",
+            "importPath": "ProductDetail.cy",
+            "names": []
+          },
+          {
+            "file": "pages/product/[productId]/index.tsx",
+            "importPath": "[productId]",
+            "names": [
+              "ProductDetail"
+            ]
+          },
+          {
+            "file": "styles/ProductDetail.styled.ts",
+            "importPath": "ProductDetail.styled",
+            "names": [
+              "ProductDetail",
+              "Container",
+              "Image",
+              "Details",
+              "AddToCart",
+              "Name",
+              "Text",
+              "Description",
+              "ProductPrice"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 1,
+        "hits": 1,
+        "missed": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]"
+        ],
+        "falseAlarms": [],
+        "screens": [
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 151,
+        "filesHit": 94
+      },
+      "graph": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 3
+      }
+    },
+    {
+      "id": "pr-670",
+      "title": "cart dropdown looks broken",
+      "pr": 670,
+      "sha": "0417b446e8",
+      "bugScreen": "/",
+      "changedFiles": [
+        "components/CartDropdown/CartDropdown.styled.ts",
+        "components/CartDropdown/CartDropdown.tsx",
+        "pages/_document.tsx"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/",
+        "/cart",
+        "/cart/checkout/[orderId]",
+        "/product/[productId]"
+      ],
+      "grep": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "wrapperHit": true,
+        "hitFiles": [
+          "components/Banner/Banner.styled.ts",
+          "components/Banner/Banner.tsx",
+          "components/Cart/CartDetail.tsx",
+          "components/Cart/EmptyCart.tsx",
+          "components/CartDropdown/CartDropdown.styled.ts",
+          "components/CartDropdown/CartDropdown.tsx",
+          "components/CartDropdown/index.ts",
+          "components/CartIcon/CartIcon.tsx",
+          "components/CheckoutForm/CheckoutForm.styled.ts",
+          "components/CheckoutForm/CheckoutForm.tsx",
+          "components/CheckoutItem/CheckoutItem.styled.ts",
+          "components/CheckoutItem/CheckoutItem.tsx",
+          "components/Header/Header.styled.ts",
+          "components/Header/Header.tsx",
+          "components/Header/index.ts",
+          "components/Layout/Layout.tsx",
+          "components/Recommendations/Recommendations.styled.ts",
+          "components/Recommendations/Recommendations.tsx",
+          "pages/404.tsx",
+          "pages/500.tsx",
+          "pages/_document.tsx",
+          "pages/cart/checkout/[orderId]/index.tsx",
+          "pages/cart/index.tsx",
+          "protos/demo.ts",
+          "styles/Cart.styled.ts",
+          "styles/Checkout.styled.ts",
+          "utils/enums/CypressFields.ts"
+        ],
+        "searched": [
+          {
+            "file": "components/CartDropdown/CartDropdown.styled.ts",
+            "importPath": "CartDropdown.styled",
+            "names": [
+              "CartDropdown",
+              "Title",
+              "ItemList",
+              "Item",
+              "ItemImage",
+              "ItemName",
+              "ItemDetails",
+              "ItemQuantity",
+              "CartButton",
+              "ContentWrapper",
+              "Header",
+              "EmptyCart"
+            ]
+          },
+          {
+            "file": "components/CartDropdown/CartDropdown.tsx",
+            "importPath": "CartDropdown",
+            "names": [
+              "CartDropdown"
+            ]
+          },
+          {
+            "file": "pages/_document.tsx",
+            "importPath": "_document",
+            "names": [
+              "MyDocument"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 153,
+        "filesHit": 95
+      },
+      "graph": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 2
+      }
+    },
+    {
+      "id": "pr-3739",
+      "title": "payment failure shows no useful error",
+      "pr": 3739,
+      "sha": "586dd1c66a",
+      "bugScreen": "/cart",
+      "changedFiles": [
+        "pages/api/checkout.ts",
+        "utils/Request.ts"
+      ],
+      "notInTodaysTree": [],
+      "truth": [
+        "/",
+        "/cart",
+        "/cart/checkout/[orderId]",
+        "/product/[productId]"
+      ],
+      "grep": {
+        "found": 0,
+        "hits": 0,
+        "missed": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "falseAlarms": [],
+        "screens": [],
+        "reachedBugScreen": false,
+        "wrapperHit": false,
+        "hitFiles": [
+          "components/ProductCard/ProductCard.tsx",
+          "cypress/e2e/CheckoutPaymentFailure.cy.ts",
+          "cypress/e2e/ProductDetail.cy.ts",
+          "gateways/Api.gateway.ts",
+          "pages/api/checkout.ts",
+          "protos/demo.ts",
+          "utils/Request.ts",
+          "utils/telemetry/InstrumentationMiddleware.ts"
+        ],
+        "searched": [
+          {
+            "file": "pages/api/checkout.ts",
+            "importPath": "checkout",
+            "names": []
+          },
+          {
+            "file": "utils/Request.ts",
+            "importPath": "Request",
+            "names": [
+              "request"
+            ]
+          }
+        ]
+      },
+      "grepImportsOnly": {
+        "found": 0,
+        "hits": 0,
+        "missed": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "falseAlarms": [],
+        "screens": [],
+        "reachedBugScreen": false
+      },
+      "grepRepeated": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "searches": 155,
+        "filesHit": 96
+      },
+      "graph": {
+        "found": 4,
+        "hits": 4,
+        "missed": [],
+        "falseAlarms": [],
+        "screens": [
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]",
+          "/product/[productId]"
+        ],
+        "reachedBugScreen": true,
+        "queryMs": 5
+      }
+    }
+  ]
+}

@@ -19,6 +19,15 @@ Written so you don't have to find them.
 - **Static imports only.** The scanner follows `import` statements and tsconfig aliases. `next/dynamic` by string, lazy registries and Vue/Svelte are not covered.
 - **The first version broke on real apps.** It didn't read tsconfig `"@/*"` paths (a regex comment-stripper ate them), and it missed App Router layouts. Both were found on taxonomy/commerce and fixed; shop parity stayed 43/43.
 
+## Graph vs grep: what the baseline does not prove
+`npm run baseline` ([results/baseline.json](results/baseline.json)): one-hop grep missed 11 of 32 affected screens, the graph missed 0. Read these before quoting it.
+1. **Grep tied the graph on 5 of 11 cases** (#3521, #2660, #2684, #3291, #670): same screens, no misses, no false alarms. When a fix edits a page file, a file a page imports directly, or `_app`/`_document`, plain text search is enough.
+2. **Grep repeated until nothing new also misses nothing.** It found all 32 screens, but it took about 150 searches per case and flagged every screen every time (12 false alarms, all on the 4 single-screen cases). With an import-path-only search and some judgement, a careful person would do better than our mechanical version.
+3. **The graph's 0 missed / 0 false alarms is partly by construction.** The truth (TypeScript's module resolver, per-page bundle closure) is code we wrote separately from the scanner, but it follows the same idea: imports. A bug that reaches a screen another way (an API response, a CSS class, a feature flag, a dynamic import by string) is outside both. Example: #3739 changes `pages/api/checkout.ts`; neither method links that API file to the checkout form that calls it.
+4. **Only 4 screens.** 7 of the 11 fixes really reach all 4, so "flag every screen" would also find all 32 (with 12 false alarms). The graph's edge shows on the 4 single-screen cases (no false alarms) and against one-hop grep (no misses). A bigger app is a better test; we did not run this baseline on vercel/commerce.
+5. **We did not tune the grep down.** Its exported-name search and the "a hit on `_app` means every screen" rule both help grep. Without the name search, grep finds 18 of 32 (14 missed).
+6. **Same tree as the backtest:** every case is checked at shop tag 3.1.0, not at each fix's parent commit (all 11 fixes' files still exist there).
+
 ## What is simulated
 
 1. **Sessions are simulated**, not recorded from real people. They follow the shop's own load generator (`locustfile.py`, parsed at run time), with two deviations:
