@@ -57,7 +57,7 @@ Every shake gets its own tiny Relate graph: the screen she saw, the code that dr
 
 **Measured against plain text search:** on 11 real fixes, one-hop `git grep` missed 11 of 32 affected screens (and the screen the user saw in 6 of 11); the Relate graph missed 0, with 0 false alarms (`npm run baseline`).
 
-**And you can use it on your own repo today.** One command scans any Next.js or React app. A GitHub Action puts a verdict on every pull request (BLOCK fails the check, HOLD waits for a person's label). An MCP server lets your coding agent ask for its scope and check its own patch. A `shakefix.json` lists the code that always needs a human: doses, payments, auth.
+**And you can use it on your own repo today.** One command scans any Next.js or React app. A GitHub Action puts a verdict on every pull request (BLOCK fails the check, HOLD waits for a person's label). See it on a real PR: https://github.com/spacenos-cto/shakefix-relate/pull/1 An MCP server lets your coding agent ask for its scope and check its own patch. A `shakefix.json` lists the code that always needs a human: doses, payments, auth.
 
 ### How we built it
 - **The code layer:** the TypeScript compiler API reads the app into Relate: screens, components, files, functions, tests and API routes.
@@ -128,6 +128,7 @@ ShakeFix's base (shake SDK, GitLab agents, Second Opinion) was built before 11 N
 - Try it (no install): https://spacenos-cto.github.io/shakefix-relate/web/
 - Run it on your repo: https://spacenos-cto.github.io/shakefix-relate/web/use.html
 - Repo (topic `relate`): https://github.com/spacenos-cto/shakefix-relate
+- The GitHub Action on a real PR: https://github.com/spacenos-cto/shakefix-relate/pull/1
 - Video: https://youtu.be/4AQUQqbiqfU
 
 ## YouTube (upload `Hackathons/Relate_Neo4j/video/ShakeFix-Relate_demo_FINAL_product_2026-12-09.mp4`, 1:59, unlisted or public)

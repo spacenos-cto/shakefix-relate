@@ -88,7 +88,7 @@ npx github:spacenos-cto/shakefix-relate check --base origin/main               #
 | Where | How | What happens |
 |---|---|---|
 | **Terminal** | `bin/shakefix.mjs` (`scan`, `check`, `scope`, `gate`) | ALLOW / HOLD / BLOCK per file and function, with the reason. Exit code 0 / 2 / 1 |
-| **CI** | GitHub Action ([action.yml](action.yml)) | Every PR gets a blast-radius comment. A PR with `ShakeFix: /cart CartItem` in its description is gated: BLOCK fails the check, HOLD waits for the `shakefix-approved` label |
+| **CI** | GitHub Action ([action.yml](action.yml)). **See it on a real PR: [spacenos-cto/shakefix-relate/pull/1](https://github.com/spacenos-cto/shakefix-relate/pull/1)** | Every PR gets a blast-radius comment. A PR with `ShakeFix: /cart CartItem` in its description is gated: BLOCK fails the check, HOLD waits for the `shakefix-approved` label |
 | **Coding agent** | MCP: `claude mcp add shakefix -- npx github:spacenos-cto/shakefix-relate mcp` | The agent lists screens, asks for its scope, and checks its own patch |
 | **Your rules** | `shakefix.json` `{ "protected": ["src/**/dosing/**"] }` | Protected paths always wait for a person |
 
@@ -100,6 +100,7 @@ How we know the generic version is right:
   - 5 of the 9 HOLDs are in scope and held only because commerce has no tests.
   - 4 are shared footer/navbar code, held with the other screens named.
   - The BLOCK is a miss: the fix changed a child component ([MISSES.md](MISSES.md)).
+- **The Action on a real PR: https://github.com/spacenos-cto/shakefix-relate/pull/1** ([workflow](.github/workflows/shakefix-demo.yml), on a copy of the shop's frontend in [`demo/shop/`](demo/shop/SHAKEFIX_DEMO.md)). The PR is candidate patch P03: it fixes the cart price by changing the shared `ProductPrice` formatter. The Action posted its report and gated it **HOLD**, naming the 3 other screens; the check stays red until a person adds the `shakefix-approved` label. The first run also caught a real bug in our `action.yml` (an unquoted `default:` that GitHub refused to parse); fixed in 39194fd.
 - **The Action, tested locally** on a git copy of the shop:
   - The good fix passes.
   - A no-test fix and a shared-file fix are held.
