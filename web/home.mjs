@@ -10,6 +10,19 @@ const fmt = n => Number(n).toLocaleString("en-US");
 const pill = v => `<span class="pill ${v}">${v}</span>`;
 const theme = new URLSearchParams(location.search).get("theme");
 if (theme) document.documentElement.dataset.theme = theme;
+// product preview tabs
+for (const b of document.querySelectorAll(".wtabs button")) b.onclick = () => {
+  document.querySelectorAll(".wtabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".win .pane").forEach(p => p.classList.toggle("on", p.id === b.dataset.pane));
+};
+// copy buttons on install commands
+for (const box of document.querySelectorAll(".install")) {
+  const pre = box.querySelector("pre"), b = document.createElement("button");
+  const ico = id => `<svg class="i sm"><use href="icons.svg#${id}"/></svg>`;
+  b.className = "copy"; b.type = "button"; b.innerHTML = `${ico("copy")}Copy`;
+  b.onclick = async () => { try { await navigator.clipboard.writeText(pre.textContent.replace(/^\$\s*/, "")); } catch {} b.classList.add("done"); b.innerHTML = `${ico("check")}Copied`; setTimeout(() => { b.classList.remove("done"); b.innerHTML = `${ico("copy")}Copy`; }, 1600); };
+  box.appendChild(b);
+}
 let statements = 0;
 class Graph {
   constructor() { this.db = new RelateDb(); }

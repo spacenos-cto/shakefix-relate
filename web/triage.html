@@ -87,10 +87,11 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" style="text-decoration:none"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</a>
-    <nav class="tabs"><a href="./"><svg class="i"><use href="icons.svg#home"/></svg>Home</a><a class="on" href="triage.html"><svg class="i"><use href="icons.svg#list"/></svg>Triage</a><a href="case.html"><svg class="i"><use href="icons.svg#case"/></svg>Case #1</a><a href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>Run on your repo</a></nav>
+    <nav class="tabs"><a href="./">Overview</a><a class="on" href="triage.html">Live demo</a><a href="case.html">Case study</a><a href="use.html">Get started</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md">Docs</a></nav>
     <div class="spacer"></div>
     <div class="engine"><span class="dot" id="dot"></span><span id="engine">Starting Relate WASM…</span></div>
     <a class="ghbtn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg><span>GitHub</span></a>
+    <a class="getstarted" href="use.html"><svg class="i sm"><use href="icons.svg#terminal"/></svg><span>Get started</span></a>
   </div>
 </header>
 <main class="wrap">
@@ -119,6 +120,17 @@
   </div>
   <p class="note">Case #1 is the measured run (one injected bug, 1,450 silent victims found, 0 missed). The other ten are <b>real fixes from the OpenTelemetry Astronomy Shop's git history</b>, replayed as if a user had shaken on the screen where the bug showed (screen and component labelled by hand from each commit subject); their verdict is for the files the real human fix changed. Exposure = sessions, out of 4,000 simulated from the shop's own load model, that opened a screen drawing that component (one Cypher query, computed by <code>npm run proof</code>). Source: <a href="https://github.com/spacenos-cto/shakefix-relate">github.com/spacenos-cto/shakefix-relate</a>.</p>
 </main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="about"><a class="brand" href="./"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</a><p>The scope gate for AI-written fixes. One shake, the graph decides. Built on Relate, the embedded graph database.</p></div>
+      <div><h5>Product</h5><a href="use.html">Get started</a><a href="triage.html">Live demo</a><a href="case.html">Case study</a><a href="use.html#proof">How we test it</a></div>
+      <div><h5>Resources</h5><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md">Docs</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/CLAIMS.md">Claims and evidence</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/MISSES.md">Misses and limits</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/results/RESULTS.md">Results</a></div>
+      <div><h5>Project</h5><a href="https://github.com/spacenos-cto/shakefix-relate">GitHub</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/LICENSE">Apache-2.0 license</a><a href="https://github.com/relatedb/relate">Relate</a></div>
+    </div>
+    <div class="fbot"><span>Every number on this site is reproduced by <code>npm run proof</code>. Sessions are simulated; Margaret is an illustration.</span><span>© 2026 ShakeFix + Relate</span></div>
+  </div>
+</footer>
 <script type="module" src="triage.mjs"></script>
 </body>
 </html>

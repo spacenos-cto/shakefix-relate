@@ -4,304 +4,467 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230d1321%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2718%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27 font-weight=%27700%27%3ES%3C/text%3E%3C/svg%3E">
-<title>ShakeFix + Relate: one shake, the graph decides</title>
-<meta name="description" content="A user shakes their phone at a wrong number. A throwaway Relate graph decides what the AI fix may touch, then finds everyone else who saw it. Open source: run it on your own Next.js/React repo, in CI, or inside your coding agent.">
+<title>ShakeFix: the scope gate for AI-written fixes, powered by Relate</title>
+<meta name="description" content="When a user reports a bug, ShakeFix builds a throwaway Relate graph of your app, decides what the AI's fix may touch, and finds every user who saw the same bug and said nothing. Open source. CLI, GitHub Action, MCP.">
+<meta property="og:title" content="ShakeFix + Relate: one shake, the graph decides">
+<meta property="og:description" content="The scope gate for AI-written fixes. 1,450 silent victims found, 0 missed. Open source, runs locally, powered by Relate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f4f5f7; --surface: #ffffff; --surface-2: #f8f9fb; --ink: #0d1321; --ink-2: #2b3445; --muted: #667085; --faint: #98a2b3;
-    --line: #e4e7ec; --line-2: #eef0f3; --accent: #1652f0; --accent-soft: #e9efff;
+    --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f8f9fb; --ink: #0d1321; --ink-2: #2b3445; --muted: #5d6779; --faint: #98a2b3;
+    --line: #e4e7ec; --line-2: #eef0f3; --accent: #1652f0; --accent-2: #6d3df5; --accent-soft: #e9efff;
     --allow: #13795b; --allow-bg: #e6f4ee; --hold: #a15c00; --hold-bg: #fff3dc; --block: #c4321f; --block-bg: #fdeceb;
-    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 24px rgba(16,24,40,.06);
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 28px rgba(16,24,40,.07);
     --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-    --bg: #0e1116; --surface: #161a21; --surface-2: #1b2029; --ink: #eef1f6; --ink-2: #c9d0db; --muted: #9aa4b2; --faint: #6b7686;
-    --line: #2a313c; --line-2: #222832; --accent: #6d97ff; --accent-soft: #1d2a4a;
+    --bg: #0b0e13; --surface: #141820; --surface-2: #191e28; --ink: #eef1f6; --ink-2: #c9d0db; --muted: #9aa4b2; --faint: #6b7686;
+    --line: #262d38; --line-2: #1f252f; --accent: #6d97ff; --accent-2: #a68bff; --accent-soft: #1b2745;
     --allow: #4cc38a; --allow-bg: #15302a; --hold: #f0b44c; --hold-bg: #3a2c12; --block: #ff7a66; --block-bg: #3d1d1a; --shadow: none; } }
-  :root[data-theme="dark"] { --bg: #0e1116; --surface: #161a21; --surface-2: #1b2029; --ink: #eef1f6; --ink-2: #c9d0db; --muted: #9aa4b2; --faint: #6b7686;
-    --line: #2a313c; --line-2: #222832; --accent: #6d97ff; --accent-soft: #1d2a4a;
+  :root[data-theme="dark"] { --bg: #0b0e13; --surface: #141820; --surface-2: #191e28; --ink: #eef1f6; --ink-2: #c9d0db; --muted: #9aa4b2; --faint: #6b7686;
+    --line: #262d38; --line-2: #1f252f; --accent: #6d97ff; --accent-2: #a68bff; --accent-soft: #1b2745;
     --allow: #4cc38a; --allow-bg: #15302a; --hold: #f0b44c; --hold-bg: #3a2c12; --block: #ff7a66; --block-bg: #3d1d1a; --shadow: none; }
   * { box-sizing: border-box; }
   html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); }
   code, .mono { font-family: var(--mono); font-size: .88em; }
   a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
-  header.top { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
-  header.top .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 17px; color: var(--ink); }
-  .brand .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 14px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+  header.top { background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  header.top .wrap { display: flex; align-items: center; gap: 16px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 17px; }
+  .brand .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 14px; }
   .brand .plus { color: var(--faint); font-weight: 500; }
-  .tabs { display: flex; gap: 4px; margin-left: 10px; }
-  .tabs a { font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 8px; }
-  .tabs a.on { color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); }
+  .tabs { display: flex; gap: 2px; margin-left: 12px; }
+  .tabs a { font-size: 14px; font-weight: 600; color: var(--muted); padding: 7px 12px; border-radius: 8px; }
+  .tabs a.on { color: var(--ink); background: var(--surface-2); }
   .tabs a:hover { text-decoration: none; color: var(--ink); }
   .spacer { flex: 1; }
-  .engine { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; background: var(--surface-2); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hold); } .dot.live { background: var(--allow); }
-  .gh { font-size: 13.5px; font-weight: 600; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; color: var(--ink); background: var(--surface); }
-  .gh:hover { text-decoration: none; border-color: var(--ink); }
+  .engine { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hold); flex: none; } .dot.live { background: var(--allow); box-shadow: 0 0 0 3px color-mix(in srgb, var(--allow) 25%, transparent); }
+  .getstarted { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; padding: 7px 13px; border-radius: 9px; background: var(--ink); color: var(--surface); white-space: nowrap; }
+  .getstarted:hover { text-decoration: none; opacity: .9; }
 
-  section { margin: 56px 0; }
-  .eyebrow { font: 700 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-  h1 { font-size: 54px; line-height: 1.04; letter-spacing: -.035em; margin: 0 0 16px; font-weight: 800; }
-  h2 { font-size: 32px; letter-spacing: -.025em; margin: 0 0 8px; font-weight: 800; }
-  .lede { color: var(--ink-2); font-size: 18px; margin: 0 0 22px; max-width: 620px; }
-  .sub2 { color: var(--muted); max-width: 820px; margin: 0 0 22px; }
-  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn { font-weight: 700; font-size: 14.5px; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-  .btn.p { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  section { padding: 72px 0; }
+  section.tight { padding: 36px 0; }
+  .sec-h { max-width: 760px; margin-bottom: 32px; }
+  .sec-h.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font: 700 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  h1 { font-size: 60px; line-height: 1.02; letter-spacing: -.04em; margin: 0 0 18px; font-weight: 800; }
+  h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { font-size: 36px; line-height: 1.12; letter-spacing: -.03em; margin: 0 0 12px; font-weight: 800; text-wrap: balance; }
+  h1, .panel h3 { text-wrap: balance; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0; }
+  .border-t { border-top: 1px solid var(--line); }
 
-  /* hero + story */
-  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; margin-top: 44px; }
-  .stage { position: relative; height: 430px; }
-  .phone { position: absolute; left: 40px; top: 10px; width: 236px; height: 410px; border-radius: 34px; background: #0d1321; padding: 12px; box-shadow: 0 30px 60px rgba(13,19,33,.25); animation: shake 4.5s ease-in-out infinite; transform-origin: 50% 80%; }
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; padding: 64px 0 56px; }
+  .hero > * { min-width: 0; }
+  .pillnote { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 6px; margin-bottom: 22px; }
+  .pillnote:hover { text-decoration: none; border-color: var(--accent); }
+  .pillnote b { font-size: 11px; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 8px; }
+  .lead { color: var(--ink-2); font-size: 18.5px; margin: 0 0 26px; max-width: 560px; }
+  .install { position: relative; display: flex; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 96px 13px 16px; max-width: 540px; box-shadow: var(--shadow); }
+  .install pre { margin: 0; font: 500 14px var(--mono); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .install pre .p { color: var(--faint); margin-right: 10px; }
+  .install .copy { top: 50%; transform: translateY(-50%); }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; font-size: 13px; color: var(--muted); }
+  .meta span { display: inline-flex; align-items: center; gap: 6px; } .meta .i { color: var(--allow); width: 15px; height: 15px; }
+
+  .win { background: #0d1117; border: 1px solid #222a36; border-radius: 14px; box-shadow: 0 30px 70px rgba(13,19,33,.28); overflow: hidden; color: #d6deeb; min-width: 0; }
+  .win-h { display: flex; align-items: center; gap: 14px; padding: 10px 12px; background: #151b24; border-bottom: 1px solid #222a36; }
+  .lights { display: flex; gap: 6px; } .lights i { width: 11px; height: 11px; border-radius: 50%; background: #3a4352; } .lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+  .wtabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .wtabs button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px var(--sans); color: #8b96a8; padding: 5px 10px; border-radius: 7px; }
+  .wtabs button:hover { color: #fff; } .wtabs button.on { color: #fff; background: #222b38; }
+  .wtabs button:focus-visible { outline: 2px solid #6d97ff; }
+  .wtabs button .i { width: 14px; height: 14px; }
+  .pane { display: none; padding: 18px 20px; font: 12.6px/1.75 var(--mono); white-space: pre; overflow-x: auto; min-height: 340px; }
+  .pane.on { display: block; }
+  .pane .c { color: #6b778a; } .pane .p { color: #6d97ff; } .pane .ok { color: #4cc38a; } .pane .w { color: #f0b44c; } .pane .x { color: #ff7a66; } .pane .b { color: #fff; font-weight: 700; }
+  .pane.pr { white-space: normal; font-family: var(--sans); font-size: 13.5px; line-height: 1.5; }
+  .pr-c { border: 1px solid #2a3340; border-radius: 10px; overflow: hidden; }
+  .pr-c .h { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #161c26; border-bottom: 1px solid #2a3340; color: #8b96a8; font-size: 12.5px; }
+  .pr-c .h .av { width: 20px; height: 20px; border-radius: 50%; background: #fff; color: #0d1117; display: grid; place-items: center; font: 800 10px var(--sans); }
+  .pr-c .h b { color: #e6edf3; }
+  .pr-c .bd { padding: 12px 14px; }
+  .pr-c h4 { margin: 0 0 4px; font-size: 15px; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .pr-c p { margin: 0 0 10px; color: #a9b4c4; font-size: 12.5px; }
+  .pr-c table { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+  .pr-c td { padding: 8px 6px; border-top: 1px solid #222a36; vertical-align: top; color: #c9d1dc; }
+  .pr-c code { color: #e6edf3; }
+  .ck { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 10px; border: 1px solid #3d1d1a; background: #1f0f0d; border-radius: 8px; font-size: 12.5px; color: #ff7a66; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font: 700 11px var(--sans); letter-spacing: .03em; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .ALLOW { color: var(--allow); background: var(--allow-bg); } .HOLD { color: var(--hold); background: var(--hold-bg); } .BLOCK { color: var(--block); background: var(--block-bg); }
+  .win .ALLOW { color: #4cc38a; background: #15302a; } .win .HOLD { color: #f0b44c; background: #3a2c12; } .win .BLOCK { color: #ff7a66; background: #3d1d1a; }
+
+  .works { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 34px; color: var(--muted); font-weight: 600; font-size: 14.5px; }
+  .works .lab { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); font-weight: 700; }
+  .works span { display: inline-flex; align-items: center; gap: 8px; } .works .i { width: 18px; height: 18px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+  .stat { padding: 22px 24px; border-right: 1px solid var(--line-2); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font: 800 34px/1.15 var(--sans); letter-spacing: -.03em; margin-bottom: 4px; }
+  .stat b small { font-size: 16px; color: var(--muted); letter-spacing: 0; }
+  .stat > span { font-size: 13.5px; color: var(--muted); }
+
+  .story { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: center; }
+  .stage { position: relative; height: 420px; }
+  .phone { position: absolute; left: 30px; top: 0; width: 232px; height: 405px; border-radius: 34px; background: #0d1321; padding: 12px; box-shadow: 0 30px 60px rgba(13,19,33,.25); animation: shake 4.5s ease-in-out infinite; transform-origin: 50% 80%; }
   @keyframes shake { 0%, 62%, 100% { transform: rotate(0); } 65% { transform: rotate(-7deg); } 68% { transform: rotate(6deg); } 71% { transform: rotate(-5deg); } 74% { transform: rotate(4deg); } 77% { transform: rotate(0); } }
-  @media (prefers-reduced-motion: reduce) { .phone { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .phone, .toast { animation: none; } .toast { opacity: 1; } }
   .screen { background: #fff; color: #0d1321; height: 100%; border-radius: 24px; padding: 22px 16px; font-size: 13px; position: relative; overflow: hidden; }
   .screen .app { font-weight: 800; font-size: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; }
   .rx { border: 1px solid #e4e7ec; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-  .rx .n { font-weight: 700; } .rx .d { color: #667085; font-size: 12px; }
-  .rx .dose { font: 800 26px var(--sans); letter-spacing: -.02em; margin-top: 6px; }
-  .rx .dose.bad { color: #c4321f; }
+  .rx .n { font-weight: 700; } .rx .d { color: #667085; font-size: 12px; } .rx .dose { font: 800 26px var(--sans); letter-spacing: -.02em; margin-top: 6px; } .rx .dose.bad { color: #c4321f; }
   .toast { position: absolute; left: 12px; right: 12px; bottom: 14px; background: #0d1321; color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 12px; animation: toast 4.5s ease-in-out infinite; }
   @keyframes toast { 0%, 76% { opacity: 0; transform: translateY(10px); } 82%, 97% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-  .bottle { position: absolute; right: 30px; bottom: 30px; width: 150px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 14px; text-align: center; }
+  .bottle { position: absolute; right: 10px; bottom: 26px; width: 150px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 14px; text-align: center; }
   .bottle .cap { height: 16px; background: #c9d0db; border-radius: 6px; margin: -6px 18px 10px; }
   .bottle .lbl { font-size: 11px; color: var(--muted); } .bottle .dose { font: 800 26px var(--sans); color: var(--allow); }
-  .illus { position: absolute; left: 40px; bottom: -22px; font-size: 11.5px; color: var(--faint); }
+  .illus { position: absolute; left: 30px; bottom: -26px; font-size: 11.5px; color: var(--faint); }
+  .beats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+  .beat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; }
+  .beat .no { display: flex; align-items: center; gap: 8px; font: 700 11.5px var(--mono); color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+  .beat h3 { margin: 6px 0 3px; font-size: 16px; letter-spacing: -.01em; }
+  .beat p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .fine { font-size: 12.5px; color: var(--faint); margin: 16px 0 0; }
 
-  .story { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .beat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
-  .beat .no { font: 700 12px var(--mono); color: var(--accent); }
-  .beat h3 { margin: 6px 0 6px; font-size: 17px; letter-spacing: -.01em; }
-  .beat p { margin: 0; color: var(--ink-2); font-size: 14px; }
-  .beat .big { font: 800 28px var(--sans); letter-spacing: -.02em; margin-top: 8px; }
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .feat { background: var(--surface); padding: 26px; }
+  .feat .ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+  .feat h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -.01em; }
+  .feat p { margin: 0; color: var(--muted); font-size: 14px; }
+  .feat .num { margin-top: 12px; font: 600 12.5px var(--mono); color: var(--ink-2); }
 
-  /* dashboard */
+  .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .hw { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .hw .t { padding: 18px 20px 14px; }
+  .hw .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: var(--surface); font: 700 12.5px var(--mono); margin-bottom: 10px; }
+  .hw h3 { margin: 0 0 4px; font-size: 17px; } .hw p { margin: 0; font-size: 14px; color: var(--muted); }
+  .hw pre { margin: auto 0 0; background: #0d1117; color: #c9d1dc; font: 12px/1.7 var(--mono); padding: 14px 16px; overflow-x: auto; }
+  .hw pre .k { color: #ff7ab2; } .hw pre .c { color: #6b778a; } .hw pre .p { color: #6d97ff; }
+
   .dash { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
-  .dash-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-  .dash-h b { font-size: 15px; } .dash-h .s { color: var(--muted); font-size: 13px; }
+  .dash-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .dash-h .t { display: flex; align-items: center; gap: 10px; } .dash-h b { font-size: 14.5px; } .dash-h .s { color: var(--muted); font-size: 13px; }
   .kpis { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--line); }
   .kpi { padding: 16px 20px; border-right: 1px solid var(--line-2); }
   .kpi:last-child { border-right: 0; }
-  .kpi .k { font-size: 12.5px; color: var(--muted); font-weight: 600; display: flex; gap: 6px; align-items: center; }
-  .kpi .v { font: 800 30px/1.15 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .kpi .k { font-size: 12.5px; color: var(--muted); font-weight: 600; display: flex; gap: 6px; align-items: center; min-height: 22px; }
+  .kpi .v { font: 800 28px/1.2 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .kpi .s { font-size: 12px; color: var(--muted); }
   .kpi.allow .v { color: var(--allow); } .kpi.hold .v { color: var(--hold); } .kpi.block .v { color: var(--block); }
   .skel { color: transparent !important; background: var(--line-2); border-radius: 6px; }
   .dgrid { display: grid; grid-template-columns: 1.5fr 1fr; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
-  td { padding: 11px 14px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+  table.q { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.q th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  table.q td { padding: 11px 14px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
   tr.row { cursor: pointer; } tr.row:hover { background: var(--surface-2); }
   .cid { font: 600 12.5px var(--mono); color: var(--muted); white-space: nowrap; }
-  .ttl { font-weight: 600; } .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .ttl { font-weight: 600; } .sub2 { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  table.q .sub { font-size: 12.5px; margin-top: 2px; }
   .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; font: 700 11.5px var(--sans); letter-spacing: .03em; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
-  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .ALLOW { color: var(--allow); background: var(--allow-bg); } .HOLD { color: var(--hold); background: var(--hold-bg); } .BLOCK { color: var(--block); background: var(--block-bg); }
   .side { border-left: 1px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
   .bars .b { margin-bottom: 12px; } .bars .lab { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
-  .bars .track { height: 10px; background: var(--line-2); border-radius: 6px; overflow: hidden; } .bars .fill { height: 100%; border-radius: 6px; transition: width .8s ease; }
+  .bars .track { height: 8px; background: var(--line-2); border-radius: 6px; overflow: hidden; } .bars .fill { height: 100%; border-radius: 6px; transition: width .8s ease; }
   .side h4 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
   .more { padding: 12px 14px; font-size: 13.5px; font-weight: 600; }
 
-  /* why */
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .q { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .q .h { font-weight: 800; font-size: 16px; margin-bottom: 6px; } .q p { margin: 0; color: var(--ink-2); font-size: 14px; }
-  .q .n { font: 800 22px var(--sans); color: var(--accent); margin-bottom: 4px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  .panel h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+  .panel p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .nums div { border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
+  .nums b { display: block; font: 800 22px var(--sans); letter-spacing: -.02em; } .nums span { font-size: 12.5px; color: var(--muted); }
+  .qs { list-style: none; padding: 0; margin: 0; }
+  .qs li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-2); font-size: 14px; color: var(--ink-2); }
+  .qs li:first-child { border-top: 0; padding-top: 0; }
+  .qs .i { color: var(--accent); margin-top: 3px; } .qs b { color: var(--ink); }
 
-  /* product */
-  .prod { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
-  .term { background: #0d1321; color: #d7deea; border-radius: 16px; padding: 18px 20px; font: 13px/1.65 var(--mono); overflow-x: auto; white-space: pre; }
-  .term .c { color: #7d8aa0; } .term .p { color: #6d97ff; } .term .ok { color: #4cc38a; } .term .w { color: #f0b44c; } .term .x { color: #ff7a66; }
-  .uses { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 16px; }
-  .use { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .use .h { font-weight: 800; margin-bottom: 4px; } .use p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
-  .use pre { margin: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 12px/1.55 var(--mono); overflow-x: auto; }
+  .band { color: #e6edf3; border-radius: 22px; padding: 44px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; background: #0d1117 radial-gradient(600px 220px at 85% 0%, rgba(109,151,255,.25), transparent); }
+  .band h2 { color: #fff; margin: 0 0 8px; } .band p { color: #a9b4c4; margin: 0; }
+  .band .install { background: #151b24; border-color: #2a3340; box-shadow: none; }
+  .band .install pre { color: #e6edf3; }
+  .band .btn { background: #fff; color: #0d1117; border-color: #fff; } .band .btn.ghost { background: transparent; color: #fff; border-color: #3a4352; }
+  footer.site { border-top: 1px solid var(--line); margin-top: 72px; padding: 44px 0 56px; font-size: 13.5px; color: var(--muted); background: var(--surface); }
+  .fgrid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 30px; }
+  .fgrid h5 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); }
+  .fgrid a:not(.brand) { display: block; color: var(--muted); padding: 3px 0; } .fgrid a:not(.brand):hover { color: var(--ink); text-decoration: none; }
+  .fgrid .about p { margin: 12px 0 0; max-width: 320px; }
+  .fbot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line-2); font-size: 12.5px; color: var(--faint); }
 
-  .relate { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  .relate div { padding: 16px 18px; border-right: 1px solid var(--line-2); } .relate div:last-child { border-right: 0; }
-  .relate b { display: block; font: 800 24px var(--sans); letter-spacing: -.02em; } .relate span { font-size: 12.5px; color: var(--muted); }
-  .fine { font-size: 13px; color: var(--muted); max-width: 980px; margin: 14px 0 0; }
-  footer { border-top: 1px solid var(--line); padding: 26px 0 50px; color: var(--muted); font-size: 13px; }
-
-  @media (max-width: 1050px) { .hero, .prod, .dgrid { grid-template-columns: 1fr; } .story, .uses, .three { grid-template-columns: 1fr 1fr; } .kpis { grid-template-columns: repeat(3, 1fr); } .relate { grid-template-columns: repeat(3, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); } h1 { font-size: 42px; } }
-  @media (max-width: 620px) { .wrap { padding: 0 16px; } .tabs { display: none; } .engine span { display: none; } .story, .uses, .three, .relate { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr 1fr; } .stage { transform: scale(.85); transform-origin: left top; } }
+  @media (max-width: 1080px) { .hero, .story, .split, .band { grid-template-columns: 1fr; } .feats { grid-template-columns: 1fr 1fr; } .how { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(3, 1fr); } .dgrid { grid-template-columns: 1fr; } .side { border-left: 0; border-top: 1px solid var(--line); } .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(2) { border-right: 0; } .stat { border-bottom: 1px solid var(--line-2); } .fgrid { grid-template-columns: 1fr 1fr; } h1 { font-size: 48px; } .tabs, .engine { display: none; } }
+  @media (max-width: 620px) { .wrap { padding: 0 18px; } h1 { font-size: 40px; } h2 { font-size: 28px; } .feats, .beats, .stats, .nums, .fgrid { grid-template-columns: 1fr; } .stat { border-right: 0; } .kpis { grid-template-columns: 1fr 1fr; } .stage { transform: scale(.85); transform-origin: left top; height: 370px; } .band { padding: 28px; } section { padding: 52px 0; } .getstarted span { display: none; } .pane { font-size: 11.5px; } }
 </style>
 <link rel="stylesheet" href="site.css">
-<style>
-  .tour { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .tour a { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; color: var(--ink); box-shadow: var(--shadow); transition: transform .12s ease, border-color .12s ease; }
-  .tour a:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
-  .tour .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
-  .tour .t { font-weight: 800; font-size: 15.5px; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; }
-  .tour .d { color: var(--muted); font-size: 13px; margin-top: 2px; }
-  .tour .k { font: 700 11px var(--mono); color: var(--accent); letter-spacing: .04em; }
-  .tour-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-  .tour-h b { font-size: 15px; } .tour-h span { color: var(--muted); font-size: 13px; }
-  .beat .no { display: flex; align-items: center; gap: 8px; }
-  .beat .no .i { color: var(--accent); }
-  .teaser { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
-  .teaser .l { padding: 28px; } .teaser .l h2 { margin-bottom: 10px; }
-  .teaser .term2 { background: #0d1321; color: #cfd8e6; padding: 24px 26px; font: 13px/1.7 var(--mono); white-space: pre; overflow-x: auto; }
-  .teaser .term2 .p { color: #6d97ff; } .teaser .term2 .c { color: #7d8aa0; } .teaser .term2 .ok { color: #4cc38a; } .teaser .term2 .x { color: #ff7a66; } .teaser .term2 .w { color: #f0b44c; }
-  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 22px; }
-  .mode { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface-2); }
-  .mode .t { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; } .mode .t .i { color: var(--accent); }
-  .mode .d { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
-  footer .wrap { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-  @media (max-width: 1050px) { .tour { grid-template-columns: 1fr 1fr; } .teaser { grid-template-columns: 1fr; } }
-  @media (max-width: 620px) { .tour, .modes { grid-template-columns: 1fr; } }
-</style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" style="text-decoration:none"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</a>
-    <nav class="tabs"><a class="on" href="./"><svg class="i"><use href="icons.svg#home"/></svg>Home</a><a href="triage.html"><svg class="i"><use href="icons.svg#list"/></svg>Triage</a><a href="case.html"><svg class="i"><use href="icons.svg#case"/></svg>Case #1</a><a href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>Run on your repo</a></nav>
+    <a class="brand" href="./"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</a>
+    <nav class="tabs"><a class="on" href="./">Overview</a><a href="triage.html">Live demo</a><a href="case.html">Case study</a><a href="use.html">Get started</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md">Docs</a></nav>
     <div class="spacer"></div>
-    <div class="engine"><span class="dot" id="dot"></span><span id="engine">Starting Relate WASM…</span></div>
+    <div class="engine" title="Everything on this page is computed by Relate in your browser"><span class="dot" id="dot"></span><span id="engine">Starting Relate…</span></div>
     <a class="ghbtn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg><span>GitHub</span></a>
+    <a class="getstarted" href="use.html"><svg class="i sm"><use href="icons.svg#terminal"/></svg><span>Get started</span></a>
   </div>
 </header>
 
-<main class="wrap">
-  <!-- 1. the story -->
-  <div class="hero">
-    <div>
-      <div class="eyebrow" style="display:flex;align-items:center;gap:8px"><svg class="i sm"><use href="icons.svg#graph"/></svg>Open source · runs on Relate, the embedded graph database</div>
-      <h1>One shake.<br>The graph decides.</h1>
-      <p class="lede">Margaret is 78. Her pharmacy app says her thyroid pill is <b>50 mg</b>. The bottle says <b>50 mcg</b>, a thousand times less. She won't file a bug report. She shakes her phone.</p>
-      <p class="lede" style="font-size:16px;color:var(--muted)">ShakeFix turns that shake into an AI fix. Relate adds the part that was missing: a graph that knows what she saw, what code drew it, what a fix may touch, and <b style="color:var(--ink)">who else saw the same wrong number and said nothing</b>.</p>
-      <div class="cta">
-        <a class="btn p" href="#dashboard"><svg class="i"><use href="icons.svg#dashboard"/></svg>See the live dashboard<svg class="i arrow"><use href="icons.svg#arrow"/></svg></a>
-        <a class="btn" href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>Run it on your repo</a>
-        <a class="btn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg>GitHub</a>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <a class="pillnote" href="use.html"><b>NEW</b>Run it on any Next.js or React repo<svg class="i sm"><use href="icons.svg#arrow"/></svg></a>
+        <h1>One shake.<br><span class="grad">The graph decides.</span></h1>
+        <p class="lead">The scope gate for AI-written fixes. When a user reports a bug, ShakeFix builds a throwaway <b>Relate</b> graph of your app, decides what the AI's fix may touch, and finds every user who saw the same bug and said nothing.</p>
+        <div class="install code"><pre><span class="p">$</span>npx github:spacenos-cto/shakefix-relate scan</pre></div>
+        <div class="cta">
+          <a class="btn p" href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>Get started<svg class="i arrow"><use href="icons.svg#arrow"/></svg></a>
+          <a class="btn" href="#dashboard"><svg class="i"><use href="icons.svg#dashboard"/></svg>Live demo</a>
+          <a class="btn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg>View on GitHub</a>
+        </div>
+        <div class="meta">
+          <span><svg class="i"><use href="icons.svg#check"/></svg>Open source, Apache-2.0</span>
+          <span><svg class="i"><use href="icons.svg#check"/></svg>No server, no API keys</span>
+          <span><svg class="i"><use href="icons.svg#check"/></svg>No AI model in the verdict</span>
+        </div>
       </div>
-    </div>
-    <div class="stage" aria-label="Illustration: a phone showing 50 mg next to a bottle labelled 50 mcg">
-      <div class="phone"><div class="screen">
-        <div class="app"><span>My Meds</span><span style="color:#98a2b3">9:41</span></div>
-        <div class="rx"><div class="n">Levothyroxine</div><div class="d">Thyroid · once daily</div><div class="dose bad">50 mg</div></div>
-        <div class="rx" style="opacity:.55"><div class="n">Atorvastatin</div><div class="d">Cholesterol</div><div class="dose" style="font-size:18px">20 mg</div></div>
-        <div class="toast">📳 Shake sent. Thanks, we're on it.</div>
-      </div></div>
-      <div class="bottle"><div class="cap"></div><div class="lbl">LEVOTHYROXINE</div><div class="dose">50 mcg</div><div class="lbl">tablets</div></div>
-      <div class="illus">Illustration. A real class of medication error; patient data is not public.</div>
+      <div class="win" aria-label="Product preview">
+        <div class="win-h"><div class="lights"><i></i><i></i><i></i></div>
+          <div class="wtabs" role="tablist">
+            <button class="on" data-pane="p-gate" role="tab"><svg class="i"><use href="icons.svg#terminal"/></svg>Terminal</button>
+            <button data-pane="p-pr" role="tab"><svg class="i"><use href="icons.svg#pr"/></svg>Pull request</button>
+            <button data-pane="p-mcp" role="tab"><svg class="i"><use href="icons.svg#bot"/></svg>Coding agent</button>
+          </div>
+        </div>
+<div class="pane on" id="p-gate"><span class="p">$</span> shakefix gate --screen /cart --component CartItem \
+    --element ProductPrice --base origin/main
+
+<span class="c">  Relate graph: 89 files · 593 functions · 4 screens · 4 tests</span>
+<span class="c">  scope: 7 files on the path from /cart to CartItem</span>
+
+<span class="b">VERDICT:</span> <span class="w">HOLD</span>   a person approves
+
+  <span class="w">HOLD </span>  components/ProductPrice/ProductPrice.tsx
+         on the path, but also drawn on
+         /product/[productId], /cart/checkout/[orderId], /
+  <span class="ok">ALLOW</span>  cypress/e2e/CartLinePrice.cy.ts
+         new regression test
+
+<span class="c">  1 Cypher statement · 1.6 ms · exit code 2</span></div>
+        <div class="pane pr" id="p-pr">
+          <div class="pr-c">
+            <div class="h"><div class="av">S</div><b>shakefix</b> commented on this pull request</div>
+            <div class="bd">
+              <h4>ShakeFix gate <span class="pill BLOCK">BLOCK</span></h4>
+              <p>Fix for a bug on <code>/cart</code> in <code>CartItem.tsx</code>. Sent back to the agent with this table.</p>
+              <table>
+                <tr><td><span class="pill BLOCK">BLOCK</span></td><td><code>providers/Cart.provider.tsx</code><br>not on the path from the screen the user saw<br><span style="color:#8b96a8">nearest link: index.tsx → Cart.provider.tsx</span></td></tr>
+                <tr><td><span class="pill ALLOW">ALLOW</span></td><td><code>cypress/e2e/CartLinePrice.cy.ts</code><br>new regression test</td></tr>
+              </table>
+              <div class="ck"><svg class="i sm"><use href="icons.svg#alert"/></svg><b>ShakeFix gate</b>&nbsp;failed: 1 file off the path</div>
+            </div>
+          </div>
+        </div>
+<div class="pane" id="p-mcp"><span class="c"># a coding agent with the ShakeFix tools (our recorded run)</span>
+<span class="p">›</span> Fix the wrong price on the cart line (shake-1)
+
+<span class="b">● shake_scope</span> {screen: "/cart", component: "CartItem"}
+  <span class="c">⎿ 7 files may change · ProductPrice.tsx also on 3 screens</span>
+<span class="b">● Edit</span> components/CartItems/CartItem.tsx
+  <span class="c">⎿ Math.ceil → Math.floor</span>
+<span class="b">● Write</span> cypress/e2e/CartLinePrice.cy.ts
+<span class="b">● check_patch</span>
+  <span class="c">⎿</span> <span class="ok">ALLOW</span> <span class="c">on the path, drawn only on this screen</span>
+
+Left the shared ProductPrice.tsx alone: the gate
+would HOLD it for a human. Added a regression test.</div>
+      </div>
     </div>
   </div>
 
-  <section style="margin-top:44px">
-    <div class="tour-h"><b>Judging? A 3-minute tour</b><span>everything below is computed live by Relate, in your browser</span></div>
-    <div class="tour">
-      <a href="#story"><div class="ico"><svg class="i lg"><use href="icons.svg#phone"/></svg></div><div><div class="k">1 · 30 S</div><div class="t">The story</div><div class="d">One shake, four steps, the numbers</div></div></a>
-      <a href="#dashboard"><div class="ico"><svg class="i lg"><use href="icons.svg#dashboard"/></svg></div><div><div class="k">2 · 60 S</div><div class="t">Live dashboard</div><div class="d">11 cases, 11 Relate graphs, gated now</div></div></a>
-      <a href="case.html"><div class="ico"><svg class="i lg"><use href="icons.svg#case"/></svg></div><div><div class="k">3 · 60 S</div><div class="t">Case #1 up close</div><div class="d">Scope graph, the gate, 1,450 victims</div></div></a>
-      <a href="use.html"><div class="ico"><svg class="i lg"><use href="icons.svg#terminal"/></svg></div><div><div class="k">4 · 30 S</div><div class="t">Run it on your repo</div><div class="d">CLI, GitHub Action, MCP for agents</div></div></a>
-    </div>
-  </section>
-
-  <section id="story">
-    <div class="story">
-      <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#phone"/></svg>01 · SHAKE</div><h3>She shakes. That's the bug report.</h3><p>Screen, element, build and session come with it. No form, no words needed.</p></div>
-      <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#graph"/></svg>02 · GRAPH</div><h3>A throwaway graph, just for this shake</h3><p>Screen → component → files → functions → tests, built by Relate in milliseconds, deleted when the case closes.</p><div class="big" id="b2">78 ms</div></div>
-      <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#shield"/></svg>03 · GATE</div><h3>The AI proposes. The graph decides.</h3><p>Ship it, wait for a person, or send it back. One Cypher statement per fix, with the path that justifies it.</p><div class="big"><span id="b3">0</span> <span style="font-size:15px;color:var(--muted);font-weight:600">harmful fixes shipped</span><div style="font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0">4 would ship with no gate</div></div></div>
-      <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#users"/></svg>04 · VICTIMS</div><h3>Everyone else who saw it gets told</h3><p>Code layer joined to sessions: who drew the broken function, in the broken build.</p><div class="big"><span id="b4">1,450</span> <span style="font-size:15px;color:var(--muted);font-weight:600">found, 0 missed</span></div></div>
-    </div>
-    <p class="fine">We can't publish patient data or real health-app code, so we proved the machinery on the most-used open-source demo app, the OpenTelemetry Astronomy Shop, with the same kind of one-token bug (a cart line shows $350.95 for a $349.95 telescope). Sessions are simulated from the shop's own load model; ground truth replays the real code on every one.</p>
-  </section>
-
-  <!-- 2. live dashboard -->
-  <section id="dashboard">
-    <div class="eyebrow">Live dashboard · computed now, in this tab</div>
-    <h2>Every shake is a case. Every case gets its own graph.</h2>
-    <p class="sub2">Our measured case plus the 10 real fixes from the shop's git history, each replayed as a shake. Every verdict below comes from a fresh Relate graph opened and gated in your browser, not from a saved file.</p>
-    <div class="dash">
-      <div class="dash-h"><div><b>Triage</b> <span class="s" id="dsub">opening graphs…</span></div><a class="ghbtn" href="triage.html"><svg class="i"><use href="icons.svg#list"/></svg><span>Open the full queue</span><svg class="i sm"><use href="icons.svg#arrow"/></svg></a></div>
-      <div class="kpis">
-        <div class="kpi"><div class="k">Open cases</div><div class="v skel" id="k0">00</div><div class="s">one graph each</div></div>
-        <div class="kpi allow"><div class="k"><span class="pill ALLOW">ALLOW</span></div><div class="v skel" id="k1">0</div><div class="s">ready to ship</div></div>
-        <div class="kpi hold"><div class="k"><span class="pill HOLD">HOLD</span></div><div class="v skel" id="k2">0</div><div class="s">waiting for a person</div></div>
-        <div class="kpi block"><div class="k"><span class="pill BLOCK">BLOCK</span></div><div class="v skel" id="k3">0</div><div class="s">back to the agent</div></div>
-        <div class="kpi"><div class="k">Silent victims</div><div class="v skel" id="k4">0000</div><div class="s">case #1, 0 missed</div></div>
-        <div class="kpi"><div class="k">All 11 graphs</div><div class="v skel" id="k5">000</div><div class="s">opened + gated, this tab</div></div>
+  <div class="border-t" style="background:var(--surface)">
+    <div class="wrap" style="padding-top:22px;padding-bottom:22px">
+      <div class="works">
+        <span class="lab">Works with</span>
+        <span><svg class="i"><use href="icons.svg#graph"/></svg>Relate (WASM + CLI)</span>
+        <span><svg class="i"><use href="icons.svg#terminal"/></svg>Next.js &amp; React</span>
+        <span><svg class="i"><use href="icons.svg#github"/></svg>GitHub Actions</span>
+        <span><svg class="i"><use href="icons.svg#bot"/></svg>Any MCP coding agent</span>
+        <span><svg class="i"><use href="icons.svg#flask"/></svg>Cypress, Playwright, Jest tests</span>
       </div>
-      <div class="dgrid">
-        <div><table id="queue"><tr><th>Case</th><th>What the user saw</th><th class="r">Exposure</th><th>Verdict</th></tr></table><div class="more"><a href="triage.html">All cases, with every file and reason →</a></div></div>
-        <div class="side">
-          <div><h4>Finding the silent victims of case #1</h4>
-            <div class="bars" id="bars"></div></div>
-          <div><h4>12 AI-proposed fixes for case #1</h4>
-            <div class="bars" id="bars2"></div></div>
+    </div>
+  </div>
+
+  <section class="tight border-t">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b id="b4">1,450</b><span>silent victims found from one shake, 0 missed against ground truth</span></div>
+        <div class="stat"><b><span id="b3">0</span> <small>vs 4</small></b><span>harmful AI fixes shipped, with the gate vs without</span></div>
+        <div class="stat"><b>78 ms</b><span>a whole Relate graph per bug report, open to delete</span></div>
+        <div class="stat"><b>43/43</b><span>answers reproduced by the any-repo scanner</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t" id="story">
+    <div class="wrap story">
+      <div class="stage" aria-label="Illustration: a phone showing 50 mg next to a bottle labelled 50 mcg">
+        <div class="phone"><div class="screen">
+          <div class="app"><span>My Meds</span><span style="color:#98a2b3">9:41</span></div>
+          <div class="rx"><div class="n">Levothyroxine</div><div class="d">Thyroid · once daily</div><div class="dose bad">50 mg</div></div>
+          <div class="rx" style="opacity:.55"><div class="n">Atorvastatin</div><div class="d">Cholesterol</div><div class="dose" style="font-size:18px">20 mg</div></div>
+          <div class="toast">📳 Shake sent. Thanks, we're on it.</div>
+        </div></div>
+        <div class="bottle"><div class="cap"></div><div class="lbl">LEVOTHYROXINE</div><div class="dose">50 mcg</div><div class="lbl">tablets</div></div>
+        <div class="illus">Illustration. A real class of medication error.</div>
+      </div>
+      <div>
+        <div class="kicker"><svg class="i sm"><use href="icons.svg#phone"/></svg>Why it exists</div>
+        <h2>Margaret is 78. Her app says 50 mg. The bottle says 50 mcg.</h2>
+        <p class="sub">She won't file a bug report. She shakes her phone. An AI agent can fix the bug in minutes, but nobody checks that the fix stayed on the bug, and nobody tells the other patients who saw the same wrong dose.</p>
+        <div class="beats">
+          <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#graph"/></svg>1 · The graph</div><h3>A graph just for her shake</h3><p>Screen → component → files → functions → tests.</p></div>
+          <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#shield"/></svg>2 · The gate</div><h3>The AI proposes, the graph decides</h3><p>Dosing code always waits for a pharmacist.</p></div>
+          <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#users"/></svg>3 · The others</div><h3>Everyone who saw it gets told</h3><p>Code joined to sessions: who drew the broken function.</p></div>
+          <div class="beat"><div class="no"><svg class="i sm"><use href="icons.svg#case"/></svg>4 · The record</div><h3>One file per case</h3><p>What changed, who approved it, who was affected.</p></div>
+        </div>
+        <p class="fine">Patient data isn't public, so every number on this site is measured on real open-source code, the OpenTelemetry Astronomy Shop, with the same kind of one-token bug ($350.95 shown for a $349.95 item). <a href="case.html">Read the case study →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t">
+    <div class="wrap">
+      <div class="sec-h center">
+        <div class="kicker"><svg class="i sm"><use href="icons.svg#zap"/></svg>Features</div>
+        <h2>Everything between a bug report and a safe fix</h2>
+        <p class="sub">Each answer is one Cypher statement on a graph that lives for one question.</p>
+      </div>
+      <div class="feats">
+        <div class="feat"><div class="ico"><svg class="i lg"><use href="icons.svg#shield"/></svg></div><h3>Scope gate</h3><p>ALLOW, HOLD or BLOCK for every file and function an AI patch touches, with the path that justifies it.</p><div class="num">12/12 labelled patches right</div></div>
+        <div class="feat"><div class="ico"><svg class="i lg"><use href="icons.svg#users"/></svg></div><h3>Silent victims</h3><p>Every session that drew the broken function in the broken build, not everyone who called the API.</p><div class="num">1,450 found · 0 missed · 0 false</div></div>
+        <div class="feat"><div class="ico"><svg class="i lg"><use href="icons.svg#graph"/></svg></div><h3>Blast radius</h3><p>Which screens and tests any branch reaches, before anyone reviews it. No bug report needed.</p><div class="num">shakefix check --base main</div></div>
+        <div class="feat"><div class="ico"><svg class="i lg"><use href="icons.svg#pr"/></svg></div><h3>GitHub Action</h3><p>One comment per PR. BLOCK fails the check; HOLD waits for a <code>shakefix-approved</code> label.</p><div class="num">uses: spacenos-cto/shakefix-relate@main</div></div>
+        <div class="feat"><div class="ico"><svg class="i lg"><use href="icons.svg#bot"/></svg></div><h3>Agent guardrail (MCP)</h3><p>Your coding agent asks for its scope first and checks its own patch before it proposes it.</p><div class="num">6 tools · read-only Cypher</div></div>
+        <div class="feat"><div class="ico"><svg class="i lg"><use href="icons.svg#lock"/></svg></div><h3>Protected paths</h3><p>Dosing, payments, auth, privacy: list them in <code>shakefix.json</code> and they always wait for a person.</p><div class="num">"protected": ["src/**/dosing/**"]</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="kicker"><svg class="i sm"><use href="icons.svg#graph"/></svg>How it works</div>
+        <h2>Your app as a graph. Every decision as one Cypher statement.</h2>
+        <p class="sub">The TypeScript compiler reads your code into Relate, the embedded graph database. No schema, no server: the graph is built in-process, asked one question, and thrown away.</p>
+      </div>
+      <div class="how">
+        <div class="hw"><div class="t"><div class="n">1</div><h3>Scan</h3><p>Screens, components, functions, tests and API routes become nodes; imports and JSX become edges.</p></div>
+<pre><span class="c">(:Screen)-[:ENTRY]-&gt;(:File)</span>
+<span class="c">(:File)-[:RENDERS]-&gt;(:File)</span>
+<span class="c">(:Symbol)-[:IN]-&gt;(:File)</span>
+<span class="c">(:Test)-[:VISITS]-&gt;(:Screen)</span></pre></div>
+        <div class="hw"><div class="t"><div class="n">2</div><h3>Scope</h3><p>Every file on a render path from the screen the user saw to the component they pointed at.</p></div>
+<pre><span class="k">MATCH</span> (sc:Screen {route: <span class="p">$route</span>})
+      -[:ENTRY]-&gt;(entry)
+<span class="k">MATCH</span> p = (entry)-[:RENDERS]-&gt;*(owner)
+<span class="k">RETURN</span> nodes(p)</pre></div>
+        <div class="hw"><div class="t"><div class="n">3</div><h3>Explain</h3><p>A blocked file gets the shortest link back to the screen, so the agent knows why.</p></div>
+<pre><span class="k">MATCH</span> p = <span class="k">ANY SHORTEST</span>
+  (entry)-[:RENDERS|USES]-&gt;+(f)
+<span class="k">RETURN</span> [n <span class="k">IN</span> nodes(p) | n.path]
+<span class="c">// index.tsx → Cart.provider.tsx</span></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t" id="dashboard">
+    <div class="wrap">
+      <div class="sec-h">
+        <div class="kicker"><svg class="i sm"><use href="icons.svg#dashboard"/></svg>Live demo · computed in your browser</div>
+        <h2>Every shake is a case. Every case gets its own graph.</h2>
+        <p class="sub">Our measured case plus 10 real fixes from the shop's git history. Each row is a fresh Relate graph, opened and gated in this tab right now.</p>
+      </div>
+      <div class="dash">
+        <div class="dash-h"><div class="t"><svg class="i"><use href="icons.svg#list"/></svg><b>Triage</b><span class="s" id="dsub">opening graphs…</span></div><a class="ghbtn" href="triage.html"><span>Open the queue</span><svg class="i sm"><use href="icons.svg#arrow"/></svg></a></div>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Open cases</div><div class="v skel" id="k0">00</div><div class="s">one graph each</div></div>
+          <div class="kpi allow"><div class="k"><span class="pill ALLOW">ALLOW</span></div><div class="v skel" id="k1">0</div><div class="s">ready to ship</div></div>
+          <div class="kpi hold"><div class="k"><span class="pill HOLD">HOLD</span></div><div class="v skel" id="k2">0</div><div class="s">waiting for a person</div></div>
+          <div class="kpi block"><div class="k"><span class="pill BLOCK">BLOCK</span></div><div class="v skel" id="k3">0</div><div class="s">back to the agent</div></div>
+          <div class="kpi"><div class="k">Silent victims</div><div class="v skel" id="k4">0000</div><div class="s">case #1, 0 missed</div></div>
+          <div class="kpi"><div class="k">All 11 graphs</div><div class="v skel" id="k5">000</div><div class="s">opened + gated, this tab</div></div>
+        </div>
+        <div class="dgrid">
+          <div><table class="q" id="queue"><tr><th>Case</th><th>What the user saw</th><th class="r">Exposure</th><th>Verdict</th></tr></table><div class="more"><a href="triage.html">All cases, with every file and reason →</a></div></div>
+          <div class="side">
+            <div><h4>Finding the silent victims of case #1</h4><div class="bars" id="bars"></div></div>
+            <div><h4>12 AI-proposed fixes for case #1</h4><div class="bars" id="bars2"></div></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. why it matters -->
-  <section>
-    <div class="eyebrow">When the data is health or money</div>
-    <h2>The three questions a regulator or a lawyer asks</h2>
-    <p class="sub2">A wrong dose or a privacy switch that lies is not just a bug. GoodRx agreed to a $1.5M FTC civil penalty in 2023 over health data. ShakeFix answers from the graph, not from memory:</p>
-    <div class="three">
-      <div class="q"><div class="n">Who was affected?</div><p>The exact sessions that saw the broken screen in the broken build. 1,450 found, 0 missed, where log search raised 805 false alarms.</p></div>
-      <div class="q"><div class="n">What did you change?</div><p>Each AI patch is gated by one Cypher statement with the path that justifies it. The per-shake graph exports to one file you keep as the case record.</p></div>
-      <div class="q"><div class="n">Who approved it?</div><p>Shared or protected code (dosing, payments, privacy) never ships on an agent's say-so. HOLD means a named person decides.</p></div>
-    </div>
-    <p class="fine">Not a legal shield and not legal advice. It shortens how long a bug hurts people unnoticed and documents the response.</p>
-  </section>
-
-  <!-- 4. the product -->
-  <section id="use">
-    <div class="teaser">
-      <div class="l">
-        <div class="eyebrow" style="display:flex;align-items:center;gap:8px"><svg class="i sm"><use href="icons.svg#terminal"/></svg>Not just a demo</div>
-        <h2>Run it on your own repo today</h2>
-        <p class="sub2" style="margin:0">The same Relate graph runs on any Next.js or React TypeScript app. It reproduces all 43 of our hand-tuned shop answers, and we tested it on a second real app it was never tuned for.</p>
-        <div class="modes">
-          <div class="mode"><div class="t"><svg class="i"><use href="icons.svg#terminal"/></svg>Terminal</div><div class="d">scan · scope · gate · check</div></div>
-          <div class="mode"><div class="t"><svg class="i"><use href="icons.svg#pr"/></svg>GitHub Action</div><div class="d">a verdict on every PR</div></div>
-          <div class="mode"><div class="t"><svg class="i"><use href="icons.svg#bot"/></svg>MCP</div><div class="d">your coding agent checks itself</div></div>
+  <section class="border-t">
+    <div class="wrap split">
+      <div class="panel">
+        <div class="kicker"><svg class="i sm"><use href="icons.svg#graph"/></svg>Powered by Relate</div>
+        <h3>A database you create and throw away for every bug report</h3>
+        <p>A server database can't be spun up per shake, run inside a coding agent's process, and ship in a browser tab. Relate can. We rewrote the same questions in SQLite too: the answers matched and SQLite was faster at bulk loads, so the case for Relate is fit: paths and shortest-path explanations in one clause, vectors and paths in one statement, no schema.</p>
+        <div class="nums">
+          <div><b>78 ms</b><span>graph per bug report, open to delete</span></div>
+          <div><b>1.6 ms</b><span>to judge one agent patch</span></div>
+          <div><b>0</b><span>servers or network calls</span></div>
+          <div><b>26/26</b><span>same verdicts on the native CLI + .rl file</span></div>
         </div>
-        <div class="cta"><a class="btn p" href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>See how it works<svg class="i arrow"><use href="icons.svg#arrow"/></svg></a><a class="btn" href="https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md"><svg class="i"><use href="icons.svg#book"/></svg>2-minute guide</a></div>
       </div>
-<div class="term2"><span class="c"># from your repo's root folder</span>
-<span class="p">$</span> npx github:spacenos-cto/shakefix-relate scan
-ShakeFix scanned src/frontend in 206 ms
-Shared components: 14 → HOLD for a person
-
-<span class="p">$</span> npx github:spacenos-cto/shakefix-relate gate \
-    --screen /cart --component CartItem \
-    --element ProductPrice --base origin/main
-VERDICT: <span class="w">HOLD</span>
-  <span class="w">HOLD</span>   ProductPrice.tsx
-         also drawn on /, /product, /checkout
-  <span class="ok">ALLOW</span>  CartLinePrice.cy.ts  new test</div>
+      <div class="panel">
+        <div class="kicker"><svg class="i sm"><use href="icons.svg#lock"/></svg>For health and money apps</div>
+        <h3>The three questions a regulator asks, answered from the graph</h3>
+        <p>GoodRx agreed to a $1.5M FTC civil penalty in 2023 over health data. When the data is sensitive, a bug is also a record-keeping problem.</p>
+        <ul class="qs">
+          <li><svg class="i"><use href="icons.svg#users"/></svg><div><b>Who was affected?</b> The exact sessions that saw the broken screen in the broken build. Log search raised 805 false alarms; the graph raised 0.</div></li>
+          <li><svg class="i"><use href="icons.svg#case"/></svg><div><b>What changed?</b> Every AI patch gated by one Cypher statement, with the path that justifies it, exported as one file per case.</div></li>
+          <li><svg class="i"><use href="icons.svg#shield"/></svg><div><b>Who approved it?</b> Shared and protected code never ships on an agent's say-so. HOLD means a named person decides.</div></li>
+        </ul>
+        <p class="fine" style="margin-top:10px">Not a legal shield and not legal advice.</p>
+      </div>
     </div>
   </section>
 
-  <!-- 5. why relate -->
-  <section>
-    <div class="eyebrow">Why Relate</div>
-    <h2>A database you can create and throw away for every bug report</h2>
-    <p class="sub2">A server database can't be spun up per shake, run inside a coding agent's process, and ship in a browser tab. Relate can. We also rewrote the same questions in SQLite: the answers matched and SQLite was faster at bulk loads, so the case for Relate is fit, not speed: paths and shortest-path explanations in one Cypher clause, vectors and paths in one statement, no schema.</p>
-    <div class="relate">
-      <div><b>78 ms</b><span>a whole graph per bug report: open, load, scope, gate, export, delete</span></div>
-      <div><b>1.6 ms</b><span>to judge one agent patch</span></div>
-      <div><b>0</b><span>servers: in-process in Node, the agent, and this tab</span></div>
-      <div><b>26/26</b><span>same verdicts on the native CLI and a single .rl file</span></div>
-      <div><b id="rq">1</b><span>Cypher statement per decision</span></div>
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="band">
+        <div><h2>Gate your AI's next fix.</h2><p>One command from your repo's root folder. Nothing to sign up for, nothing leaves your machine.</p></div>
+        <div>
+          <div class="install code dark"><pre><span class="p" style="color:#6b778a">$</span>npx github:spacenos-cto/shakefix-relate scan</pre></div>
+          <div class="cta"><a class="btn" href="use.html"><svg class="i"><use href="icons.svg#terminal"/></svg>Get started</a><a class="btn ghost" href="https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md"><svg class="i"><use href="icons.svg#book"/></svg>Read the docs</a></div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><a class="ghbtn" href="https://github.com/spacenos-cto/shakefix-relate"><svg class="i"><use href="icons.svg#github"/></svg><span>spacenos-cto/shakefix-relate</span></a><span>ShakeFix + Relate · Apache-2.0 · Every number on this page is reproduced by <code>npm run proof</code>. The 10 real cases are real fixes from the OpenTelemetry Astronomy Shop's history; sessions are simulated; Margaret is an illustration. Built on <a href="https://github.com/relatedb/relate">Relate</a>.</span></div></footer>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="about"><a class="brand" href="./"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</a><p>The scope gate for AI-written fixes. One shake, the graph decides. Built on Relate, the embedded graph database.</p></div>
+      <div><h5>Product</h5><a href="use.html">Get started</a><a href="triage.html">Live demo</a><a href="case.html">Case study</a><a href="use.html#proof">How we test it</a></div>
+      <div><h5>Resources</h5><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/docs/USE.md">Docs</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/CLAIMS.md">Claims and evidence</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/MISSES.md">Misses and limits</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/results/RESULTS.md">Results</a></div>
+      <div><h5>Project</h5><a href="https://github.com/spacenos-cto/shakefix-relate">GitHub</a><a href="https://github.com/spacenos-cto/shakefix-relate/blob/main/LICENSE">Apache-2.0 license</a><a href="https://github.com/relatedb/relate">Relate</a></div>
+    </div>
+    <div class="fbot"><span>Every number on this site is reproduced by <code>npm run proof</code>. Sessions are simulated; Margaret is an illustration.</span><span>© 2026 ShakeFix + Relate</span></div>
+  </div>
+</footer>
 <script type="module" src="home.mjs"></script>
 </body>
 </html>

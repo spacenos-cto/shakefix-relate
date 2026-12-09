@@ -20,7 +20,7 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; 17 image
 | 04-scope-graph | The shake becomes a graph: the only path a fix may touch. |
 | 05-gate-holds-p03 | Passes its own test, breaks 3 other screens. Held for a human. |
 | 06-harmful-fixes-4-vs-0 | No gate: 4 harmful fixes ship. With the graph: 0. |
-| 06a-home-story | The live site opens with the story: one shake, the graph decides. |
+| 06a-home-story | The live site: the scope gate for AI-written fixes, with a terminal, PR and agent preview. |
 | 06a2-home-dashboard | Live dashboard: 11 cases, each its own Relate graph, computed in your browser in under a second. |
 | 06b-triage-queue | Triage: 11 cases, each its own Relate graph. Ship, wait for a person, or back to the agent. |
 | 06c-use-on-your-repo | Not just a demo: run it on your own repo. Copy one command; terminal, GitHub Action or MCP. |

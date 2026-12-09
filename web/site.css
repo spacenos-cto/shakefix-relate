@@ -49,3 +49,19 @@ a.brand, a.brand:hover { color: var(--ink); text-decoration: none; }
 @media (max-width: 1600px) { header.top .crumb { display: none; } }
 @media (max-width: 1050px) { .saga { grid-template-columns: 1fr; } .saga .sg-who { border-right: 0; border-bottom: 1px solid var(--line); } .saga .sg-map { grid-template-columns: 1fr 1fr; } .saga .sg-step:nth-child(2) { border-right: 0; } .saga .sg-step { border-bottom: 1px solid var(--line-2); } }
 @media (max-width: 560px) { .saga .sg-map { grid-template-columns: 1fr; } .saga .sg-step { border-right: 0; } }
+/* shared site chrome: top bar call-to-action + multi-column footer */
+.getstarted { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; padding: 7px 13px; border-radius: 9px; background: var(--ink); color: var(--surface); white-space: nowrap; }
+.getstarted:hover { text-decoration: none; opacity: .9; }
+header.top .tabs a { font-size: 14px; }
+footer.site { border-top: 1px solid var(--line); margin-top: 72px; padding: 44px 0 56px; font-size: 13.5px; color: var(--muted); background: var(--surface); }
+footer.site .fgrid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 30px; }
+footer.site h5 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); }
+footer.site .fgrid a:not(.brand) { display: block; color: var(--muted); padding: 3px 0; } footer.site .fgrid a:not(.brand):hover { color: var(--ink); text-decoration: none; }
+footer.site .about p { margin: 12px 0 0; max-width: 320px; }
+footer.site .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+footer.site .brand .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 14px; }
+footer.site .brand .plus { color: var(--faint); font-weight: 500; }
+footer.site .fbot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line-2); font-size: 12.5px; color: var(--faint); }
+@media (max-width: 900px) { footer.site .fgrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { footer.site .fgrid { grid-template-columns: 1fr; } .getstarted span { display: none; } }
+.getstarted, .getstarted:hover { text-decoration: none !important; color: var(--surface); }
