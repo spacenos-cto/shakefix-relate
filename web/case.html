@@ -215,9 +215,9 @@
 <main class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">OpenTelemetry Astronomy Shop · real code · one injected bug</div>
+      <div class="eyebrow">Margaret's story, measured · OpenTelemetry Astronomy Shop · real code</div>
       <h1>One shake.<br>The graph decides.</h1>
-      <p class="lede">A shopper shakes her phone at a wrong price. An AI agent proposes fixes. A throwaway Relate graph decides what a fix may touch, then finds everyone else who saw the same wrong price and never said a word.</p>
+      <p class="lede">Margaret's app showed 50 mg where her bottle says 50 mcg. Patient data isn't public, so this is the same kind of one-token bug in real open-source code: a cart showing $350.95 for a $349.95 telescope. Follow her shake: the graph decides what the AI fix may touch, then finds everyone else who saw the wrong number and never said a word.</p>
     </div>
     <div class="report" id="report">
       <div class="who"><div class="avatar">S</div><span id="who">Shake report</span></div>
@@ -229,6 +229,22 @@
       <div class="facts" id="facts"></div>
     </div>
   </div>
+
+  <div class="saga" aria-label="Margaret's story mapped to what was measured">
+    <div class="sg-who">
+      <span class="sg-tag">The story · illustration</span>
+      <div class="sg-nm"><div class="sg-av"><svg class="i"><use href="icons.svg#phone"/></svg></div>Margaret, 78</div>
+      <div class="sg-doses"><div><span class="sg-bad">50 mg</span><span class="sg-v">her app</span></div><div><span class="sg-good">50 mcg</span><span class="sg-v">the bottle</span></div></div>
+      <p>She shakes her phone instead of filing a report.</p>
+    </div>
+    <div class="sg-map">
+      <div class="sg-step"><div class="sg-k"><svg class="i sm"><use href="icons.svg#alert"/></svg>Wrong number</div><div class="sg-s">50 mg instead of 50 mcg</div><div class="sg-arrow2">measured as <svg class="i sm"><use href="icons.svg#arrow"/></svg></div><div class="sg-m">$350.95, should be $349.95<small>one token: floor became ceil</small></div></div>
+      <div class="sg-step"><div class="sg-k"><svg class="i sm"><use href="icons.svg#graph"/></svg>Her shake</div><div class="sg-s">becomes its own graph</div><div class="sg-arrow2">measured as <svg class="i sm"><use href="icons.svg#arrow"/></svg></div><div class="sg-m">7 files on the path<small>2 guard tests, built in 78 ms</small></div></div>
+      <div class="sg-step"><div class="sg-k"><svg class="i sm"><use href="icons.svg#shield"/></svg>The AI fix</div><div class="sg-s">dosing code waits for her pharmacist</div><div class="sg-arrow2">measured as <svg class="i sm"><use href="icons.svg#arrow"/></svg></div><div class="sg-m">12/12 verdicts right<small>4 harmful fixes stopped, 0 shipped</small></div></div>
+      <div class="sg-step"><div class="sg-k"><svg class="i sm"><use href="icons.svg#users"/></svg>Who else saw it</div><div class="sg-s">every patient who never said a word</div><div class="sg-arrow2">measured as <svg class="i sm"><use href="icons.svg#arrow"/></svg></div><div class="sg-m">1,450 found, 0 missed<small>each one gets told the right number</small></div></div>
+    </div>
+  </div>
+  <p class="saga-note">Patient data and health-app code aren't public, so every step is measured on real open-source code, the OpenTelemetry Astronomy Shop, with the same kind of one-token bug.</p>
 
   <div class="numbers">
     <div class="num"><div class="k">Silent victims found</div><div class="v skel" id="n1">0000</div><div class="s" id="n1s">from one shake</div></div>

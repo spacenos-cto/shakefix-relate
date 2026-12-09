@@ -24,3 +24,28 @@ header.top .tabs a { white-space: nowrap; }
 header.top .engine { min-width: 0; max-width: 360px; white-space: nowrap; overflow: hidden; }
 header.top .engine span:last-child { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1280px) { header.top .engine { display: none; } }
+/* Margaret's story -> what was measured: one strip shared by Triage and Case #1 (sg- prefix avoids page class clashes) */
+.saga { display: grid; grid-template-columns: 250px 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; margin: 18px 0 4px; font-family: var(--sans); }
+.saga .sg-who { background: var(--surface-2); border-right: 1px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.saga .sg-tag { align-self: flex-start; font: 700 10.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; background: var(--surface); }
+.saga .sg-nm { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--ink); }
+.saga .sg-av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.saga .sg-doses { display: flex; gap: 20px; font-weight: 800; }
+.saga .sg-doses > div { display: flex; flex-direction: column; white-space: nowrap; line-height: 1.1; }
+.saga .sg-bad { color: var(--block); font-size: 24px; } .saga .sg-good { color: var(--allow); font-size: 24px; }
+.saga .sg-v { color: var(--muted); font-size: 11.5px; font-weight: 600; margin-top: 4px; }
+.saga .sg-who p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.saga .sg-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.saga .sg-step { padding: 16px 18px; border-right: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 4px; background: var(--surface); }
+.saga .sg-step:last-child { border-right: 0; }
+.saga .sg-k { display: flex; align-items: center; gap: 7px; font: 700 11px var(--mono); letter-spacing: .04em; color: var(--accent); text-transform: uppercase; }
+.saga .sg-s { font-size: 13.5px; color: var(--ink-2); }
+.saga .sg-arrow2 { color: var(--faint); font-size: 12px; display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+.saga .sg-m { font-weight: 800; font-size: 15px; color: var(--ink); }
+.saga .sg-m small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+.saga-note { font-size: 12.5px; color: var(--muted); margin: 6px 2px 14px; }
+a.brand, a.brand:hover { color: var(--ink); text-decoration: none; }
+.ghbtn, .ghbtn:hover { text-decoration: none; }
+@media (max-width: 1600px) { header.top .crumb { display: none; } }
+@media (max-width: 1050px) { .saga { grid-template-columns: 1fr; } .saga .sg-who { border-right: 0; border-bottom: 1px solid var(--line); } .saga .sg-map { grid-template-columns: 1fr 1fr; } .saga .sg-step:nth-child(2) { border-right: 0; } .saga .sg-step { border-bottom: 1px solid var(--line-2); } }
+@media (max-width: 560px) { .saga .sg-map { grid-template-columns: 1fr; } .saga .sg-step { border-right: 0; } }

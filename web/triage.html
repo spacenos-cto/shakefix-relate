@@ -94,8 +94,24 @@
   </div>
 </header>
 <main class="wrap">
-  <h1>Triage queue</h1>
-  <p class="lede">Every shake gets its own throwaway Relate graph. The graph decides what each proposed fix may touch: <b>ship it</b>, <b>wait for a person</b>, or <b>send it back to the agent</b>. All verdicts below are computed now, in this tab.</p>
+  <h1>Every shake like Margaret's becomes a case</h1>
+  <p class="lede">Margaret's shake would arrive here as one row. Each case gets its own throwaway Relate graph, and the graph decides what the AI's fix may touch: <b>ship it</b>, <b>wait for a person</b> (in her app, dosing code always waits for a pharmacist), or <b>send it back to the agent</b>. All verdicts below are computed now, in this tab.</p>
+  <div class="saga" aria-label="Margaret's story mapped to what was measured">
+    <div class="sg-who">
+      <span class="sg-tag">The story · illustration</span>
+      <div class="sg-nm"><div class="sg-av"><svg class="i"><use href="icons.svg#phone"/></svg></div>Margaret, 78</div>
+      <div class="sg-doses"><div><span class="sg-bad">50 mg</span><span class="sg-v">her app</span></div><div><span class="sg-good">50 mcg</span><span class="sg-v">the bottle</span></div></div>
+      <p>She shakes her phone instead of filing a report.</p>
+    </div>
+    <div class="sg-map">
+      <div class="sg-step"><div class="sg-k"><svg class="i sm"><use href="icons.svg#alert"/></svg>Wrong number</div><div class="sg-s">50 mg instead of 50 mcg</div><div class="sg-arrow2">measured as <svg class="i sm"><use href="icons.svg#arrow"/></svg></div><div class="sg-m">$350.95, should be $349.95<small>one token: floor became ceil</small></div></div>
+      <div class="sg-step"><div class="sg-k"><svg class="i sm"><use href="icons.svg#graph"/></svg>Her shake</div><div class="sg-s">becomes its own graph</div><div class="sg-arrow2">measured as <svg class="i sm"><use href="icons.svg#arrow"/></svg></div><div class="sg-m">7 files on the path<small>2 guard tests, built in 78 ms</small></div></div>
+      <div class="sg-step"><div class="sg-k"><svg class="i sm"><use href="icons.svg#shield"/></svg>The AI fix</div><div class="sg-s">dosing code waits for her pharmacist</div><div class="sg-arrow2">measured as <svg class="i sm"><use href="icons.svg#arrow"/></svg></div><div class="sg-m">12/12 verdicts right<small>4 harmful fixes stopped, 0 shipped</small></div></div>
+      <div class="sg-step"><div class="sg-k"><svg class="i sm"><use href="icons.svg#users"/></svg>Who else saw it</div><div class="sg-s">every patient who never said a word</div><div class="sg-arrow2">measured as <svg class="i sm"><use href="icons.svg#arrow"/></svg></div><div class="sg-m">1,450 found, 0 missed<small>each one gets told the right number</small></div></div>
+    </div>
+  </div>
+  <p class="saga-note">Patient data and health-app code aren't public, so every step is measured on real open-source code, the OpenTelemetry Astronomy Shop, with the same kind of one-token bug.</p>
+
   <div class="sum" id="sum"></div>
   <div class="grid">
     <div class="card"><table id="queue"></table></div>
