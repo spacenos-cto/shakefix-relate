@@ -28,14 +28,16 @@ export function parseQueries(text) {
 }
 
 // payload: { shakeId, session, build, route, element, componentStack: [owner, ...parents], said, at }
+//   or, when the component file is already known: { shakeId, route, element, ownerFile, ... }
 export function createCore({ newGraph, queriesText, codegraph }) {
   const Q = parseQueries(queriesText);
 
   function openShake(payload) {
-    for (const k of ["shakeId", "route", "element", "componentStack"]) if (payload?.[k] == null) throw new Error(`shake payload needs "${k}"`);
+    for (const k of ["shakeId", "route", "element"]) if (payload?.[k] == null) throw new Error(`shake payload needs "${k}"`);
+    if (!payload.componentStack && !payload.ownerFile) throw new Error('shake payload needs "componentStack" or "ownerFile"');
     const g = newGraph(); // one throwaway graph per shake
     loadCodeGraph(g, codegraph);
-    const [owner] = g.run(Q.owner_file, { owner: payload.componentStack[0] });
+    const [owner] = payload.ownerFile ? [{ file: payload.ownerFile }] : g.run(Q.owner_file, { owner: payload.componentStack[0] });
     if (!owner) throw new Error(`No component named ${payload.componentStack[0]} in the code graph`);
     const scope = g.run(Q.scope, { route: payload.route, ownerFile: owner.file, element: payload.element });
     const guards = g.run(Q.guard_tests, { route: payload.route, scopeFiles: scope.map(s => s.file) });
@@ -48,6 +50,18 @@ export function createCore({ newGraph, queriesText, codegraph }) {
     return { verdict: r.verdict, note: r.note, files: r.rows };
   }
 
+  // Gate a change described as files (e.g. a real commit's file list) instead of a unified diff.
+  function checkFiles(shake, files) {
+    const touches = files.map(f => ({ file: f.file, symbol: null, newFile: !!f.newFile }));
+    const rows = shake.graph.run(Q.gate, { shakeId: shake.shakeId, touches });
+    for (const r of rows) if (r.verdict === "BLOCK" && !r.why.startsWith("edits")) {
+      const [e] = shake.graph.run(Q.explain_block, { route: shake.payload.route, file: r.file });
+      r.via = e?.via ?? [];
+    }
+    const verdict = rows.some(r => r.verdict === "BLOCK") ? "BLOCK" : rows.some(r => r.verdict === "HOLD") ? "HOLD" : "ALLOW";
+    return { verdict, files: rows };
+  }
+
   function findSilentVictims(store, { symbol, shaker }) {
     return { candidates: store.run(Q.silent_victims, { symbol, shaker }) };
   }
@@ -55,5 +69,5 @@ export function createCore({ newGraph, queriesText, codegraph }) {
   function closeShake(shake) { shake.graph.close?.(); shake.graph = null; return { closed: true }; }
 
   const describe = s => ({ shakeId: s.shakeId, ownerFile: s.ownerFile, scope: s.scope, guardTests: s.guardTests });
-  return { Q, openShake, checkPatch, findSilentVictims, closeShake, describe };
+  return { Q, openShake, checkPatch, checkFiles, findSilentVictims, closeShake, describe };
 }

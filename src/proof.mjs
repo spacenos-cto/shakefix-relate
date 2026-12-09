@@ -194,6 +194,20 @@ out.victims.sampleNotice = notices[0]?.message;
 log(`4. Silent victims: true ${truth.size}; graph+replay found ${confirmed.size} (precision ${out.victims.methods.graphPlusReplay.precision}%, recall ${out.victims.methods.graphPlusReplay.recall}%) in ${graphMs} ms`);
 log(`   Baselines: log search ${logSearch.length} found (precision ${out.victims.methods.logSearch.precision}%), same-as-reporter ${sameAsReporter.length} (recall ${out.victims.methods.sameAsReporter.recall}%)`);
 
+// ---------- 4b. triage queue: case #1 + the real human fixes, with exposure from the store graph ----------
+const exposure = file => { const [e] = store.run(Q.exposure, { file }); return { sessions: e?.sessions ?? 0, screens: e?.screens ?? [] }; };
+const triage = [{ id: "case-1", kind: "measured", title: payload.said, route: SHAKE.route, element: SHAKE.element, ownerFile: owner.file,
+  files: parseDiff(fs.readFileSync("fixtures/patches/P01.diff", "utf8")).map(f => ({ file: f.file, newFile: f.newFile })), exposure: exposure(owner.file),
+  victims: confirmed.size, gate: "ALLOW" }];
+for (const rc of realCases) {
+  const h = history[rc.sha]; if (!h) continue;
+  const r = real.find(x => x.sha === rc.sha);
+  triage.push({ id: `pr-${rc.pr}`, kind: "history", pr: rc.pr, sha: rc.sha, title: rc.saw, subject: h.subject, route: rc.route, element: rc.element, ownerFile: rc.ownerFile,
+    files: h.files.map(f => ({ file: f, newFile: h.added.includes(f) })), exposure: exposure(rc.ownerFile), gate: r?.graph ?? null });
+}
+out.triage = triage.map(({ files, ...t }) => ({ ...t, files: files.length }));
+log(`   Triage queue: ${triage.length} cases (1 measured + ${triage.length - 1} real past fixes), exposure per case from one Cypher statement`);
+
 // ---------- 5. fix precedent (vector + traversal) ----------
 // The query text comes only from the shake: what the user said + the component stack the SDK recorded.
 const precedentQuery = `${payload.said} ${SHAKE.componentStack.join(" ")}`;
@@ -217,7 +231,7 @@ fs.writeFileSync("web/data/demo.json", JSON.stringify({
   sessions: sessions.map(s => ({ id: s.id, user: s.user, startH: Math.round(s.startH * 1e4) / 1e4, endH: Math.round(s.endH * 1e4) / 1e4, build: s.build,
     steps: s.steps.map(st => ({ i: st.i, route: st.route, t: st.t, ...(st.productId ? { productId: st.productId } : {}), ...(st.lines ? { lines: st.lines.map(l => [l.productId, l.quantity]) } : {}) })) })),
   patches: CANDIDATES.map(c => ({ id: c.id, title: c.title, expect: c.expect, diff: fs.readFileSync(`fixtures/patches/${c.id}.diff`, "utf8") })),
-  precedents: loadPrecedents(), queryVec: embed(precedentQuery), truthCount: truth.size, results: { gate: out.gate.methods, victims: out.victims.methods },
+  triage, precedents: loadPrecedents(), queryVec: embed(precedentQuery), truthCount: truth.size, results: { gate: out.gate.methods, victims: out.victims.methods },
 }));
 
 // ---------- close the case: the per-shake graph is deleted ----------

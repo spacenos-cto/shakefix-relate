@@ -139,3 +139,9 @@ OPTIONAL MATCH (sh:Shake {id: $shakeId})-[:IN_SCOPE]->(f)
 RETURN pr.sha AS sha, pr.subject AS subject, round(score * 1000) / 1000.0 AS score,
        collect(DISTINCT f.path) AS touched, collect(DISTINCT CASE WHEN sh IS NULL THEN null ELSE f.path END) AS onThisPath
 ORDER BY score DESC;
+
+// name: exposure
+// Triage: how many sessions drew a component at all (any screen that renders it, any build).
+// An exposure count, not a victim count: it says how far a bug in this file could reach.
+MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:STEP]-(s:Session)
+RETURN count(DISTINCT s) AS sessions, collect(DISTINCT sc.route) AS screens;

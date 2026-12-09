@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230d1321%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2718%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27 font-weight=%27700%27%3ES%3C/text%3E%3C/svg%3E">
 <title>ShakeFix + Relate</title>
 <meta name="description" content="One shake, the graph decides: a per-shake Relate graph gates what an AI fix may touch and finds the silent victims. Recomputed live on Relate WASM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +36,10 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 17px; }
   .brand .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 14px; }
   .brand .plus { color: var(--faint); font-weight: 500; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs a { font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 8px; text-decoration: none; }
+  .tabs a.on { color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); }
+  .tabs a:hover { color: var(--ink); }
   .crumb { color: var(--muted); font-size: 13.5px; display: flex; gap: 8px; align-items: center; }
   .crumb b { color: var(--ink-2); font-weight: 600; }
   .spacer { flex: 1; }
@@ -197,6 +202,7 @@
 <header class="top">
   <div class="wrap">
     <div class="brand"><div class="mark">S</div>ShakeFix <span class="plus">+</span> Relate</div>
+    <nav class="tabs"><a href="triage.html">Triage</a><a class="on" href="./">Case #1</a></nav>
     <div class="crumb">Case <b>#1</b> · <span class="mono">/cart</span> · build <b class="mono">b2</b></div>
     <div class="spacer"></div>
     <div class="engine"><span class="dot busy" id="dot"></span><span id="engine">Starting Relate WASM…</span></div>

@@ -53,26 +53,26 @@
         "Build": 3
       },
       "relationships": 167508,
-      "loadMs": 9326
+      "loadMs": 7744
     },
     "queryLog": [
       {
-        "ms": 38.7,
+        "ms": 43.5,
         "rows": 0,
         "query": "CREATE INDEX file_path IF NOT EXISTS FOR (n:File) ON (n.path)"
       },
       {
-        "ms": 1,
+        "ms": 0.6,
         "rows": 0,
         "query": "CREATE INDEX symbol_id IF NOT EXISTS FOR (n:Symbol) ON (n.id)"
       },
       {
-        "ms": 23.9,
+        "ms": 20.5,
         "rows": 0,
         "query": "UNWIND $rows AS x CREATE (:File {path: x.path, kind: x.kind})"
       },
       {
-        "ms": 18.2,
+        "ms": 16.3,
         "rows": 0,
         "query": "UNWIND $rows AS x CREATE (:Symbol {id: x.id, name: x.name, file: x.file, start: x.start, e"
       },
@@ -87,7 +87,7 @@
         "query": "UNWIND $rows AS x CREATE (:Element {cy: x.cy})"
       },
       {
-        "ms": 0.5,
+        "ms": 0.4,
         "rows": 0,
         "query": "UNWIND $rows AS x CREATE (:Test {file: x.file, name: x.name})"
       },
@@ -102,112 +102,152 @@
         "query": "UNWIND $rows AS x CREATE (:Service {name: x.name})"
       },
       {
-        "ms": 19.1,
+        "ms": 19.4,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Screen {route: x.from}), (b:File {path: x.to}) CREATE (a)-[:ENT"
       },
       {
-        "ms": 1,
+        "ms": 1.1,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:WRAPS]"
       },
       {
-        "ms": 5.4,
+        "ms": 4.4,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:RENDER"
       },
       {
-        "ms": 13.6,
+        "ms": 12.9,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:USES]-"
       },
       {
-        "ms": 35.5,
+        "ms": 29.7,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Symbol {id: x.from}), (b:File {path: x.to}) CREATE (a)-[:IN]->("
       },
       {
-        "ms": 4.3,
+        "ms": 4,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:Element {cy: x.to}) CREATE (a)-[:EMITS"
       },
       {
-        "ms": 3.2,
+        "ms": 2.4,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Test {file: x.from}), (b:Element {cy: x.to}) CREATE (a)-[:CHECK"
       },
       {
-        "ms": 1.2,
+        "ms": 1.1,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Test {file: x.from}), (b:Screen {route: x.to}) CREATE (a)-[:VIS"
       },
       {
-        "ms": 1.6,
+        "ms": 1.4,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:ApiRoute {path: x.to}) CREATE (a)-[:CA"
       },
       {
-        "ms": 1.2,
+        "ms": 1.7,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:ApiRoute {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:HA"
       },
       {
-        "ms": 1.1,
+        "ms": 1.7,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:Service {name: x.to}) CREATE (a)-[:CAL"
       },
       {
-        "ms": 0.8,
+        "ms": 1.1,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Service {name: x.from}), (b:File {path: x.to}) CREATE (a)-[:OWN"
       },
       {
-        "ms": 1.3,
+        "ms": 1.8,
         "rows": 0,
         "query": "CREATE INDEX session_id IF NOT EXISTS FOR (n:Session) ON (n.id)"
       },
       {
-        "ms": 1.1,
+        "ms": 1,
         "rows": 0,
         "query": "CREATE INDEX step_id IF NOT EXISTS FOR (n:Step) ON (n.id)"
       },
       {
-        "ms": 1.1,
+        "ms": 0.9,
         "rows": 0,
         "query": "CREATE INDEX product_id IF NOT EXISTS FOR (n:Product) ON (n.id)"
       },
       {
-        "ms": 1.6,
+        "ms": 1.2,
         "rows": 0,
         "query": "CREATE INDEX build_id IF NOT EXISTS FOR (n:Build) ON (n.id)"
       },
       {
-        "ms": 1.2,
+        "ms": 0.7,
         "rows": 0,
         "query": "UNWIND $rows AS x CREATE (:Product {id: x.id, name: x.name, units: x.units, nanos: x.nanos"
       },
       {
-        "ms": 1.8,
+        "ms": 0.5,
         "rows": 0,
         "query": "UNWIND $rows AS x CREATE (:Build {id: x.id, label: x.label, deployedAt: x.deployedAt})"
       },
       {
-        "ms": 54.9,
+        "ms": 48,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
       },
       {
-        "ms": 490.1,
+        "ms": 488.5,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
       },
       {
-        "ms": 221.3,
+        "ms": 222.8,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
       },
       {
-        "ms": 234.8,
+        "ms": 245.7,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 22.1,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 367,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 190,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 225,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
+      },
+      {
+        "ms": 19,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
+      },
+      {
+        "ms": 350.9,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
+      },
+      {
+        "ms": 187.8,
+        "rows": 0,
+        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
+      },
+      {
+        "ms": 227.6,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
       },
@@ -217,142 +257,102 @@
         "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
       },
       {
-        "ms": 369.4,
-        "rows": 0,
-        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
-      },
-      {
-        "ms": 198.9,
-        "rows": 0,
-        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
-      },
-      {
-        "ms": 224,
-        "rows": 0,
-        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
-      },
-      {
-        "ms": 20.6,
-        "rows": 0,
-        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
-      },
-      {
         "ms": 369.9,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
       },
       {
-        "ms": 194.3,
+        "ms": 197.2,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
       },
       {
-        "ms": 235.2,
+        "ms": 230.2,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
       },
       {
-        "ms": 21.3,
+        "ms": 19.5,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
       },
       {
-        "ms": 436,
+        "ms": 350.6,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
       },
       {
-        "ms": 213.8,
+        "ms": 187.4,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
       },
       {
-        "ms": 258.6,
+        "ms": 236.3,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
       },
       {
-        "ms": 22.9,
+        "ms": 23.9,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
       },
       {
-        "ms": 840.6,
+        "ms": 377.5,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
       },
       {
-        "ms": 270.5,
+        "ms": 179.5,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
       },
       {
-        "ms": 303.9,
+        "ms": 227.9,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
       },
       {
-        "ms": 20.1,
+        "ms": 20.9,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
       },
       {
-        "ms": 411.2,
+        "ms": 344.6,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
       },
       {
-        "ms": 238.4,
+        "ms": 199.9,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
       },
       {
-        "ms": 251,
+        "ms": 223.3,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
       },
       {
-        "ms": 21.8,
+        "ms": 19.9,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
       },
       {
-        "ms": 454.6,
+        "ms": 367.6,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
       },
       {
-        "ms": 436.7,
+        "ms": 180.6,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
       },
       {
-        "ms": 287.9,
+        "ms": 222.4,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
       },
       {
-        "ms": 23.5,
-        "rows": 0,
-        "query": "UNWIND $rows AS x MATCH (b:Build {id: x.build})"
-      },
-      {
-        "ms": 382,
-        "rows": 0,
-        "query": "UNWIND $rows AS x MATCH (s:Session {id: x.sid}), (sc:Screen {route: x.route})"
-      },
-      {
-        "ms": 198.2,
-        "rows": 0,
-        "query": "UNWIND $rows AS x MATCH (a:Step {id: x.a}), (b:Step {id: x.b}) CREATE (a)-[:NEXT]->(b)"
-      },
-      {
-        "ms": 234.3,
-        "rows": 0,
-        "query": "UNWIND $rows AS x MATCH (st:Step {id: x.step}), (p:Product {id: x.pid}) CREATE (st)-[:SHOW"
-      },
-      {
-        "ms": 5.5,
+        "ms": 5.7,
         "rows": 2,
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
@@ -362,7 +362,7 @@
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
       {
-        "ms": 1,
+        "ms": 0.9,
         "rows": 0,
         "query": "UNWIND $ids AS id MATCH (b:Build {id: 'b2'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {ch"
       },
@@ -372,34 +372,89 @@
         "query": "UNWIND $ids AS id MATCH (b:Build {id: 'b3'}), (s:Symbol {id: id}) CREATE (b)-[:CHANGED {ch"
       },
       {
-        "ms": 80,
+        "ms": 73.4,
         "rows": 11,
         "query": "MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY n DESC"
       },
       {
-        "ms": 0.9,
+        "ms": 0.6,
         "rows": 1,
         "query": "MATCH ()-[r]->() RETURN count(r) AS n"
       },
       {
-        "ms": 346.6,
+        "ms": 345.7,
         "rows": 1573,
         "query": "MATCH (bad:Symbol {id: $symbol})<-[:CHANGED {change: 'introduced'}]-(intro:Build)"
       },
       {
-        "ms": 924,
+        "ms": 869,
         "rows": 8500,
         "query": "MATCH (s:Session)-[:STEP]->(st:Step)-[:ON]->(:Screen {route: $route})"
       },
       {
-        "ms": 224.7,
+        "ms": 211.8,
         "rows": 2255,
         "query": "MATCH (s:Session)-[:STEP]->(st:Step)"
       },
       {
-        "ms": 80,
+        "ms": 72.8,
         "rows": 370,
         "query": "MATCH (s:Session)-[:STEP]->(st:Step)-[:ON]->(:Screen {route: $route})"
+      },
+      {
+        "ms": 49.4,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 46.7,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 44.6,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 45.1,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 43.3,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 42.3,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 42.6,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 11.5,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 73.3,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 139.2,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
+      },
+      {
+        "ms": 83,
+        "rows": 1,
+        "query": "MATCH (f:File {path: $file})<-[:RENDERS]-*(:File)<-[:ENTRY]-(sc:Screen)<-[:ON]-(:Step)<-[:"
       },
       {
         "ms": 0.2,
@@ -407,22 +462,22 @@
         "query": "CREATE INDEX file_path IF NOT EXISTS FOR (n:File) ON (n.path)"
       },
       {
-        "ms": 0.2,
+        "ms": 0.1,
         "rows": 0,
         "query": "CREATE INDEX symbol_id IF NOT EXISTS FOR (n:Symbol) ON (n.id)"
       },
       {
-        "ms": 2,
+        "ms": 1.7,
         "rows": 0,
         "query": "UNWIND $rows AS x CREATE (:File {path: x.path, kind: x.kind})"
       },
       {
-        "ms": 6.9,
+        "ms": 6.1,
         "rows": 0,
         "query": "UNWIND $rows AS x CREATE (:Symbol {id: x.id, name: x.name, file: x.file, start: x.start, e"
       },
       {
-        "ms": 0.4,
+        "ms": 0.5,
         "rows": 0,
         "query": "UNWIND $rows AS x CREATE (:Screen {route: x.route, name: x.name})"
       },
@@ -462,62 +517,62 @@
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:RENDER"
       },
       {
-        "ms": 6,
+        "ms": 5.1,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:USES]-"
       },
       {
-        "ms": 12.4,
+        "ms": 13.2,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Symbol {id: x.from}), (b:File {path: x.to}) CREATE (a)-[:IN]->("
       },
       {
-        "ms": 2.3,
+        "ms": 2.1,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:Element {cy: x.to}) CREATE (a)-[:EMITS"
       },
       {
-        "ms": 1.6,
+        "ms": 2,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Test {file: x.from}), (b:Element {cy: x.to}) CREATE (a)-[:CHECK"
       },
       {
-        "ms": 0.8,
+        "ms": 1.6,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Test {file: x.from}), (b:Screen {route: x.to}) CREATE (a)-[:VIS"
       },
       {
-        "ms": 0.9,
+        "ms": 1,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:ApiRoute {path: x.to}) CREATE (a)-[:CA"
       },
       {
-        "ms": 0.7,
+        "ms": 0.8,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:ApiRoute {path: x.from}), (b:File {path: x.to}) CREATE (a)-[:HA"
       },
       {
-        "ms": 0.6,
+        "ms": 0.8,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:File {path: x.from}), (b:Service {name: x.to}) CREATE (a)-[:CAL"
       },
       {
-        "ms": 0.5,
+        "ms": 0.9,
         "rows": 0,
         "query": "UNWIND $rows AS x MATCH (a:Service {name: x.from}), (b:File {path: x.to}) CREATE (a)-[:OWN"
       },
       {
-        "ms": 8.9,
+        "ms": 9.2,
         "rows": 1,
         "query": "MATCH (sym:Symbol {name: $owner})-[:IN]->(f:File)"
       },
       {
-        "ms": 14.9,
+        "ms": 13.9,
         "rows": 7,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
       },
       {
-        "ms": 2.6,
+        "ms": 2.4,
         "rows": 2,
         "query": "MATCH (t:Test)"
       },
@@ -527,12 +582,12 @@
         "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
       },
       {
-        "ms": 4.8,
+        "ms": 5.9,
         "rows": 428,
         "query": "MATCH (n) RETURN id(n) AS id, labels(n) AS labels, properties(n) AS props ORDER BY id"
       },
       {
-        "ms": 5.9,
+        "ms": 5.1,
         "rows": 547,
         "query": "MATCH (a)-[r]->(b) RETURN id(a) AS a, id(b) AS b, type(r) AS type, properties(r) AS props"
       },
@@ -542,7 +597,7 @@
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
       {
-        "ms": 2.9,
+        "ms": 2.3,
         "rows": 2,
         "query": "UNWIND $touches AS t"
       },
@@ -557,7 +612,7 @@
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 0.3,
+        "ms": 0.2,
         "rows": 1,
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
@@ -567,7 +622,7 @@
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 0.5,
+        "ms": 0.3,
         "rows": 12,
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
@@ -577,27 +632,27 @@
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 2.5,
+        "ms": 2.4,
         "rows": 1,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})"
       },
       {
-        "ms": 0.3,
+        "ms": 0.2,
         "rows": 3,
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
       {
-        "ms": 0.7,
+        "ms": 0.5,
         "rows": 2,
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 0.5,
+        "ms": 0.3,
         "rows": 1,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})"
       },
       {
-        "ms": 0.4,
+        "ms": 0.2,
         "rows": 2,
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
@@ -607,12 +662,12 @@
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
       {
-        "ms": 0.7,
+        "ms": 0.6,
         "rows": 3,
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 0.2,
+        "ms": 0.3,
         "rows": 2,
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
@@ -627,12 +682,12 @@
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 0.3,
+        "ms": 0.4,
         "rows": 1,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})"
       },
       {
-        "ms": 0.3,
+        "ms": 0.2,
         "rows": 1,
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
@@ -642,12 +697,12 @@
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 0.3,
+        "ms": 0.2,
         "rows": 1,
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
       {
-        "ms": 0.6,
+        "ms": 0.5,
         "rows": 2,
         "query": "UNWIND $touches AS t"
       },
@@ -677,12 +732,12 @@
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 0.2,
+        "ms": 0.3,
         "rows": 1,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File), (f:File {path: $file})"
       },
       {
-        "ms": 0.3,
+        "ms": 0.5,
         "rows": 2,
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
@@ -692,22 +747,22 @@
         "query": "MATCH (s:Symbol {file: $file}) RETURN s.id AS id, s.start AS start, s.end AS end"
       },
       {
-        "ms": 0.6,
+        "ms": 0.8,
         "rows": 3,
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 2.5,
+        "ms": 2,
         "rows": 6,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
       },
       {
-        "ms": 1.4,
+        "ms": 1,
         "rows": 2,
         "query": "MATCH (t:Test)"
       },
       {
-        "ms": 1.5,
+        "ms": 1.4,
         "rows": 1,
         "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
       },
@@ -717,7 +772,7 @@
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 2.5,
+        "ms": 2.2,
         "rows": 7,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
       },
@@ -732,12 +787,12 @@
         "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
       },
       {
-        "ms": 0.9,
+        "ms": 0.8,
         "rows": 4,
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 1.7,
+        "ms": 1.8,
         "rows": 6,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
       },
@@ -762,72 +817,12 @@
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
       },
       {
-        "ms": 1.2,
-        "rows": 2,
-        "query": "MATCH (t:Test)"
-      },
-      {
-        "ms": 1.6,
-        "rows": 1,
-        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
-      },
-      {
-        "ms": 1.2,
-        "rows": 1,
-        "query": "UNWIND $touches AS t"
-      },
-      {
-        "ms": 2.3,
-        "rows": 6,
-        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
-      },
-      {
         "ms": 1,
         "rows": 2,
         "query": "MATCH (t:Test)"
       },
       {
         "ms": 1.4,
-        "rows": 1,
-        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
-      },
-      {
-        "ms": 0.5,
-        "rows": 1,
-        "query": "UNWIND $touches AS t"
-      },
-      {
-        "ms": 1.7,
-        "rows": 6,
-        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
-      },
-      {
-        "ms": 1.2,
-        "rows": 2,
-        "query": "MATCH (t:Test)"
-      },
-      {
-        "ms": 2.2,
-        "rows": 1,
-        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
-      },
-      {
-        "ms": 1.1,
-        "rows": 4,
-        "query": "UNWIND $touches AS t"
-      },
-      {
-        "ms": 1.3,
-        "rows": 3,
-        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
-      },
-      {
-        "ms": 0.9,
-        "rows": 1,
-        "query": "MATCH (t:Test)"
-      },
-      {
-        "ms": 1.9,
         "rows": 1,
         "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
       },
@@ -837,8 +832,28 @@
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 1.1,
+        "ms": 2.4,
+        "rows": 6,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 1.4,
         "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.6,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.5,
+        "rows": 1,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.8,
+        "rows": 6,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
       },
       {
@@ -852,27 +867,67 @@
         "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
       },
       {
+        "ms": 0.8,
+        "rows": 4,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1.2,
+        "rows": 3,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 0.7,
+        "rows": 1,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.2,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
+        "ms": 0.5,
+        "rows": 1,
+        "query": "UNWIND $touches AS t"
+      },
+      {
+        "ms": 1,
+        "rows": 2,
+        "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
+      },
+      {
+        "ms": 1,
+        "rows": 2,
+        "query": "MATCH (t:Test)"
+      },
+      {
+        "ms": 1.6,
+        "rows": 1,
+        "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
+      },
+      {
         "ms": 1,
         "rows": 8,
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 2.1,
+        "ms": 2.3,
         "rows": 9,
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
       },
       {
-        "ms": 1.3,
+        "ms": 1.5,
         "rows": 3,
         "query": "MATCH (t:Test)"
       },
       {
-        "ms": 1.5,
+        "ms": 1.9,
         "rows": 1,
         "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
       },
       {
-        "ms": 0.8,
+        "ms": 0.9,
         "rows": 3,
         "query": "UNWIND $touches AS t"
       },
@@ -882,37 +937,37 @@
         "query": "MATCH (sc:Screen {route: $route})-[:ENTRY]->(entry:File)"
       },
       {
-        "ms": 1,
+        "ms": 1.3,
         "rows": 2,
         "query": "MATCH (t:Test)"
       },
       {
-        "ms": 3,
+        "ms": 2.8,
         "rows": 1,
         "query": "MATCH (sc:Screen {route: $route}), (el:Element {cy: $element})"
       },
       {
-        "ms": 1.2,
+        "ms": 1.1,
         "rows": 3,
         "query": "UNWIND $touches AS t"
       },
       {
-        "ms": 2.6,
+        "ms": 2.2,
         "rows": 0,
         "query": "CREATE VECTOR INDEX precedent_vec IF NOT EXISTS FOR (p:Precedent) ON p.vec"
       },
       {
-        "ms": 6,
+        "ms": 6.2,
         "rows": 0,
         "query": "UNWIND $rows AS x CREATE (p:Precedent {sha: x.sha, subject: x.subject, date: x.date, vec: "
       },
       {
-        "ms": 5.3,
+        "ms": 4.4,
         "rows": 5,
         "query": "MATCH (pr:Precedent)"
       }
     ],
-    "totalMs": 12862
+    "totalMs": 11740
   },
   "shake": {
     "shakeId": "shake-1",
@@ -1685,7 +1740,7 @@
         "recall": 100
       }
     },
-    "graphQueryMs": 362,
+    "graphQueryMs": 356,
     "victimsSeenAfterFixDeploy": 0,
     "candidatesNotConfirmed": 123,
     "sampleNotice": "On day 2 01:50 your cart showed Lens Cleaning Kit x3 at $66.85. The right price is $65.85, and checkout always charged the right amount. We've fixed the display."
@@ -1778,5 +1833,217 @@
         ]
       }
     ]
-  }
+  },
+  "triage": [
+    {
+      "id": "case-1",
+      "kind": "measured",
+      "title": "Cart line for Starsense Explorer Refractor Telescope x1 says $350.95; it should be $349.95",
+      "route": "/cart",
+      "element": "ProductPrice",
+      "ownerFile": "src/frontend/components/CartItems/CartItem.tsx",
+      "exposure": {
+        "sessions": 3473,
+        "screens": [
+          "/cart"
+        ]
+      },
+      "victims": 1450,
+      "gate": "ALLOW",
+      "files": 2
+    },
+    {
+      "id": "pr-633",
+      "kind": "history",
+      "pr": 633,
+      "sha": "921e9fb40f",
+      "title": "cart total is wrong",
+      "subject": "fix(frontend): fixing total sum for the cart page (#633)",
+      "route": "/cart",
+      "element": "ProductPrice",
+      "ownerFile": "src/frontend/components/CartItems/CartItems.tsx",
+      "exposure": {
+        "sessions": 3473,
+        "screens": [
+          "/cart"
+        ]
+      },
+      "gate": "HOLD",
+      "files": 2
+    },
+    {
+      "id": "pr-3521",
+      "kind": "history",
+      "pr": 3521,
+      "sha": "75c2f79fb3",
+      "title": "cart line ignores quantity",
+      "subject": "fix(frontend): show quantity-adjusted price in cart (#3521)",
+      "route": "/cart",
+      "element": "ProductPrice",
+      "ownerFile": "src/frontend/components/CartItems/CartItem.tsx",
+      "exposure": {
+        "sessions": 3473,
+        "screens": [
+          "/cart"
+        ]
+      },
+      "gate": "BLOCK",
+      "files": 4
+    },
+    {
+      "id": "pr-2660",
+      "kind": "history",
+      "pr": 2660,
+      "sha": "3e7498db91",
+      "title": "cart math is wrong",
+      "subject": "[frontend] Fix navigation and cart math (#2660)",
+      "route": "/cart",
+      "element": "ProductPrice",
+      "ownerFile": "src/frontend/components/CartItems/CartItems.tsx",
+      "exposure": {
+        "sessions": 3473,
+        "screens": [
+          "/cart"
+        ]
+      },
+      "gate": "BLOCK",
+      "files": 14
+    },
+    {
+      "id": "pr-814",
+      "kind": "history",
+      "pr": 814,
+      "sha": "a155ea3c77",
+      "title": "shipping amount is wrong",
+      "subject": "Fix to shipping calculation (#814)",
+      "route": "/cart",
+      "element": "ProductPrice",
+      "ownerFile": "src/frontend/components/CartItems/CartItems.tsx",
+      "exposure": {
+        "sessions": 3473,
+        "screens": [
+          "/cart"
+        ]
+      },
+      "gate": "ALLOW",
+      "files": 1
+    },
+    {
+      "id": "pr-799",
+      "kind": "history",
+      "pr": 799,
+      "sha": "aa38fcea7a",
+      "title": "shipping does not update after adding an item",
+      "subject": "Fix shipping cost update when new item is added to cart  (#799)",
+      "route": "/cart",
+      "element": "ProductPrice",
+      "ownerFile": "src/frontend/components/CartItems/CartItems.tsx",
+      "exposure": {
+        "sessions": 3473,
+        "screens": [
+          "/cart"
+        ]
+      },
+      "gate": "ALLOW",
+      "files": 1
+    },
+    {
+      "id": "pr-522",
+      "kind": "history",
+      "pr": 522,
+      "sha": "cf4bbbfebf",
+      "title": "cart shows the wrong currency",
+      "subject": "fix currency bug (#522)",
+      "route": "/cart",
+      "element": "ProductPrice",
+      "ownerFile": "src/frontend/components/CartItems/CartItems.tsx",
+      "exposure": {
+        "sessions": 3473,
+        "screens": [
+          "/cart"
+        ]
+      },
+      "gate": "BLOCK",
+      "files": 4
+    },
+    {
+      "id": "pr-2684",
+      "kind": "history",
+      "pr": 2684,
+      "sha": "5494a24475",
+      "title": "order page item total is wrong",
+      "subject": "[frontend] fix item calculation and shipping (#2684)",
+      "route": "/cart/checkout/[orderId]",
+      "element": "ProductPrice",
+      "ownerFile": "src/frontend/pages/cart/checkout/[orderId]/index.tsx",
+      "exposure": {
+        "sessions": 1882,
+        "screens": [
+          "/cart/checkout/[orderId]"
+        ]
+      },
+      "gate": "ALLOW",
+      "files": 1
+    },
+    {
+      "id": "pr-3291",
+      "kind": "history",
+      "pr": 3291,
+      "sha": "60d18e40e8",
+      "title": "broken product image",
+      "subject": "[frontend] fix: handle undefined product images across multiple components (#3291)",
+      "route": "/product/[productId]",
+      "element": "ProductPicture",
+      "ownerFile": "src/frontend/pages/product/[productId]/index.tsx",
+      "exposure": {
+        "sessions": 3894,
+        "screens": [
+          "/product/[productId]"
+        ]
+      },
+      "gate": "BLOCK",
+      "files": 8
+    },
+    {
+      "id": "pr-670",
+      "kind": "history",
+      "pr": 670,
+      "sha": "0417b446e8",
+      "title": "cart dropdown looks broken",
+      "subject": "Fix minor FE bugs (#670)",
+      "route": "/",
+      "element": "CartDropdown",
+      "ownerFile": "src/frontend/components/CartDropdown/CartDropdown.tsx",
+      "exposure": {
+        "sessions": 4000,
+        "screens": [
+          "/product/[productId]",
+          "/",
+          "/cart",
+          "/cart/checkout/[orderId]"
+        ]
+      },
+      "gate": "BLOCK",
+      "files": 3
+    },
+    {
+      "id": "pr-3739",
+      "kind": "history",
+      "pr": 3739,
+      "sha": "586dd1c66a",
+      "title": "payment failure shows no useful error",
+      "subject": "fix(frontend): return structured checkout errors for payment failures (#3739)",
+      "route": "/cart",
+      "element": "CheckoutPlaceOrder",
+      "ownerFile": "src/frontend/components/CheckoutForm/CheckoutForm.tsx",
+      "exposure": {
+        "sessions": 3473,
+        "screens": [
+          "/cart"
+        ]
+      },
+      "gate": "BLOCK",
+      "files": 3
+    }
+  ]
 }
