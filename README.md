@@ -133,6 +133,8 @@ PER-SHAKE graph (thrown away when the case closes)
 | Who else saw it? | `silent_victims` | code → build → session → screen join, `EXISTS {}`, `<-[:RENDERS]-*` |
 | Has this been fixed before? | `precedent` | **vector index + `SEARCH ... SCORE AS` + traversal in one statement** |
 
+**Relate mode: in memory.** Each bug report gets its own in-memory Relate graph, because a shake is a short-lived case: build, answer, export, delete. The saved graph is [`results/shake-1.graph.cypher`](results/shake-1.graph.cypher); `npm run native` loads it into a single-file `.rl` store and gets the same verdicts.
+
 **Relate-specific:**
 - **Embedded, in-process, zero setup:** the official `@relate/relate-wasm` 1.5.0 build runs the same engine in Node and in the browser ([`src/db.mjs`](src/db.mjs), [`web/app.mjs`](web/app.mjs)).
 - **Throwaway graph per shake:** a fresh in-memory graph per case, exported as one file (`shakes/shake-1.cypher`) and deleted on close. `npm run native` puts the same graph in a real single-file `.rl` store with the Relate CLI and gets identical verdicts. The archived copy for you: [`results/shake-1.graph.cypher`](results/shake-1.graph.cypher).
