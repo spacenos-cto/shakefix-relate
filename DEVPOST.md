@@ -108,13 +108,7 @@ relate, neo4j, cypher, webassembly, javascript, node.js, typescript, next.js, re
 - HyperFrames (video), Playwright (screenshots): only for the demo video and gallery
 - Node.js, git, GitHub Actions, GitHub Pages
 
-## AI tools used (pick one; the form requires this field)
-**Option A (tools inside the entry only):**
-- ElevenLabs (voice "Ryan"): the demo video's voiceover
-- No AI model runs inside the product: every verdict and every victim comes from Cypher; embeddings are local character trigrams
-
-**Option B (also names the coding assistant):**
-- Claude Code: coding assistant during development; it also wrote the 12 candidate patches the gate is tested on (disclosed in MISSES.md)
+## AI tools used
 - ElevenLabs (voice "Ryan"): the demo video's voiceover
 - No AI model runs inside the product: every verdict and every victim comes from Cypher; embeddings are local character trigrams
 
