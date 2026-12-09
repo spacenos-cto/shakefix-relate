@@ -110,7 +110,7 @@ relate, neo4j, cypher, webassembly, javascript, node.js, typescript, next.js, re
 - Agent access over MCP (our server wrapping Relate) + an agent skill file
 
 ## Third-party tools and data
-- OpenTelemetry Demo "Astronomy Shop" (Apache-2.0): the app under test, cloned at run time, not redistributed
+- OpenTelemetry Demo "Astronomy Shop" (Apache-2.0): the app under test, cloned at run time; a copy of its frontend sits in `demo/shop/` (with its licence) so the GitHub Action can gate real pull requests
 - vercel/commerce (MIT): second app for the backtest, cloned at run time, not redistributed
 - TypeScript compiler API (Apache-2.0): static analysis
 - SQLite (`node:sqlite`) and sql.js: only for the side-by-side comparison

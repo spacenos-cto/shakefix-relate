@@ -3,9 +3,12 @@ Copyright 2026 The ShakeFix authors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-It downloads and analyses, but does not redistribute, the OpenTelemetry Demo
-("Astronomy Shop"), Copyright The OpenTelemetry Authors, Apache License 2.0:
+It downloads and analyses the OpenTelemetry Demo ("Astronomy Shop"),
+Copyright The OpenTelemetry Authors, Apache License 2.0:
 https://github.com/open-telemetry/opentelemetry-demo (tag 3.1.0, commit dedc017).
+demo/shop/ is a copy of that project's src/frontend at that commit (its LICENSE included), with one
+modification (Math.floor -> Math.ceil in components/CartItems/CartItem.tsx) and public/, package-lock.json
+and the Dockerfiles removed. It is used only as the target of the GitHub Action demo.
 data/precedents.json lists commit ids, subjects and file names from that repository's public history.
 fixtures/bug.diff and fixtures/patches/*.diff are small modifications of that project's files.
 

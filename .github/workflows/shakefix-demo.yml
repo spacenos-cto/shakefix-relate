@@ -1,0 +1,22 @@
+# Runs this repo's own Action (action.yml) on pull requests that change the demo shop.
+# Every PR gets a blast-radius comment; a PR whose description has "ShakeFix: <route> <Component>" is gated:
+# BLOCK fails the check, HOLD fails until a person adds the `shakefix-approved` label, ALLOW passes.
+name: ShakeFix (demo shop)
+on:
+  pull_request:
+    paths: ["demo/shop/**"]
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: shakefix-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    name: ShakeFix gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: ./
