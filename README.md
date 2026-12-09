@@ -149,4 +149,4 @@ ShakeFix (shake → agents fix → Second Opinion → ship → the user is asked
 
 ## Credits and licence
 
-Our code: Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). App under test: OpenTelemetry Demo, Apache-2.0, cloned at run time, not redistributed. Engine: [Relate](https://github.com/relatedb/relate) by Neo4j, Apache-2.0.
+Our code: Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). App under test: OpenTelemetry Demo, Apache-2.0, cloned at run time, not redistributed. Engine: [Relate](https://github.com/relatedb/relate) by Neo4j, Apache-2.0. Comparison only: SQLite (`node:sqlite`) and [sql.js](https://github.com/sql-js/sql.js) (MIT).

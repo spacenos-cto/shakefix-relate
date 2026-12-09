@@ -69,6 +69,9 @@ relate, neo4j, cypher, webassembly, javascript, node.js, typescript, opentelemet
 ## Third-party tools and data
 - OpenTelemetry Demo "Astronomy Shop" (Apache-2.0): the app under test, cloned at run time, not redistributed; its git history for real past fixes
 - TypeScript compiler API (Apache-2.0) for static analysis
+- SQLite (Node's built-in `node:sqlite`) and sql.js (SQLite as WASM): only for the side-by-side comparison
+- The Relate CLI release binary: only for the native `.rl` check
+- HyperFrames (video rendering), Playwright (screenshots for the video): only for the demo video
 - Node.js, git
 
 ## AI tools used

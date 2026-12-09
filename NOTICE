@@ -11,3 +11,8 @@ fixtures/bug.diff and fixtures/patches/*.diff are small modifications of that pr
 
 It uses Relate by Neo4j (@relate/relate-wasm 1.5.0, Apache License 2.0):
 https://github.com/relatedb/relate
+
+Development-only, for the engine comparison (npm run compare): SQLite via Node's built-in node:sqlite
+(public domain) and sql.js 1.13.0 (MIT): https://github.com/sql-js/sql.js
+Development-only, for the native .rl parity check: the Relate CLI release binary
+(Apache-2.0), downloaded and SHA-256-checked by npm run native.
