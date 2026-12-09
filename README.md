@@ -125,7 +125,7 @@ Outputs: [RESULTS.md](results/RESULTS.md), [results.json](results/results.json) 
 
 - **Who:** a small team shipping a consumer app with AI-written fixes (ShakeFix's users), and the people who use that app.
 - **Pain 1, AI fixes that wander.** An agent told "make the test pass" will patch a shared formatter, weaken a test or "drive-by" refactor. In our run, with no gate, 4 of 12 proposed fixes would ship harm. P03 passes the new test and every cart line, yet would show wrong prices for 7 of 10 products on the product page. Only the graph says why it's risky: `ProductPrice.tsx` is drawn on 3 other screens.
-- **Pain 2, the people who don't complain.** For every user who reports, many just leave. Here one shake surfaced 1,450 people who saw the same wrong price. Each gets a plain notice: "your cart showed $66.85; the right price is $65.85, and checkout always charged the right amount."
+- **Pain 2, the people who don't complain.** For every user who reports, many just leave. Here one shake surfaced 1,450 people who saw the same wrong price. Each gets a plain notice: "your cart showed $66.85; the right price is $65.85, and checkout always charged the right amount." In the full ShakeFix, this list feeds the existing call-back step from our GitLab entry, so a person approves and each silent victim is told. (That code is not in this repo; see [Where this comes from](#where-this-comes-from).)
 - **Human in charge:** ALLOW ships, HOLD waits for a person (with the reason), BLOCK goes back to the agent. The agent never decides its own scope.
 
 ## 4. Documentation and reproducibility (15)
