@@ -15,7 +15,7 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG). File â†
 | File | Caption |
 |---|---|
 | 01-1450-silent-victims | One shake. 1,450 silent victims found. Zero missed. |
-| 02-phone-shake-wrong-price | Her cart says $350.95. The price is $349.95. She shakes. |
+| 02-margaret-50mg-vs-50mcg | Margaret, 78: her app says 50 mg, the bottle says 50 mcg. She shakes. (Illustration) |
 | 03-one-token-bug | One token of real code: floor became ceiling. |
 | 04-scope-graph | The shake becomes a graph: the only path a fix may touch. |
 | 05-gate-holds-p03 | Passes its own test, breaks 3 other screens. Held for a human. |
@@ -30,7 +30,11 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG). File â†
 ## About the project
 
 ### Inspiration
-For every person who reports a bug, many just leave. And when an AI agent fixes the bug, nobody checks that the fix stayed on the bug. ShakeFix (our earlier project) turned a phone shake into an AI fix. This entry adds the missing piece: a graph that knows what the user saw, what code drew it, and who else saw it.
+Margaret is 78. Her pharmacy app shows her thyroid pill as "50 mg". The bottle says 50 mcg, a thousand times less. (An illustration, but a real class of medication error.) She won't file a bug report; she shakes her phone, and for every person like her who reports something, many more just stop trusting the app.
+
+Two things go wrong after that. When an AI agent fixes the bug, nobody checks that the fix stayed on the bug. And nobody goes looking for everyone else who saw the same wrong number. ShakeFix (our earlier project) turned a phone shake into an AI fix; this entry adds the missing piece: a graph that knows what the user saw, what code drew it, and who else saw it.
+
+Patient data and real health-app code aren't public, so we proved the machinery on the most-used open-source demo app with a realistic traffic model, the OpenTelemetry Astronomy Shop, with the same kind of one-word bug.
 
 ### What it does
 Tested on the real OpenTelemetry Astronomy Shop (tag 3.1.0) with one real one-token bug in its cart (`Math.floor` â†’ `Math.ceil`; a $349.95 telescope shows $350.95):
