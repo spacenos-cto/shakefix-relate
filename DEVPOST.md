@@ -43,6 +43,14 @@ Tested on the real OpenTelemetry Astronomy Shop (tag 3.1.0) with one real one-to
 ### Why Relate
 A server database can't be created and thrown away for every bug report, run inside a coding agent's process, and ship in a browser tab. Measured: a whole graph per bug report (open, load 428 nodes of code, scope, gate, export, delete) takes **78 ms**; judging one patch takes **1.6 ms**; **0 servers**; the same Cypher on the native CLI and a single-file `.rl` store gives **26/26** identical verdicts. We also rewrote the same questions in SQLite: every answer matched, and SQLite was faster at bulk loads and big scans (Relate won only the gate itself). Relate's case is fit, not speed: paths and shortest-path explanations are one clause in Cypher instead of recursive SQL, no schema, vectors and paths in one statement, and agent access over MCP. All numbers are in the repo.
 
+### Why it matters when the data is sensitive (health, money, privacy)
+A wrong price or a privacy switch that lies is not just a bug; it can become a regulator's or a lawyer's question: who was affected, what did you change, and who approved it? GoodRx agreed to a $1.5M FTC civil penalty in 2023 for sharing health data it had promised not to share (https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising). ShakeFix + Relate answers those three questions from the graph:
+- **Who was affected:** the exact sessions that saw the broken screen in the broken build (1,450 found, 0 missed here), instead of a log search with 805 false alarms or waiting for complaints.
+- **What changed:** each AI patch is gated by one Cypher statement, with the path that justifies it; the per-shake graph exports to one file you can keep as the case record.
+- **Who approved it:** anything shared or off the path (payments, data layer, privacy settings, dosing) never ships on an agent's say-so. HOLD means a named person decides; in the original ShakeFix health app, dosing code always waited for a pharmacist.
+
+Relate is what makes this practical for sensitive data: the graph runs inside the app's own process or the browser, so session data is not copied into a separate database service; each case is one file that can be kept as evidence or deleted on a retention schedule; and the same file reproduces the same verdicts with the Relate CLI. This shortens how long a bug hurts people unnoticed and documents the response. It is not a legal shield and not legal advice.
+
 ### How we built it
 Static analysis of the shop's TypeScript (TypeScript compiler API) → code layer. Sessions simulated from the shop's own load-generator model → runtime layer. Everything loaded and queried with Relate's official WASM build, in Node and in the browser. Ground truth comes from running the real original and buggy code on every cart view, with no graph.
 
