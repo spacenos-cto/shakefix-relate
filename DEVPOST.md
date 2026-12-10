@@ -12,14 +12,14 @@ Blast-radius tools ask which files. ShakeFix asks which people.
 Blast-radius tools ask which files. ShakeFix asks which people: one bug report becomes a Relate graph that finds the 1,450 users who saw it and never complained. 0 missed.
 
 ## Image gallery (upload in this order; the first is the cover)
-Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; upload these 15; skip 02-margaret-50mg-vs-50mcg, 06a-home-story and 12-end-card). File → caption:
+Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; upload these 15; skip 03-one-token-bug, 06a-home-story and 12-end-card). File → caption:
 
 | File | Caption |
 |---|---|
-| 00-cover-1450-saw-it | One user shook their phone at a wrong price. 1,450 others saw it and said nothing. The graph found all of them. |
-| 04-scope-graph | The shake becomes a graph: the only path a fix may touch. |
+| 02-margaret-50mg-vs-50mcg | Margaret's app says 50 mg. Her bottle says 50 mcg. She shakes. (Illustration) |
+| 00-cover-1450-saw-it | One user shook their phone. 1,450 others saw the same bug and said nothing. The graph found all of them. |
+| 04-scope-graph | Her shake becomes a graph: the only path a fix may touch. |
 | 01-1450-silent-victims | 4,000 sessions, one cell each: 1,450 saw the wrong price. 0 missed. |
-| 03-one-token-bug | The villain: one word. floor became ceil. |
 | 05-gate-holds-p03 | Passes its own test, breaks 3 other screens. Held for a human. |
 | 06-harmful-fixes-4-vs-0 | No gate: 4 harmful fixes ship. With the graph: 0. |
 | 06a2-home-dashboard | Live dashboard: 11 cases, 11 Relate graphs, computed in your browser. |
@@ -34,13 +34,17 @@ Files in `Hackathons/Relate_Neo4j/video/gallery/` (1920x1280, 3:2, JPG; upload t
 
 ## About the project
 
-**Blast-radius tools ask which files. ShakeFix asks which people.**
+Margaret is 78. Her pharmacy app says her thyroid pill is **50 mg**. The bottle says **50 mcg**, a thousand times less. She won't file a bug report. She'll shake her phone once, and quietly stop trusting the app.
+
+An AI agent will fix that bug in minutes. But nobody will ask the question that matters most: **how many other Margarets saw the same wrong dose and said nothing?** Blast-radius tools ask which files. **ShakeFix asks which people.**
 
 | Three numbers | Measured, reproducible |
 |---|---|
 | Who else saw the bug? | Graph: **1,450 found, 0 missed.** Log search: **805 false alarms** |
 | Which screens does a change reach? | On 11 real fixes, `git grep` **missed 11 of 32** affected screens. Graph: **0 missed** |
 | Does the graph change what an AI agent ships? | Same ticket, real agent. Alone: **HOLD**. Graph-gated: **ALLOW on the first check** |
+
+*(Margaret is an illustration; the error type is very real. Patient data isn't public, so every number above is measured on a real open-source shop with the same kind of one-word bug: a $349.95 telescope shown as $350.95.)*
 
 **Try it in one minute** (no keys, no server; the Relate store is committed at `results/shake-1.rl`):
 ```
@@ -50,14 +54,14 @@ npm run inspect
 It opens the store with the official Relate CLI and shows the 7 files a fix may touch, and the one that also draws 3 other screens.
 
 ### Inspiration
-A shopper's cart says a $349.95 telescope costs **$350.95**. She won't file a bug report. She'll shake her phone once, and quietly stop trusting the app. (Swap the price for a dose, say 50 mg shown instead of 50 mcg, and the same bug is dangerous.)
-
-Then two bad things happen:
+Margaret's shake leaves two bad things behind:
 1. **An AI agent fixes the bug and keeps going.** Nobody checks whether the "fix" also rewired three other screens.
-2. **Nobody looks for everyone else.** For every person who shakes, hundreds saw the same wrong number and said nothing.
+2. **Nobody looks for the other Margarets.** For every person who shakes, hundreds saw the same wrong number and said nothing.
+
+ShakeFix already turns a shake into a fix (it won Best Hands-off Agent at GitLab's "Life After Code" hackathon). Relate let us answer the two questions it left open.
 
 ### What it does
-Every shake gets its own tiny Relate graph: the screen the user saw, the code that drew it, the functions, the tests. Then the graph answers three questions:
+Every shake gets its own tiny Relate graph: the screen she saw, the code that drew it, the functions, the tests. Then the graph answers three questions:
 
 - **What may the fix touch?** Every file and function in the agent's patch gets a verdict: **ALLOW** (on the path, this screen only), **HOLD** (shared with other screens, a person decides) or **BLOCK** (off the path, with the path shown). On 12 AI-proposed fixes it matched all 12 labels we wrote beforehand. With no gate, 4 harmful fixes ship. With the graph: 0.
 - **Who else saw it?** One Cypher query joins the code to every session's screens and build: **1,450 silent victims found, 0 missed, under a second.** Log search raised 805 false alarms. "People like the reporter" missed 1,080.

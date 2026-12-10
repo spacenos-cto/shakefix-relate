@@ -1,6 +1,8 @@
 # Demo video: what's on screen and what's said
 
-## Re-cut v2 (proposed, not yet recorded): lead with the people
+## Re-cut v2 (voiced 10 Dec, not used): lead with the people
+
+We kept the published Margaret cut: the story is the stronger hook. The two v2 voice lines are saved in `video/film/assets/vo/open.mp3` and `end.mp3`.
 
 Only the first 23 seconds and the last 12 change. Everything from 0:23 to 1:47 stays as published, with "she" / "her" read as the shopper. Every number is unchanged and comes from `results/` and `agent-run/`.
 
