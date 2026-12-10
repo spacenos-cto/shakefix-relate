@@ -1,4 +1,19 @@
-# Demo video (1:59): what's on screen and what's said
+# Demo video: what's on screen and what's said
+
+## Re-cut v2 (proposed, not yet recorded): lead with the people
+
+Only the first 23 seconds and the last 12 change. Everything from 0:23 to 1:47 stays as published, with "she" / "her" read as the shopper. Every number is unchanged and comes from `results/` and `agent-run/`.
+
+| Time | On screen | Narration |
+|---|---|---|
+| 0:00–0:10 | The real shop's cart line: Starsense telescope **$350.95** (should be $349.95), circled red. The phone shakes. Cut to 4,000 session cells; 1,450 light up; "**1,450 others saw this. 0 missed.**" | One shopper sees the wrong price and shakes her phone. Fourteen hundred and fifty other people saw the same price and said nothing. ShakeFix found every one of them. |
+| 0:10–0:23 | Title card: "**Blast-radius tools ask which files. ShakeFix asks which people.**" Small line: "Swap the price for a dose (50 mg shown, 50 mcg meant), and it's dangerous." Then "Proved on a real open-source shop: OpenTelemetry Astronomy Shop" | Blast-radius tools ask which files a fix touches. ShakeFix asks which people a bug touched. Swap the price for a dose, and that question matters. We proved it on a real open-source shop, with a one-word bug. |
+| 0:23–1:47 | Unchanged (scope graph, gate, victims, why Relate, runs where fixes happen) | Unchanged |
+| 1:47–1:59 | The cart now shows "$349.95 ✓"; "Everyone else who saw it is told."; `npx github:spacenos-cto/shakefix-relate scan`; end card with the live site URL | The fix stays on her screen, and the fourteen hundred and fifty others get told. One command. No server. Built on Relate. |
+
+**What has to be re-recorded:** two voice lines (0:00–0:23 and 1:47–1:59, about 30 seconds of speech in total), plus the opening and closing scenes in the HyperFrames project (`video/film/compositions/h1.html`, `h2.html` and `s10.html` (end card)). No new voice will be generated with ElevenLabs without your explicit yes, with credits and the INR cost stated first. A free option is to record the two lines yourself.
+
+## Published cut (1:59, on YouTube now)
 
 The health opening is an illustration; every measured result in the film comes from the open-source shop run.
 

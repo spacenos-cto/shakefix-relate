@@ -1,8 +1,16 @@
-# ShakeFix + Relate: one shake, the graph decides
+# ShakeFix: one bug report finds the 1,450 users who saw it and never complained (0 missed)
 
-One shake on a phone becomes a throwaway Relate graph that decides what an AI-written fix may touch, and finds everyone else who saw the bug.
+**Blast-radius tools ask which files. ShakeFix asks which people.**
 
-**Blast-radius tools stop at the code. ShakeFix follows the bug to the people:** one graph joins the code to every user session and build, so the same query that gates the fix also finds the **1,450 users who saw the wrong price and never complained (0 missed)**.
+One user shakes their phone at a wrong price. A throwaway Relate graph joins the code to every user session and build, so the same graph that decides what the AI's fix may touch also finds everyone else who saw that wrong price and said nothing.
+
+| Three numbers | Measured, reproducible |
+|---|---|
+| **Who else saw the bug?** | Graph: **1,450 found, 0 missed.** Log search: **805 false alarms** (`npm run proof`) |
+| **Which screens does a change reach?** | On 11 real fixes, `git grep` **missed 11 of 32** affected screens. Graph: **0 missed** (`npm run baseline`) |
+| **Does the graph change what an AI agent ships?** | Same ticket, real agent. Alone: **HOLD**. Graph-gated: **ALLOW on the first check** ([agent-run](agent-run/AGENT_RUN.md)) |
+
+Everything else we measured (35 claims, misses included) is in [CLAIMS.md](CLAIMS.md) and further down.
 
 **Try it in one minute** (Node 20+, git; no keys, no server). The Relate store is committed at [`results/shake-1.rl`](results/shake-1.rl):
 
